@@ -296,7 +296,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
     </div>
     <div class="field" style="margin-top:16px"><label for="geminiKey">Gemini API key <span class="opt">(optional)</span></label>
      <input type="password" id="geminiKey" placeholder="Apni Gemini API key likho" autocomplete="off">
-     <span class="help">Key sirf is tab session mein rehti hai — sirf Google Gemini ko jati hai.</span></div>
+     <span class="help">Zaroorat nahi: Gemini hamare backend se chalta hai. Key sirf tab dalo jab backend na ho; wo sirf is tab session mein rehti hai.</span></div>
     <button class="btn secondary" id="readPhotoBtn" type="button" style="margin-top:16px;width:100%"><span id="readPhotoLabel">Photo se bill parho (Gemini)</span></button>
     <p class="help" style="margin-top:12px">Key na ho to koi masla nahi — values haath se likh kar save karo, baaki sab features chalenge.</p>
    </div>
@@ -365,7 +365,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
    <div class="two-col">
     <div class="urdu-card"><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div></div>
     <div class="card"><h3>Summary ke saath kya karein?</h3>
-     <p class="hint">Bina Gemini key ke bhi summary ready hai. Key Add Bill page par dalo to Gemini version bhi banega.</p>
+     <p class="hint">Summary bina key ke bhi ready hai. Gemini button backend se Urdu version banayega.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
       <button class="btn" id="urduSpeakBtn" type="button"><span id="speakLabel">Urdu suno</span></button>
       <button class="btn wa" id="whatsappBtn" type="button">WhatsApp par summary bhejo</button>
@@ -773,7 +773,25 @@ PRESETS.forEach(function(p){
 
 /* ---- gemini ---- */
 function geminiKey(){return $("geminiKey").value.trim();}
-function callGemini(parts){
+/* Gemini goes through our backend proxy first (/api/gemini), where the API
+   key lives in a server environment variable — never in this page. The
+   optional user key is only a fallback when no backend is deployed
+   (e.g. GitHub Pages), and manual entry always works. */
+function callGemini(parts,proxyBody){
+ return fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(proxyBody||{})}).then(function(res){
+  return res.json().catch(function(){return{};}).then(function(data){
+   if(res.ok&&data.text)return data.text;
+   if(geminiKey())return callGeminiDirect(parts);
+   throw new Error(data&&data.error?data.error:"Gemini backend available nahi hai.");
+  });
+ }).catch(function(err){
+  if(geminiKey()&&!/backend available/.test(err.message))return callGeminiDirect(parts);
+  if(geminiKey())return callGeminiDirect(parts);
+  throw err;
+ });
+}
+function callGeminiDirect(parts){
  return fetch(GEMINI_URL,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":geminiKey()},
   body:JSON.stringify({contents:[{parts:parts}]})}).then(function(res){
   return res.json().catch(function(){return{};}).then(function(data){
@@ -794,7 +812,7 @@ $("billPhoto").addEventListener("change",function(ev){
   var dataUrl=String(reader.result||"");
   photoData={mime:file.type,base64:dataUrl.slice(dataUrl.indexOf(",")+1)};
   var img=$("photoPreview");img.src=dataUrl;img.hidden=false;
-  showMsg($("billMsg"),"Photo ready hai. Gemini key daal kar “Photo se bill parho” dabao — ya values khud likh kar save karo. Photo kahin save nahi hogi.","info");
+  showMsg($("billMsg"),"Photo ready hai. “Photo se bill parho” dabao — ya values khud likh kar save karo. Photo kahin save nahi hogi.","info");
  };
  reader.onerror=function(){showMsg($("billMsg"),"Photo parhi nahi gayi — doosri photo try karo ya manual entry karo.","err");};
  reader.readAsDataURL(file);
@@ -807,11 +825,10 @@ try{var sk=sessionStorage.getItem(SS_KEY);if(sk)$("geminiKey").value=sk;}catch(e
 $("readPhotoBtn").addEventListener("click",function(){
  var msg=$("billMsg");
  if(!photoData){showMsg(msg,"Pehle bill ki photo chuno, phir ye button dabao. Ya month, units aur cost khud likh kar save karo.","err");return;}
- if(!geminiKey()){showMsg(msg,"Gemini API key nahi dali — key dalo ya values khud likh kar save karo. Manual entry ke liye key ki zaroorat nahi.","err");return;}
  var btn=this;btn.disabled=true;btn.classList.add("loading");
  $("readPhotoLabel").textContent="Gemini bill parh raha hai…";
  var prompt="Read this electricity bill photo. Return ONLY a JSON object, no markdown, no explanation, with exactly these fields: {\"month\": \"YYYY-MM\", \"units\": number, \"amount\": number}. month is the billing month, units is total units consumed (kWh), amount is the total payable amount in PKR. Do not include any name, account number, address or other personal details.";
- callGemini([{text:prompt},{inline_data:{mime_type:photoData.mime,data:photoData.base64}}]).then(function(text){
+ callGemini([{text:prompt},{inline_data:{mime_type:photoData.mime,data:photoData.base64}}],{action:"bill",image:{mime:photoData.mime,base64:photoData.base64}}).then(function(text){
   var cleaned=text.replace(/```json/gi,"").replace(/```/g,"").trim();
   var start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
   if(start<0||end<0)throw new Error("Jawab samajh nahi aaya.");
@@ -830,7 +847,6 @@ $("readPhotoBtn").addEventListener("click",function(){
 $("urduGeminiBtn").addEventListener("click",function(){
  var msg=$("urduMsg"),b=selected(),a=analyze(b),cur=a.cur;
  if(!cur){showMsg(msg,"Pehle bill add karo, phir Urdu summary banegi.","err");return;}
- if(!geminiKey()){showMsg(msg,"Gemini key nahi dali — saath wali Urdu summary bina key ke ready hai. Gemini version ke liye Add Bill page par key dalo.","info");return;}
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
  var btn=this;btn.disabled=true;btn.classList.add("loading");
  btn.querySelector("span").textContent="Gemini Urdu likh raha hai…";
@@ -838,7 +854,7 @@ $("urduGeminiBtn").addEventListener("click",function(){
   (a.prev?"\nPrevious month units: "+a.prev.units+"\nPrevious month amount: Rs "+a.prev.cost+"\nUnits change: "+pctText(a.unitChange):"\nNo previous month data.")+
   (top?"\nTop saving action: use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month.":"")+
   "\nReply in Urdu script only.";
- callGemini([{text:prompt}]).then(function(text){
+ callGemini([{text:prompt}],{action:"urdu",facts:{building:b.name,month:monthLabel(cur.month),units:cur.units,amount:cur.cost,previousUnits:a.prev?a.prev.units:null,previousAmount:a.prev?a.prev.cost:null,topAction:top?("use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month"):""}}).then(function(text){
   var lines=text.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
   $("urduText").innerHTML=lines.map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
   showMsg(msg,"Gemini Urdu summary ready hai.","ok");

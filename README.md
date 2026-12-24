@@ -19,7 +19,9 @@ Savings are estimates: `kWh saved = watts × quantity × hours saved × 30 ÷ 10
 
 Open `index.html` in any modern browser. No build step and no backend; data is saved in the browser's localStorage.
 
-For Gemini bill-photo reading and Gemini Urdu explanations, paste your own Gemini API key in the app. The key is kept only in the browser session and is never committed to this repository. Without a key, manual bill entry and the built-in Urdu summary still work.
+Gemini bill-photo reading and Gemini Urdu explanations go through the backend proxy in `api/gemini.js` (a Vercel serverless function). The Gemini API key lives only in the server's `GEMINI_API_KEY` environment variable — it is never in browser code or this repository. The proxy uses fixed server-side prompts, validates inputs, caps image size/type, and rate-limits per IP so it cannot be abused as a free Gemini relay. See `.env.example`.
+
+On a static host without the backend (for example GitHub Pages), the app falls back to an optional user-entered key kept only in the browser session, and manual bill entry plus the built-in Urdu summary always work.
 
 ## Design
 
