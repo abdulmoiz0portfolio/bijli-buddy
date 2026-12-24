@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Bijli Buddy — Bill samjho, bijli bachao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --green:#067647;--green2:#085c3a;--greenbg:#ecfdf3;--ink:#101828;--muted:#667085;
+ --bg:#f7f8f7;--card:#fff;--line:#e4e7ec;--red:#d92d20;--redbg:#fef3f2;
+ --amber:#b54708;--amberbg:#fffaeb;--yellow:#ffc400;
+ --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.12);
+ --ease:cubic-bezier(.23,1,.32,1);--bottom-padding:0px;
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(6,118,71,.35);outline-offset:2px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--green);color:#fff;transition:background .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:var(--green2)}.btn:active{transform:scale(.98)}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.secondary:hover{border-color:var(--green);color:var(--green)}
+.btn.danger-ghost{background:transparent;color:var(--red);border:1px solid #fecdca}
+.btn.wa{background:#128c4a}.btn.wa:hover{background:#0f7a3f}
+.btn.small{min-height:40px;padding:8px 14px;font-size:14px}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn.loading::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sidebar desktop */
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;z-index:40}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.02em;padding:4px 8px 18px}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:var(--green);display:grid;place-items:center}
+.brand .mark svg{width:20px;height:20px}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#344054;text-decoration:none;font-weight:600;font-size:15px;min-height:46px;transition:background .15s,color .15s}
+.nav-item svg{width:20px;height:20px;flex:0 0 auto}
+.nav-item:hover{background:var(--greenbg);color:var(--green2)}
+.nav-item.active{background:var(--green);color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.side-note{font-size:12.5px;color:var(--muted);line-height:1.55;padding:0 8px}
+.topbar{display:none}
+.content{margin-left:248px}
+.page-wrap{max-width:1200px;margin:0 auto;padding:34px 32px 64px}
+.page{display:none}.page.active{display:block;animation:fade .25s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;line-height:1.1}
+.page-head p{margin:6px 0 0;color:var(--muted);font-weight:500;font-size:15.5px;max-width:640px;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px}
+.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.hint{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.55}
+
+/* Empty state */
+.empty{border:1.5px dashed #c9d4ce;background:#fff;border-radius:20px;padding:44px 28px;text-align:center}
+.empty .ico{width:56px;height:56px;border-radius:16px;background:var(--greenbg);display:grid;place-items:center;margin:0 auto 16px}
+.empty .ico svg{width:28px;height:28px}
+.empty h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.empty p{margin:10px auto 20px;color:var(--muted);font-weight:500;line-height:1.6;max-width:480px}
+.flow-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.flow-steps span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:#344054}
+.flow-steps b{color:var(--green)}
+
+/* Dashboard */
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;font-weight:700;font-size:14.5px}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.kpi .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .value{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.kpi .value small{font-size:14px;color:var(--muted);font-weight:600}
+.kpi .note{font-size:13px;color:var(--muted);font-weight:500;margin-top:5px;line-height:1.5}
+.kpi.main{background:var(--green);border-color:var(--green);color:#fff}
+.kpi.main .label{color:#a6f4c5}.kpi.main .note{color:#d3f8df}.kpi.main .value small{color:#a6f4c5}
+.up{color:var(--red)}.down{color:var(--green)}
+.dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
+.alert{display:flex;gap:12px;border-radius:16px;padding:18px;font-size:15px;line-height:1.65;font-weight:500}
+.alert svg{width:25px;height:25px;flex:0 0 auto;margin-top:2px}
+.alert.red{background:var(--redbg);border:1px solid #fecdca}.alert.red strong{color:var(--red)}
+.alert.amber{background:var(--amberbg);border:1px solid #fedf89}.alert.amber strong{color:var(--amber)}
+.alert.green{background:var(--greenbg);border:1px solid #a6f4c5}.alert.green strong{color:var(--green2)}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart rect.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .55s var(--ease) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Forms */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14.5px}label .opt{color:var(--muted);font-weight:500}
+input[type=text],input[type=number],input[type=month],input[type=password],select{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;width:100%}
+input:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(6,118,71,.15)}
+.help{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55}
+.photo-box{border:1.5px dashed #c9d4ce;border-radius:14px;padding:16px;background:var(--bg)}
+.photo-box img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-bottom:12px;background:#fff}
+.photo-box input[type=file]{font-size:14px;max-width:100%}
+.msg{border-radius:12px;padding:13px 15px;font-weight:600;font-size:14.5px;line-height:1.55;margin-top:16px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--greenbg);color:var(--green2);border:1px solid #a6f4c5}
+.msg.err{background:var(--redbg);color:var(--red);border:1px solid #fecdca}
+.msg.info{background:var(--amberbg);color:var(--amber);border:1px solid #fedf89}
+
+/* Compare */
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.bcard.selected{border:2px solid var(--green)}
+.bcard h3{margin:0;font-size:19px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bcard .month{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:4px}
+.bcard dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}
+.bcard dt{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bcard dd{margin:3px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.flag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;border-radius:8px;padding:7px 11px}
+.flag.red{background:var(--red);color:#fff}.flag.amber{background:var(--amberbg);color:var(--amber);border:1px solid #fedf89}
+.flag.green{background:var(--greenbg);color:var(--green2)}
+.league{font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px;background:var(--bg);border:1px solid var(--line);color:#344054}
+.league.best{background:var(--greenbg);color:var(--green2);border-color:#a6f4c5}
+.league.worst{background:var(--redbg);color:var(--red);border-color:#fecdca}
+.table-wrap{overflow-x:auto}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
+.del-btn{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;padding:8px 6px;border-radius:8px}
+.del-btn:hover{background:var(--redbg)}
+
+/* Ranking / wajah / target */
+.rank-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.rank-item:last-child{border-bottom:0}
+.rank-no{width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:800;display:grid;place-items:center}
+.rank-item:first-child .rank-no{background:var(--green);color:#fff;border-color:var(--green)}
+.culprit .rank-item:first-child .rank-no{background:var(--red);border-color:var(--red)}
+.rank-body{flex:1;min-width:0}.rank-title{font-weight:700;font-size:16px}
+.rank-detail{color:var(--muted);font-weight:500;font-size:13.5px;margin-top:3px;line-height:1.55}
+.rank-bar{height:8px;border-radius:99px;background:#eaecf0;margin-top:9px;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s var(--ease)}
+.culprit .rank-bar i{background:#98a2b3}.culprit .rank-item:first-child .rank-bar i{background:var(--red)}
+.rank-amt{text-align:right;flex:0 0 auto}.rank-amt .rs{font-size:20px;font-weight:800;color:var(--green);letter-spacing:-.02em}
+.rank-amt .per{font-size:12px;color:var(--muted);font-weight:600}
+.wajah-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.wkpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.wkpi .label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.wkpi .value{font-size:32px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.wkpi .note{font-size:13px;color:var(--muted);font-weight:500}
+.diagnosis{background:var(--amberbg);border:1px solid #fedf89;border-radius:14px;padding:17px 18px;font-size:15px;line-height:1.7;font-weight:500}
+.diagnosis strong{color:var(--amber)}
+.diagnosis.rate{background:var(--bg);border-color:var(--line)}.diagnosis.rate strong{color:var(--ink)}
+.estimate-tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.presets span{font-weight:700;font-size:14px;color:var(--muted)}
+.preset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px}
+.preset:hover{border-color:var(--green);color:var(--green);background:var(--greenbg)}
+.app-row{display:grid;grid-template-columns:1.4fr .7fr .55fr .75fr .85fr auto;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.app-row .field label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.app-row input{padding:9px 10px;font-size:15px}
+.formula{background:var(--greenbg);border:1px solid #a6f4c5;border-radius:14px;padding:15px 17px;font-size:14px;line-height:1.7;font-weight:500;margin-bottom:16px}
+.formula code{color:var(--green2);font-weight:700;font-size:13px}
+.progress{height:14px;border-radius:99px;background:#eaecf0;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s var(--ease)}
+.check-item{display:flex;gap:13px;align-items:flex-start;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.check-item:last-child{border-bottom:0}
+.check-item input[type=checkbox]{width:25px;height:25px;flex:0 0 auto;accent-color:var(--green);margin-top:2px;cursor:pointer}
+.check-body{flex:1;min-width:0}.check-title{font-weight:700;font-size:15.5px}
+.check-item.done .check-title{text-decoration:line-through;color:var(--muted)}
+.check-detail{color:var(--muted);font-weight:500;font-size:13px;margin-top:3px}
+.check-amt{font-weight:800;font-size:18px;color:var(--green);text-align:right}
+.check-amt small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.big-save{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:1.1}
+
+/* Urdu */
+.urdu-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px}
+.urdu-text{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(18px,3vw,22px);line-height:2.4;font-weight:600}
+.urdu-text p{margin:0 0 6px}.urdu-text .num{color:var(--green);font-weight:700}
+.urdu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.65}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:13px;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom-nav{display:none}.mobile-only{display:none!important}
+
+/* Demo */
+.demo-card{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(580px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:20px;box-shadow:0 24px 56px -12px rgba(16,24,40,.5);padding:18px 20px 16px}
+.demo-top{display:flex;align-items:center;gap:10px}
+.demo-label{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#a6f4c5}
+.demo-dots{display:flex;gap:5px;flex:1}
+.demo-dot{width:25px;height:25px;min-height:25px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#d0d5dd;font-size:11.5px;font-weight:800;padding:0}
+.demo-dot.done{background:rgba(6,118,71,.5);border-color:#32d583;color:#a6f4c5}
+.demo-dot.now{background:#32d583;border-color:#32d583;color:#053321}
+.demo-close{margin-left:auto;background:transparent;border:0;color:#d0d5dd;font-weight:700;font-size:14px;padding:8px 4px;min-height:40px}
+.demo-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin:12px 0 14px;overflow:hidden}
+.demo-bar i{display:block;height:100%;background:#32d583;transition:width .3s var(--ease)}
+.demo-title{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
+.demo-title .ord{color:#32d583}
+.demo-text{margin:8px 0 0;font-size:15px;line-height:1.65;color:#eaecf0;font-weight:500}
+.demo-actions{display:flex;gap:10px;margin-top:16px}
+.demo-back{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:11px;padding:10px 17px;font-weight:700}
+.demo-back[disabled]{opacity:.35}
+
+@media(max-width:1020px){.kpis{grid-template-columns:1fr 1fr}.dash-grid,.two-col{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .sidebar{display:none}.content{margin-left:0}
+ .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
+ .topbar .brand{padding:0;font-size:18px}.topbar .mark{width:32px;height:32px}
+ .topbar .spacer{flex:1}
+ .page-wrap{padding:22px 16px 110px}footer{padding:0 16px 110px}
+ .mobile-only{display:inline-flex!important}
+ .bottom-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#667085;font-size:10.5px;font-weight:700;padding:7px 2px;border-radius:10px;min-height:52px;justify-content:center}
+ .bottom-nav a svg{width:21px;height:21px}
+ .bottom-nav a.active{color:var(--green);background:var(--greenbg)}
+ .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .demo-card{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:640px){
+ .form-grid{grid-template-columns:1fr}.wajah-kpis{grid-template-columns:1fr}
+ .app-row{grid-template-columns:1fr 1fr 1fr}.app-row .field:first-child{grid-column:1/-1}
+ .card{padding:18px}.urdu-card{padding:20px}.empty{padding:32px 18px}
+ table{min-width:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+ td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px;text-align:right;white-space:normal}
+ td::before{content:attr(data-label);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);text-align:left;padding-top:3px}
+ .rank-amt .rs{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+ <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#ffc400" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Bill samjho, bijli bachao</small></span></a>
+ <nav id="sideNav" aria-label="Pages"></nav>
+ <div class="side-foot">
+  <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo: 1st → 2nd → 3rd</button>
+  <button class="btn danger-ghost small" type="button" id="clearBtn">Mera data clear karo</button>
+  <p class="side-note">Apna data add karo — kuch bhi pehle se bhara nahi hai. Data sirf isi browser mein save hota hai.</p>
+ </div>
+</aside>
+
+<div class="topbar">
+ <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#ffc400" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>Bijli Buddy</a>
+ <span class="spacer"></span>
+ <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo</button>
+</div>
+
+<div class="content">
+<main class="page-wrap">
+
+ <!-- DASHBOARD -->
+ <section class="page" id="page-dashboard">
+  <div class="page-head"><div><h1>Dashboard</h1><p>Aapke apne bill ki latest surat-e-haal — units, cost aur unusual jump alert.</p></div>
+  <a class="btn" href="#add-bill">+ Bill add karo</a></div>
+  <div id="dashEmpty"></div>
+  <div id="dashBody" hidden>
+   <div class="pills" id="buildingPills" role="group" aria-label="Building chunein"></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="dash-grid">
+    <div class="card"><h3 id="chartTitle">Units har month</h3><p class="hint">Laal bar = unusual jump (pichle month se 20% ya zyada).</p><div id="chartBox"></div></div>
+    <div><div id="alertBox"></div>
+     <div class="card" style="margin-top:14px"><h3>Agla step</h3><p class="hint" id="dashNext"></p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#wajah">Wajah Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Urdu Summary</a></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ADD BILL -->
+ <section class="page" id="page-add-bill">
+  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — apni building aur bill ki units/cost likho, ya bill ki photo se Gemini parhwa lo.</p></div></div>
+  <form id="billForm" novalidate>
+  <div class="two-col">
+   <div class="card">
+    <h3>Bill ki details</h3><p class="hint" style="margin-bottom:16px">Sirf wahi values jo aapke bill par hain — yahan kuch pehle se bhara nahi hai.</p>
+    <div class="form-grid">
+     <div class="field full"><label for="billBuilding">Building / Ghar</label><select id="billBuilding"></select></div>
+     <div class="field" id="newBuildingFields" hidden><label for="newBuildingName">Building ka naam</label><input type="text" id="newBuildingName" placeholder="Building ka naam likho" autocomplete="off"></div>
+     <div class="field" id="newRoomsField" hidden><label for="newBuildingRooms">Rooms (kamray)</label><input type="number" id="newBuildingRooms" min="1" max="200" step="1" placeholder="Rooms ki tadaad" inputmode="numeric"><span class="help">Fair compare ke liye — units per room nikalta hai.</span></div>
+     <div class="field"><label for="billMonth">Month</label><input type="month" id="billMonth" required></div>
+     <div class="field"><label for="billUnits">Units (kWh)</label><input type="number" id="billUnits" min="0" step="any" placeholder="Units likho" inputmode="decimal" required></div>
+     <div class="field full"><label for="billCost">Total cost (Rs)</label><input type="number" id="billCost" min="0" step="any" placeholder="Total amount likho" inputmode="decimal" required></div>
+    </div>
+    <div class="msg" id="billMsg" role="status"></div>
+    <div style="margin-top:20px"><button class="btn" type="submit" style="font-size:16px;padding:13px 26px">Bill Save Karein</button></div>
+   </div>
+   <div class="card">
+    <h3>Bill ki photo — Gemini se parho</h3>
+    <p class="hint" style="margin-bottom:14px">Bonus feature: photo se month, units aur amount nikalta hai. Values form mein aayengi — check karke khud Save dabana hai. Photo kahin save nahi hoti.</p>
+    <div class="photo-box">
+     <img id="photoPreview" alt="Bill photo preview" hidden>
+     <input type="file" id="billPhoto" accept="image/*" aria-label="Bill ki photo chunein">
+     <p class="help" style="margin:8px 0 0">Naam, account number waghera nahi manga jata — sirf month, units, amount.</p>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="geminiKey">Gemini API key <span class="opt">(optional)</span></label>
+     <input type="password" id="geminiKey" placeholder="Apni Gemini API key likho" autocomplete="off">
+     <span class="help">Key sirf is tab session mein rehti hai — sirf Google Gemini ko jati hai.</span></div>
+    <button class="btn secondary" id="readPhotoBtn" type="button" style="margin-top:16px;width:100%"><span id="readPhotoLabel">Photo se bill parho (Gemini)</span></button>
+    <p class="help" style="margin-top:12px">Key na ho to koi masla nahi — values haath se likh kar save karo, baaki sab features chalenge.</p>
+   </div>
+  </div>
+  </form>
+ </section>
+
+ <!-- COMPARE -->
+ <section class="page" id="page-compare">
+  <div class="page-head"><div><h1>Compare</h1><p>Buildings aur months side by side. Fair league units per room par hai — bari building sirf size ki wajah se buri nahi lagti.</p></div>
+  <a class="btn" href="#add-bill">+ Bill add karo</a></div>
+  <div id="compareEmpty"></div>
+  <div id="compareBody" hidden>
+   <div class="compare-grid" id="compareGrid"></div>
+   <div class="card"><h3>Har bill — month by month</h3><div class="table-wrap" id="compareTable"></div></div>
+  </div>
+ </section>
+
+ <!-- WAJAH -->
+ <section class="page" id="page-wajah">
+  <div class="page-head"><div><h1>Jump ki Wajah Finder</h1><p>Bill barha to kyun barha? Apne appliances ke asal hours likho — app batayega sab se bara shak kaun hai.</p></div></div>
+  <div id="wajahEmpty"></div>
+  <div id="wajahBody" hidden>
+   <div class="two-col">
+    <div class="card"><h3>Shak ki ranking</h3><p class="hint">Sab se zyada bijli khane wala pehle. <span class="estimate-tag">Estimate</span></p><div id="culpritList"></div></div>
+    <div><div class="wajah-kpis" id="wajahKpis" style="grid-template-columns:1fr"></div><div id="diagnosisBox"></div></div>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <h3>Mere appliances</h3>
+    <p class="hint" style="margin-bottom:12px">Preset sirf typical watts deta hai — <strong>typical watts, apni value check karo</strong>. Qty, hours/day aur kam karne ke hours aap khud likho; jab tak hours na likho, kuch count nahi hota.</p>
+    <div class="presets" id="presets"><span>Appliance add karo:</span></div>
+    <div id="applianceRows"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TARGET -->
+ <section class="page" id="page-target">
+  <div class="page-head"><div><h1>Rs Target Plan</h1><p>Bachat ka target likho — app aapke appliances se best actions chun kar tickable checklist bana dega.</p></div></div>
+  <div id="targetEmpty"></div>
+  <div id="targetBody" hidden>
+   <div class="formula">Formula: <code>units saved = watts × qty × ghantay kam × 30 ÷ 1000</code> · <code>Rs saved = units × aapke bill ka Rs/unit</code><br><span id="rateNote"></span> Ye estimate hai, official tariff nahi.</div>
+   <div class="two-col">
+    <div class="card">
+     <div class="field"><label for="targetRs">Monthly saving target (Rs)</label><input type="number" id="targetRs" min="0" step="100" placeholder="Target Rs likho" inputmode="numeric"></div>
+     <p id="targetSummary" style="font-weight:600;line-height:1.65;margin:16px 0 4px"></p>
+     <div id="targetChecklist"></div>
+     <p class="help" style="margin-top:12px">Jo action kar lo, tick kar do — ticks isi browser mein save rehte hain.</p>
+    </div>
+    <div>
+     <div class="card"><h3>Target progress</h3><div class="big-save" id="progressBig">—</div>
+      <div class="progress" role="progressbar" aria-label="Target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="targetProgress" style="margin:14px 0 10px"><i id="targetBar" style="width:0%"></i></div>
+      <p class="hint" id="targetProgressText"></p></div>
+     <div class="card" style="margin-top:14px"><h3>Sab se zyada saving pehle</h3><p class="hint">Har change ki monthly saving, rank ke saath.</p><div id="rankList"></div>
+      <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:16px"><div class="hint">Total potential saving</div><div class="big-save" id="totalSaving">—</div><p class="hint" id="totalNote"></p></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- URDU -->
+ <section class="page" id="page-urdu">
+  <div class="page-head"><div><h1>Urdu Summary</h1><p>Aapke bill ki seedhi si Urdu summary, 3 points mein — parho, suno, ya WhatsApp par bhejo.</p></div></div>
+  <div id="urduEmpty"></div>
+  <div id="urduBody" hidden>
+   <div class="two-col">
+    <div class="urdu-card"><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div></div>
+    <div class="card"><h3>Summary ke saath kya karein?</h3>
+     <p class="hint">Bina Gemini key ke bhi summary ready hai. Key Add Bill page par dalo to Gemini version bhi banega.</p>
+     <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
+      <button class="btn" id="urduSpeakBtn" type="button"><span id="speakLabel">Urdu suno</span></button>
+      <button class="btn wa" id="whatsappBtn" type="button">WhatsApp par summary bhejo</button>
+      <button class="btn secondary" id="urduGeminiBtn" type="button"><span>Gemini se Urdu summary banao</span></button>
+     </div>
+     <div class="msg" id="urduMsg" role="status"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+</main>
+<footer><button type="button" id="clearBtnMobile" class="btn danger-ghost small mobile-only" style="margin-bottom:12px">Mera data clear karo</button><br>Bijli Buddy — CodeStorm Task 5. Apna data add karo, kuch bhi pehle se bhara nahi hai. Data isi browser mein save hota hai (localStorage), bill photo kabhi store nahi hoti. Savings estimates aapke apne bill ke effective Rs/unit par hain.</footer>
+</div>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Pages"></nav>
+
+<div class="demo-card" id="demoCard" role="dialog" aria-label="Guided demo" aria-live="polite" hidden>
+ <div class="demo-top"><span class="demo-label" id="demoProgress">Step 1/6</span><span class="demo-dots" id="demoDots"></span>
+ <button class="demo-close" id="demoClose" type="button">Band karo ✕</button></div>
+ <div class="demo-bar"><i id="demoBar" style="width:16.6%"></i></div>
+ <h3 class="demo-title" id="demoTitle"></h3><p class="demo-text" id="demoText"></p>
+ <div class="demo-actions"><button class="demo-back" id="demoBack" type="button">← Wapas</button><span style="flex:1"></span>
+ <button class="btn" id="demoNext" type="button">Agla step →</button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var LS_KEY="bijli-buddy-v2", OLD_KEY="bijli-buddy-v1", SS_KEY="bijli-buddy-gemini-key", PAGE_KEY="bijli-buddy-page";
+var GEMINI_URL="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var PAGES=[
+ {id:"dashboard",label:"Dashboard",icon:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'},
+ {id:"add-bill",label:"Add Bill",icon:'<path d="M12 5v14M5 12h14"/>'},
+ {id:"compare",label:"Compare",icon:'<path d="M5 20V10M12 20V4M19 20v-7"/>'},
+ {id:"wajah",label:"Wajah Finder",icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>'},
+ {id:"target",label:"Target Plan",icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'},
+ {id:"urdu",label:"Urdu Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
+];
+var PRESETS=[{name:"AC",watts:1500},{name:"Geyser",watts:2000},{name:"Iron (Istri)",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan (Pankha)",watts:75},{name:"Old Bulb",watts:60}];
+
+function emptyState(){return{selectedId:null,targetRs:0,checkedActions:{},buildings:[],appliances:[]};}
+function load(){
+ try{
+  var raw=localStorage.getItem(LS_KEY);
+  if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.buildings)&&Array.isArray(s.appliances)){
+    if(!(Number(s.targetRs)>=0))s.targetRs=0;
+    if(!s.checkedActions||typeof s.checkedActions!=="object")s.checkedActions={};
+    return s;}}
+  // Migrate old v1: drop sample seed entirely; keep only non-sample (user-entered) buildings.
+  var old=localStorage.getItem(OLD_KEY);
+  if(old){var o=JSON.parse(old);var st=emptyState();
+    if(o&&Array.isArray(o.buildings)){
+      st.buildings=o.buildings.filter(function(b){return b&&!b.sample&&Array.isArray(b.bills);});
+      if(st.buildings.length)st.selectedId=st.buildings[0].id;
+    }
+    localStorage.removeItem(OLD_KEY);
+    return st;}
+ }catch(e){}
+ return emptyState();
+}
+var state=load();
+var photoData=null;
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmt(n){return Math.round(Number(n)||0).toLocaleString("en-US");}
+function fmt1(n){return (Math.round((Number(n)||0)*10)/10).toLocaleString("en-US");}
+function rs(n){return "Rs "+fmt(n);}
+function monthLabel(m){var p=String(m).split("-");return p.length===2?MONTHS[parseInt(p[1],10)-1]+" "+p[0]:m;}
+function sortedBills(b){return b.bills.slice().sort(function(a,c){return a.month<c.month?-1:a.month>c.month?1:0;});}
+function selected(){for(var i=0;i<state.buildings.length;i++)if(state.buildings[i].id===state.selectedId)return state.buildings[i];return state.buildings[0]||null;}
+function latest(b){if(!b)return null;var s=sortedBills(b);return s[s.length-1]||null;}
+function cpu(bill){return bill&&bill.units>0?bill.cost/bill.units:0;}
+function pctChange(now,before){if(!before)return null;return ((now-before)/before)*100;}
+function pctText(p){if(p===null||p===undefined||!isFinite(p))return "—";return (p>0?"+":"")+(Math.round(p*10)/10)+"%";}
+function analyze(b){
+ var out={cur:null,prev:null,jump:null,cpuRise:null,unitChange:null,cpuChange:null};
+ if(!b)return out;
+ var s=sortedBills(b);out.cur=s[s.length-1]||null;out.prev=s[s.length-2]||null;
+ if(!out.cur||!out.prev)return out;
+ out.unitChange=pctChange(out.cur.units,out.prev.units);
+ out.cpuChange=pctChange(cpu(out.cur),cpu(out.prev));
+ if(out.unitChange>=20)out.jump={pct:out.unitChange,basis:monthLabel(out.prev.month)+" se"};
+ else if(s.length>=3){
+  var prior=s.slice(Math.max(0,s.length-4),s.length-1);
+  var avg=prior.reduce(function(t,x){return t+x.units;},0)/prior.length;
+  var vs=pctChange(out.cur.units,avg);
+  if(vs>=20)out.jump={pct:vs,basis:"pichle "+prior.length+" months ke average ("+fmt(avg)+" units) se"};
+ }
+ if(!out.jump&&Math.abs(out.unitChange)<=6&&out.cpuChange>=5)out.cpuRise={pct:out.cpuChange};
+ return out;
+}
+function showMsg(el,text,kind){el.textContent=text;el.className="msg show "+(kind||"info");}
+function hideMsg(el){el.className="msg";el.textContent="";}
+var toastTimer=null;
+function toast(html){var t=$("toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
+function hasData(){return state.buildings.some(function(b){return b.bills.length;});}
+function ratePerUnit(){var b=selected(),cur=b?latest(b):null;return cur?cpu(cur):0;}
+function rankedSavings(){
+ var rate=ratePerUnit();
+ return state.appliances.map(function(a,i){
+  var kwh=(Number(a.watts)||0)*(Number(a.qty)||0)*(Number(a.reduce)||0)*30/1000;
+  return{a:a,idx:i,kwh:kwh,rs:kwh*rate};
+ }).sort(function(x,y){return y.rs-x.rs;});
+}
+function estimatedUsage(){
+ var rate=ratePerUnit();
+ return state.appliances.map(function(a){
+  var units=(Number(a.watts)||0)*(Number(a.qty)||0)*(Number(a.hours)||0)*30/1000;
+  return{a:a,units:units,rs:units*rate};
+ }).filter(function(x){return x.units>0;}).sort(function(x,y){return y.units-x.units;});
+}
+
+/* ---- navigation ---- */
+function navHtml(cls){
+ return PAGES.map(function(p){
+  return '<a class="'+cls+'" href="#'+p.id+'" data-page-link="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p.icon+'</svg>'+p.label+'</a>';
+ }).join("");
+}
+$("sideNav").innerHTML=navHtml("nav-item");
+$("bottomNav").innerHTML=navHtml("");
+var currentPage="dashboard";
+function showPage(id){
+ if(!PAGES.some(function(p){return p.id===id;}))id="dashboard";
+ currentPage=id;
+ PAGES.forEach(function(p){$("page-"+p.id).classList.toggle("active",p.id===id);});
+ document.querySelectorAll("[data-page-link]").forEach(function(a){
+  var on=a.getAttribute("data-page-link")===id;
+  a.classList.toggle("active",on);
+  if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ });
+ try{localStorage.setItem(PAGE_KEY,id);}catch(e){}
+ window.scrollTo(0,0);
+}
+function pageFromHash(){return (location.hash||"").replace("#","");}
+window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
+
+function emptyHtml(title,text,cta){
+ return '<div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="#ffc400" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>'+
+ '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Pehla bill add karo</a>')+
+ '<div class="flow-steps"><span><b>1st</b> Bill add karo</span><span><b>2nd</b> Jump dekho</span><span><b>3rd</b> Compare</span><span><b>4th</b> Wajah</span><span><b>5th</b> Target</span><span><b>6th</b> Urdu</span></div></div>';
+}
+
+/* ---- dashboard ---- */
+function renderDashboard(){
+ var empty=!hasData();
+ $("dashEmpty").innerHTML=empty?emptyHtml("Pehla bill add karo","Abhi yahan koi data nahi hai — aur koi fake/sample data bhi nahi. Apni building aur apna bill add karo, phir dashboard aapke asal numbers dikhayega."):"";
+ $("dashBody").hidden=empty;
+ if(empty)return;
+ var b=selected(),a=analyze(b),cur=a.cur;
+ $("buildingPills").innerHTML=state.buildings.map(function(x){
+  return '<button type="button" class="pill" data-building="'+esc(x.id)+'" aria-pressed="'+(x.id===b.id)+'">'+esc(x.name)+'</button>';
+ }).join("");
+ if(!cur){$("kpis").innerHTML='<div class="card" style="grid-column:1/-1">Is building ka abhi koi bill nahi — Add Bill se bill add karo.</div>';$("alertBox").innerHTML="";$("chartBox").innerHTML="";$("dashNext").textContent="";return;}
+ var cls=a.unitChange===null?"":(a.unitChange>0?"up":"down");
+ $("kpis").innerHTML=
+  '<div class="kpi main"><div class="label">'+esc(b.name)+' · '+monthLabel(cur.month)+'</div><div class="value">'+fmt(cur.units)+' <small>units</small></div><div class="note">'+esc(b.rooms)+' rooms · '+fmt1(cur.units/Math.max(1,b.rooms))+' units/room</div></div>'+
+  '<div class="kpi"><div class="label">Total Bill</div><div class="value">'+rs(cur.cost)+'</div><div class="note">'+(a.prev?monthLabel(a.prev.month)+": "+rs(a.prev.cost):"Pehla bill hai")+'</div></div>'+
+  '<div class="kpi"><div class="label">Cost Per Unit</div><div class="value">Rs '+fmt1(cpu(cur))+'</div><div class="note">'+(a.prev?"Pichla month: Rs "+fmt1(cpu(a.prev))+" ("+pctText(a.cpuChange)+")":"—")+'</div></div>'+
+  '<div class="kpi"><div class="label">Month Change</div><div class="value '+cls+'">'+pctText(a.unitChange)+'</div><div class="note">'+(a.prev?monthLabel(a.prev.month)+" mein "+fmt(a.prev.units)+" units thay":"Compare agle month se hoga")+'</div></div>';
+ var warn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="round"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".5" fill="currentColor"/></svg>';
+ var ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>';
+ if(a.jump){
+  $("alertBox").innerHTML='<div class="alert red" role="alert" style="color:var(--red)">'+warn+'<div style="color:var(--ink)"><strong>Unusual jump alert:</strong> '+esc(b.name)+' ki units '+esc(a.jump.basis)+' <strong>'+fmt1(a.jump.pct)+'% barh gayi hain</strong> ('+fmt(a.prev.units)+' → '+fmt(cur.units)+' units). AC zyada chala? Geyser on reh gaya? Meter reading check karo.</div></div>';
+  $("dashNext").textContent="Jump pakra gaya hai. Wajah Finder mein apne appliances ke hours likho — app batayega sab se bara shak kaun hai.";
+ }else if(a.cpuRise){
+  $("alertBox").innerHTML='<div class="alert amber" role="alert" style="color:var(--amber)">'+warn+'<div style="color:var(--ink)"><strong>Units nahi barhay, rate barha hai:</strong> units taqreeban wohi ('+fmt(a.prev.units)+' → '+fmt(cur.units)+') lekin cost per unit <strong>'+fmt1(a.cpuRise.pct)+'% barh gaya</strong> (Rs '+fmt1(cpu(a.prev))+' → Rs '+fmt1(cpu(cur))+'). Bill charges, taxes aur slab check karo.</div></div>';
+  $("dashNext").textContent="Masla rate ka hai, istemal ka nahi. Phir bhi Target Plan se bill kam ho sakta hai.";
+ }else if(a.prev){
+  $("alertBox").innerHTML='<div class="alert green" style="color:var(--green)">'+ok+'<div style="color:var(--ink)"><strong>Koi unusual jump nahi.</strong> Units pichle month ke qareeb hain ('+fmt(a.prev.units)+' → '+fmt(cur.units)+').</div></div>';
+  $("dashNext").textContent="Sab normal hai. Target Plan mein bachat ka target rakho aur checklist follow karo.";
+ }else{
+  $("alertBox").innerHTML='<div class="alert green" style="color:var(--green)">'+ok+'<div style="color:var(--ink)"><strong>Pehla bill save hai.</strong> Agla month ka bill add karte hi jump check shuru ho jayega.</div></div>';
+  $("dashNext").textContent="Ek aur month ka bill add karo taake compare aur jump alert kaam karein. Tab tak Wajah Finder mein appliances likh sakte ho.";
+ }
+ renderChart(b);
+}
+function renderChart(b){
+ var bills=sortedBills(b);
+ $("chartTitle").textContent=b.name+" — units har month";
+ if(!bills.length){$("chartBox").innerHTML="";return;}
+ var W=720,H=300,padL=14,padR=14,padT=40,padB=44;
+ var maxU=Math.max.apply(null,bills.map(function(x){return x.units;}))*1.15||1;
+ var slot=(W-padL-padR)/bills.length,barW=Math.min(92,slot*0.58);
+ var parts=['<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart: '+esc(b.name)+' units by month">'];
+ for(var g=1;g<=3;g++){var gy=(H-padB)-(H-padT-padB)*g/3;
+  parts.push('<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="#98a2b3" stroke-dasharray="3 5" opacity=".4"/>');}
+ bills.forEach(function(bill,i){
+  var h=(bill.units/maxU)*(H-padT-padB),x=padL+slot*i+(slot-barW)/2,y=H-padB-h;
+  var prev=bills[i-1],isJump=prev&&pctChange(bill.units,prev.units)>=20;
+  var fill=isJump?"#d92d20":(i===bills.length-1?"#067647":"#b7e4c9");
+  parts.push('<rect class="bar" style="animation-delay:'+(i*80)+'ms" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="8" fill="'+fill+'"><title>'+monthLabel(bill.month)+": "+fmt(bill.units)+" units, "+rs(bill.cost)+'</title></rect>');
+  parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-10).toFixed(1)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#101828">'+fmt(bill.units)+'</text>');
+  parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(H-padB+26)+'" text-anchor="middle" font-size="16" font-weight="600" fill="#667085">'+monthLabel(bill.month)+'</text>');
+  if(isJump)parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-32).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#d92d20">▲ '+fmt1(pctChange(bill.units,prev.units))+'%</text>');
+ });
+ parts.push('<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#98a2b3" stroke-width="1.5" opacity=".5"/></svg>');
+ $("chartBox").innerHTML=parts.join("");
+}
+
+/* ---- compare ---- */
+function renderCompare(){
+ var empty=!hasData();
+ $("compareEmpty").innerHTML=empty?emptyHtml("Compare ke liye pehle bill chahiye","Jab aap apni building(s) ke bill add karoge, yahan har building ka card, units/room league aur month-by-month table aayegi."):"";
+ $("compareBody").hidden=empty;
+ if(empty)return;
+ var league=state.buildings.map(function(b){var cur=latest(b);return{id:b.id,upr:cur?cur.units/Math.max(1,b.rooms):null};})
+  .filter(function(x){return x.upr!==null;}).sort(function(x,y){return x.upr-y.upr;});
+ var rankOf={};league.forEach(function(x,i){rankOf[x.id]=i+1;});
+ $("compareGrid").innerHTML=state.buildings.map(function(b){
+  var a=analyze(b),cur=a.cur;
+  if(!cur)return '<div class="bcard"><h3>'+esc(b.name)+'</h3><p class="month">Koi bill nahi</p></div>';
+  var flag=a.jump?'<span class="flag red">Unusual jump +'+fmt1(a.jump.pct)+'%</span>'
+   :a.cpuRise?'<span class="flag amber">Rate barha +'+fmt1(a.cpuRise.pct)+'% /unit</span>'
+   :'<span class="flag green">Normal — koi jump nahi</span>';
+  var rank=rankOf[b.id],badge="";
+  if(league.length>1&&rank){
+   if(rank===1)badge='<span class="league best">League #1 · Sab se kam units/room</span>';
+   else if(rank===league.length)badge='<span class="league worst">League #'+rank+' · Sab se zyada units/room</span>';
+   else badge='<span class="league">League #'+rank+' · units/room</span>';
+  }
+  return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+badge+'</h3>'+
+   '<div class="month">Latest: '+monthLabel(cur.month)+' · '+esc(b.rooms)+' rooms</div><dl>'+
+   '<div><dt>Units</dt><dd>'+fmt(cur.units)+'</dd></div><div><dt>Bill</dt><dd>'+rs(cur.cost)+'</dd></div>'+
+   '<div><dt>Rs / Unit</dt><dd>Rs '+fmt1(cpu(cur))+'</dd></div><div><dt>Units / Room</dt><dd>'+fmt1(cur.units/Math.max(1,b.rooms))+'</dd></div></dl>'+flag+'</div>';
+ }).join("");
+ var rows=[];
+ state.buildings.forEach(function(b){sortedBills(b).forEach(function(bill,i,arr){
+  var prev=arr[i-1],ch=prev?pctChange(bill.units,prev.units):null;
+  rows.push({b:b,bill:bill,ch:ch,isJump:ch!==null&&ch>=20});
+ });});
+ rows.sort(function(x,y){if(x.bill.month!==y.bill.month)return x.bill.month<y.bill.month?1:-1;return x.b.name<y.b.name?-1:1;});
+ $("compareTable").innerHTML='<table><thead><tr><th>Building</th><th>Month</th><th class="num">Units</th><th class="num">Cost</th><th class="num">Rs/Unit</th><th class="num">Units/Room</th><th class="num">Change</th><th></th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td data-label="Building"><strong>'+esc(r.b.name)+'</strong></td><td data-label="Month">'+monthLabel(r.bill.month)+'</td>'+
+   '<td data-label="Units" class="num">'+fmt(r.bill.units)+'</td><td data-label="Cost" class="num">'+rs(r.bill.cost)+'</td>'+
+   '<td data-label="Rs/Unit" class="num">Rs '+fmt1(cpu(r.bill))+'</td><td data-label="Units/Room" class="num">'+fmt1(r.bill.units/Math.max(1,r.b.rooms))+'</td>'+
+   '<td data-label="Change" class="num" style="'+(r.isJump?'color:var(--red);font-weight:800':'')+'">'+pctText(r.ch)+'</td>'+
+   '<td data-label="Delete"><button type="button" class="del-btn" data-del-bill="'+esc(r.b.id)+'|'+esc(r.bill.month)+'" aria-label="Delete '+esc(r.b.name)+' '+monthLabel(r.bill.month)+' bill">Delete</button></td></tr>';}).join("")+'</tbody></table>';
+}
+
+/* ---- wajah + appliances ---- */
+function renderAppliances(){
+ $("applianceRows").innerHTML=state.appliances.length?state.appliances.map(function(a,i){
+  function field(label,key,ph){
+   var v=Number(a[key])>0?a[key]:"";
+   return '<div class="field"><label for="app-'+i+'-'+key+'">'+label+'</label><input id="app-'+i+'-'+key+'" type="number" inputmode="decimal" step="any" min="0" placeholder="'+ph+'" value="'+esc(v)+'" data-app="'+i+'" data-key="'+key+'"></div>';
+  }
+  return '<div class="app-row"><div class="field"><label for="app-'+i+'-name">Appliance</label><input id="app-'+i+'-name" type="text" value="'+esc(a.name)+'" data-app="'+i+'" data-key="name"></div>'+
+   field("Watts","watts","Watts likho")+field("Qty","qty","Qty")+field("Hours / day","hours","Hours likho")+field("Kam karein (hrs/day)","reduce","Kam hours")+
+   '<button type="button" class="del-btn" data-del-app="'+i+'" aria-label="Remove '+esc(a.name)+'">Remove</button></div>';
+ }).join(""):'<p class="help" style="padding:12px 0">Abhi koi appliance nahi likha. Upar preset se add karo, phir apni qty aur asal hours likho.</p>';
+}
+function renderWajah(){
+ var empty=!hasData();
+ $("wajahEmpty").innerHTML=empty?emptyHtml("Wajah ke liye pehle bill chahiye","Bill add karne ke baad yahan apne appliances ke hours likhoge, aur app batayega jump ki sab se bari wajah kaun si cheez ho sakti hai."):"";
+ $("wajahBody").hidden=empty;
+ if(empty)return;
+ var b=selected(),a=analyze(b),cur=a.cur;
+ if(!cur){$("culpritList").innerHTML='<p class="help">Is building ka bill add karo.</p>';$("wajahKpis").innerHTML="";$("diagnosisBox").innerHTML="";return;}
+ var est=estimatedUsage(),totalEst=est.reduce(function(t,x){return t+x.units;},0);
+ var gap=cur.units-totalEst,gapPct=cur.units>0?(gap/cur.units)*100:0,top=est[0];
+ $("wajahKpis").innerHTML=
+  '<div class="wkpi"><div class="label">Bill ki units · '+monthLabel(cur.month)+'</div><div class="value">'+fmt(cur.units)+'</div><div class="note">'+esc(b.name)+' · '+rs(cur.cost)+'</div></div>'+
+  '<div class="wkpi"><div class="label">Appliances se estimated</div><div class="value">'+fmt1(totalEst)+'</div><div class="note">'+est.length+' appliances ke likhe hours se</div></div>'+
+  '<div class="wkpi"><div class="label">Unaccounted gap</div><div class="value" style="color:'+(est.length&&Math.abs(gapPct)>20?'var(--red)':'var(--green)')+'">'+(est.length?(gap>=0?'+':'−')+fmt1(Math.abs(gap)):'—')+'</div><div class="note">'+(est.length?'Bill ka '+fmt1(Math.abs(gapPct))+'% '+(gap>=0?'explain nahi hota':'estimate zyada hai'):'Appliances likho, phir gap niklega')+'</div></div>';
+ var diagnosis,cls="";
+ if(a.cpuRise){cls=" rate";diagnosis="<strong>Diagnosis: masla istemal ka nahi, rate ka hai.</strong> Units taqreeban wohi ("+fmt(a.prev.units)+" → "+fmt(cur.units)+") lekin Rs/unit "+fmt1(a.cpuRise.pct)+"% barh gaya. Bill charges, taxes aur slab check karo.";}
+ else if(a.jump)diagnosis="<strong>Diagnosis: units waqai barhay hain (+"+fmt1(a.jump.pct)+"%).</strong> "+(top?"Sab se bara shak <strong>"+esc(top.a.name)+"</strong> hai — estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+"). Pehle isi ko check karo: is month zyada chala? Kharab to nahi?":"Neeche apne appliances ke hours likho taake shak wali cheez pakri ja sakay.")+" Meter reading bhi mila kar dekho.";
+ else if(a.prev)diagnosis="<strong>Diagnosis: koi unusual jump nahi.</strong> Units pichle month ke qareeb hain ("+fmt(a.prev.units)+" → "+fmt(cur.units)+"). "+(top?"Phir bhi sab se bara kharcha <strong>"+esc(top.a.name)+"</strong> ka hai — estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+").":"");
+ else diagnosis="<strong>Diagnosis: ye pehla bill hai.</strong> Agla month aate hi jump aur wajah nazar aayegi. "+(top?"Abhi sab se bara estimated kharcha <strong>"+esc(top.a.name)+"</strong> ka hai ("+fmt1(top.units)+" units/month).":"");
+ var gapNote;
+ if(!est.length)gapNote="Appliances ke hours abhi nahi likhe — neeche preset add karke apni qty aur asal hours/day likho, phir ranking aur gap ka hisaab lagega. Kuch bhi pehle se bhara nahi hai.";
+ else if(gapPct>20)gapNote="Bill mein <strong>"+fmt1(gap)+" units ("+fmt1(gapPct)+"%) aisi hain jo likhe appliances se explain nahi hotin</strong> — koi appliance missing hai, hours kam likhe hain, ya koi cheez chupke se bijli kha rahi hai (purana fridge, water motor, heater).";
+ else if(gapPct<-20)gapNote="Estimate bill se <strong>"+fmt1(-gap)+" units zyada</strong> hai — hours zyada likhe gaye hain. Asal hours theek karo.";
+ else gapNote="Estimate bill ke qareeb hai (farq sirf "+fmt1(Math.abs(gapPct))+"%) — ranking par bharosa kiya ja sakta hai.";
+ $("diagnosisBox").innerHTML='<div class="diagnosis'+cls+'">'+diagnosis+'<br><br>'+gapNote+'</div>';
+ var maxU=est.length?est[0].units:1;
+ $("culpritList").innerHTML=est.length?'<div class="culprit">'+est.map(function(x,i){
+  var share=totalEst>0?(x.units/totalEst)*100:0;
+  return '<div class="rank-item"><div class="rank-no">'+(i+1)+'</div><div class="rank-body">'+
+   '<div class="rank-title">'+esc(x.a.name)+(i===0?' — sab se bara shak':'')+'</div>'+
+   '<div class="rank-detail">'+fmt(x.a.watts)+'W × '+fmt(x.a.qty)+' × '+fmt1(x.a.hours)+' hrs/day = estimated <strong>'+fmt1(x.units)+' units/month</strong> · kul estimated ka '+fmt1(share)+'%</div>'+
+   '<div class="rank-bar"><i style="width:'+Math.max(4,Math.round(x.units/maxU*100))+'%"></i></div></div>'+
+   '<div class="rank-amt"><div class="rs" style="color:var(--ink)">'+rs(x.rs)+'</div><div class="per">per month est.</div></div></div>';
+ }).join("")+'</div>':'<p class="help" style="padding:12px 0">Abhi koi appliance count nahi ho raha. Neeche appliance add karke qty aur hours/day likho — ranking yahan aayegi.</p>';
+}
+
+/* ---- target + ranking ---- */
+function actionKey(r){return [r.a.name,r.a.watts,r.a.qty,r.a.reduce].join("|").toLowerCase();}
+function targetSelection(){
+ var target=Math.max(0,Number(state.targetRs)||0);
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;});
+ var sel=[],sum=0;
+ for(var i=0;i<ranked.length&&sum<target;i++){sel.push(ranked[i]);sum+=ranked[i].rs;}
+ return{target:target,ranked:ranked,selected:sel,selectedTotal:sum,maxTotal:ranked.reduce(function(t,r){return t+r.rs;},0)};
+}
+function renderTarget(){
+ var empty=!hasData();
+ $("targetEmpty").innerHTML=empty?emptyHtml("Target ke liye pehle bill chahiye","Bill add karo, phir Wajah Finder mein appliances ke hours aur kam karne ke hours likho — yahan aapke target ki checklist banegi."):"";
+ $("targetBody").hidden=empty;
+ if(empty)return;
+ var b=selected(),cur=b?latest(b):null,rate=ratePerUnit();
+ $("rateNote").textContent=cur?"Rate: "+b.name+" ke latest bill ("+monthLabel(cur.month)+") se Rs "+fmt1(rate)+"/unit.":"";
+ var input=$("targetRs");
+ if(document.activeElement!==input)input.value=state.targetRs>0?state.targetRs:"";
+ var sel=targetSelection();
+ var ranked=sel.ranked,maxRs=ranked.length?ranked[0].rs:1;
+ $("rankList").innerHTML=ranked.length?ranked.map(function(r,i){
+  return '<div class="rank-item"><div class="rank-no">'+(i+1)+'</div><div class="rank-body">'+
+   '<div class="rank-title">'+esc(r.a.name)+' roz '+fmt1(r.a.reduce)+' ghanta kam chalao</div>'+
+   '<div class="rank-detail">'+fmt(r.a.watts)+'W × '+fmt(r.a.qty)+' × '+fmt1(r.a.reduce)+' hrs × 30 din = <strong>'+fmt1(r.kwh)+' units/month</strong> bachengi</div>'+
+   '<div class="rank-bar"><i style="width:'+Math.max(4,Math.round(r.rs/maxRs*100))+'%"></i></div></div>'+
+   '<div class="rank-amt"><div class="rs">'+rs(r.rs)+'</div><div class="per">per month</div></div></div>';
+ }).join(""):'<p class="help" style="padding:12px 0">Abhi koi saving action nahi. Wajah Finder mein appliance add karke qty, hours aur “kam karein” hours likho.</p>';
+ var total=ranked.reduce(function(t,r){return t+r.rs;},0),totalKwh=ranked.reduce(function(t,r){return t+r.kwh;},0);
+ $("totalSaving").textContent=ranked.length?rs(total)+" / month":"—";
+ $("totalNote").textContent=ranked.length&&cur?"Saari changes kar lo to taqreeban "+fmt1(totalKwh)+" units/month bachengi — "+rs(cur.cost)+" wala bill taqreeban "+rs(Math.max(0,cur.cost-total))+" reh jayega. Estimate hai, guarantee nahi.":"";
+ var ticked=sel.selected.filter(function(r){return state.checkedActions[actionKey(r)];});
+ var tickedTotal=ticked.reduce(function(t,r){return t+r.rs;},0);
+ if(!ranked.length){
+  $("targetSummary").innerHTML="Pehle Wajah Finder mein appliances likho — phir target plan banega. <a href=\"#wajah\" style=\"color:var(--green);font-weight:700\">Wajah Finder kholo</a>";
+  $("targetChecklist").innerHTML="";
+ }else if(sel.target<=0){
+  $("targetSummary").textContent="Target likho — app best actions khud chun lega.";
+  $("targetChecklist").innerHTML="";
+ }else if(sel.selectedTotal>=sel.target){
+  $("targetSummary").innerHTML="Plan tayyar: sirf <strong>"+sel.selected.length+" action"+(sel.selected.length>1?"s":"")+"</strong> se <strong style='color:var(--green)'>"+rs(sel.selectedTotal)+"/month</strong> bach sakte hain — target "+rs(sel.target)+" pura.";
+  $("targetChecklist").innerHTML=checklistHtml(sel);
+ }else{
+  $("targetSummary").innerHTML="Saaray actions kar lo to zyada se zyada <strong style='color:var(--green)'>"+rs(sel.maxTotal)+"/month</strong> bach sakte hain — target "+rs(sel.target)+" se "+rs(sel.target-sel.maxTotal)+" kam. “Kam karein” hours barhao ya target kam rakho.";
+  $("targetChecklist").innerHTML=checklistHtml(sel);
+ }
+ var pct=sel.target>0?Math.min(100,Math.round(tickedTotal/sel.target*100)):0;
+ $("targetBar").style.width=pct+"%";
+ $("targetProgress").setAttribute("aria-valuenow",String(pct));
+ $("progressBig").textContent=sel.target>0?pct+"%":"—";
+ $("targetProgressText").textContent=sel.target>0
+  ?(tickedTotal>=sel.target?"Target pura! Tick kiye actions se "+rs(tickedTotal)+"/month ki bachat lock ho gayi."
+    :"Tick kiye actions se "+rs(tickedTotal)+" / "+rs(sel.target)+" — "+rs(Math.max(0,sel.target-tickedTotal))+" aur chahiye.")
+  :"Target likhte hi progress yahan nazar aayega.";
+}
+function checklistHtml(sel){
+ return sel.selected.map(function(r){
+  var key=actionKey(r),done=!!state.checkedActions[key];
+  return '<label class="check-item'+(done?' done':'')+'"><input type="checkbox" data-check="'+esc(key)+'"'+(done?' checked':'')+'>'+
+   '<span class="check-body"><span class="check-title">'+esc(r.a.name)+' roz '+fmt1(r.a.reduce)+' ghanta kam chalao</span>'+
+   '<span class="check-detail" style="display:block">'+fmt1(r.kwh)+' units/month bachengi · '+fmt(r.a.watts)+'W × '+fmt(r.a.qty)+'</span></span>'+
+   '<span class="check-amt">'+rs(r.rs)+'<small>per month</small></span></label>';
+ }).join("");
+}
+
+/* ---- urdu ---- */
+function urduLocalHtml(){
+ var b=selected(),a=analyze(b),cur=a.cur;
+ if(!cur)return "";
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
+ var p1="اس مہینے ("+monthLabel(cur.month)+") آپ کے <span class=\"num\">"+fmt(cur.units)+" یونٹ</span> آئے ہیں اور بل <span class=\"num\">"+rs(cur.cost)+"</span> ہے، یعنی تقریباً <span class=\"num\">Rs "+fmt1(cpu(cur))+" فی یونٹ</span>۔";
+ var p2;
+ if(a.jump)p2="یہ پچھلے مہینے کے "+fmt(a.prev.units)+" یونٹ سے <span class=\"num\">"+fmt1(a.jump.pct)+" فیصد زیادہ</span> ہے — یہ معمول سے بڑا اضافہ ہے۔ اے سی، گیزر اور میٹر ریڈنگ ضرور چیک کریں۔";
+ else if(a.cpuRise)p2="یونٹ تقریباً اتنے ہی ہیں ("+fmt(a.prev.units)+" سے "+fmt(cur.units)+") لیکن فی یونٹ قیمت <span class=\"num\">"+fmt1(a.cpuRise.pct)+" فیصد بڑھ گئی</span> ہے۔ بل کے چارجز اور ٹیکس چیک کریں۔";
+ else if(a.prev)p2="پچھلے مہینے "+fmt(a.prev.units)+" یونٹ تھے، اس مہینے "+fmt(cur.units)+" ہیں — کوئی غیر معمولی اضافہ نہیں، استعمال تقریباً معمول کے مطابق ہے۔";
+ else p2="یہ پہلا بل ہے، اگلے مہینے سے موازنہ شروع ہو جائے گا۔";
+ var p3=top?"سب سے زیادہ بچت <span class=\"num\">"+esc(top.a.name)+"</span> روزانہ "+fmt1(top.a.reduce)+" گھنٹہ کم چلانے سے ہوگی — تقریباً <span class=\"num\">"+rs(top.rs)+" ماہانہ</span>۔"
+  :"بچت کے لیے Wajah Finder میں اپنے آلات اور ان کے گھنٹے شامل کریں۔";
+ return "<p>۱۔ "+p1+"</p><p>۲۔ "+p2+"</p><p>۳۔ "+p3+"</p>";
+}
+function renderUrdu(){
+ var empty=!hasData();
+ $("urduEmpty").innerHTML=empty?emptyHtml("Urdu summary ke liye pehle bill chahiye","Apna bill add karo — phir yahan usi bill ki Urdu summary 3 points mein aayegi, awaz aur WhatsApp ke saath."):"";
+ $("urduBody").hidden=empty;
+ if(!empty)$("urduText").innerHTML=urduLocalHtml();
+}
+
+function renderBuildingSelect(keep){
+ var sel=$("billBuilding"),current=keep?sel.value:(state.selectedId||"__new__");
+ sel.innerHTML=state.buildings.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.name)+' ('+esc(b.rooms)+' rooms)</option>';}).join("")+
+  '<option value="__new__">+ Nayi building add karo…</option>';
+ sel.value=current;
+ if(sel.value!==current)sel.value=state.buildings.length?(state.selectedId||state.buildings[0].id):"__new__";
+ toggleNewBuilding();
+}
+function toggleNewBuilding(){
+ var isNew=$("billBuilding").value==="__new__";
+ $("newBuildingFields").hidden=!isNew;$("newRoomsField").hidden=!isNew;
+}
+function renderAll(){
+ renderDashboard();renderCompare();renderWajah();renderTarget();renderUrdu();
+ if(demoIndex>=0)updateDemo(false);
+}
+
+/* ---- presets ---- */
+PRESETS.forEach(function(p){
+ var btn=document.createElement("button");
+ btn.type="button";btn.className="preset";
+ btn.textContent="+ "+p.name+" · typical "+p.watts+"W";
+ btn.addEventListener("click",function(){
+  state.appliances.push({name:p.name,watts:p.watts,qty:0,hours:0,reduce:0});
+  save();renderAppliances();renderAll();
+  toast(esc(p.name)+" add ho gaya — qty aur apne asal hours likho, watts check kar lo.");
+ });
+ $("presets").appendChild(btn);
+});
+
+/* ---- gemini ---- */
+function geminiKey(){return $("geminiKey").value.trim();}
+function callGemini(parts){
+ return fetch(GEMINI_URL,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":geminiKey()},
+  body:JSON.stringify({contents:[{parts:parts}]})}).then(function(res){
+  return res.json().catch(function(){return{};}).then(function(data){
+   if(!res.ok)throw new Error(data&&data.error&&data.error.message?data.error.message:("HTTP "+res.status));
+   var text="";try{text=data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");}catch(e){}
+   if(!text)throw new Error("Gemini ne khaali jawab diya.");
+   return text;
+  });
+ });
+}
+$("billPhoto").addEventListener("change",function(ev){
+ var file=ev.target.files&&ev.target.files[0];
+ photoData=null;$("photoPreview").hidden=true;
+ if(!file)return;
+ if(!/^image\//.test(file.type)){showMsg($("billMsg"),"Ye image file nahi hai — bill ki photo (JPG/PNG) chuno. Manual entry phir bhi chalegi.","err");return;}
+ var reader=new FileReader();
+ reader.onload=function(){
+  var dataUrl=String(reader.result||"");
+  photoData={mime:file.type,base64:dataUrl.slice(dataUrl.indexOf(",")+1)};
+  var img=$("photoPreview");img.src=dataUrl;img.hidden=false;
+  showMsg($("billMsg"),"Photo ready hai. Gemini key daal kar “Photo se bill parho” dabao — ya values khud likh kar save karo. Photo kahin save nahi hogi.","info");
+ };
+ reader.onerror=function(){showMsg($("billMsg"),"Photo parhi nahi gayi — doosri photo try karo ya manual entry karo.","err");};
+ reader.readAsDataURL(file);
+});
+$("geminiKey").addEventListener("input",function(){
+ try{if(geminiKey())sessionStorage.setItem(SS_KEY,geminiKey());else sessionStorage.removeItem(SS_KEY);}catch(e){}
+});
+try{var sk=sessionStorage.getItem(SS_KEY);if(sk)$("geminiKey").value=sk;}catch(e){}
+
+$("readPhotoBtn").addEventListener("click",function(){
+ var msg=$("billMsg");
+ if(!photoData){showMsg(msg,"Pehle bill ki photo chuno, phir ye button dabao. Ya month, units aur cost khud likh kar save karo.","err");return;}
+ if(!geminiKey()){showMsg(msg,"Gemini API key nahi dali — key dalo ya values khud likh kar save karo. Manual entry ke liye key ki zaroorat nahi.","err");return;}
+ var btn=this;btn.disabled=true;btn.classList.add("loading");
+ $("readPhotoLabel").textContent="Gemini bill parh raha hai…";
+ var prompt="Read this electricity bill photo. Return ONLY a JSON object, no markdown, no explanation, with exactly these fields: {\"month\": \"YYYY-MM\", \"units\": number, \"amount\": number}. month is the billing month, units is total units consumed (kWh), amount is the total payable amount in PKR. Do not include any name, account number, address or other personal details.";
+ callGemini([{text:prompt},{inline_data:{mime_type:photoData.mime,data:photoData.base64}}]).then(function(text){
+  var cleaned=text.replace(/```json/gi,"").replace(/```/g,"").trim();
+  var start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
+  if(start<0||end<0)throw new Error("Jawab samajh nahi aaya.");
+  var data=JSON.parse(cleaned.slice(start,end+1)),filled=[];
+  if(data.month&&/^\d{4}-\d{2}$/.test(String(data.month))){$("billMonth").value=data.month;filled.push("month");}
+  if(isFinite(Number(data.units))){$("billUnits").value=Number(data.units);filled.push("units");}
+  if(isFinite(Number(data.amount))){$("billCost").value=Number(data.amount);filled.push("amount");}
+  if(!filled.length)throw new Error("Photo se month/units/amount nahi mila — saaf photo try karo ya manual likho.");
+  showMsg(msg,"Gemini ne parh liya: "+filled.join(", ")+" form mein bhar diye hain. Values bill se check karo, ghalat hon to theek karke “Bill Save Karein” dabao. Photo save nahi hui.","ok");
+  $("billUnits").focus();
+ }).catch(function(err){
+  showMsg(msg,"Gemini se bill nahi parha gaya ("+err.message+"). Key aur photo check karo — ya values khud likh kar save karo, manual entry bilkul chalegi.","err");
+ }).then(function(){btn.disabled=false;btn.classList.remove("loading");$("readPhotoLabel").textContent="Photo se bill parho (Gemini)";});
+});
+
+$("urduGeminiBtn").addEventListener("click",function(){
+ var msg=$("urduMsg"),b=selected(),a=analyze(b),cur=a.cur;
+ if(!cur){showMsg(msg,"Pehle bill add karo, phir Urdu summary banegi.","err");return;}
+ if(!geminiKey()){showMsg(msg,"Gemini key nahi dali — saath wali Urdu summary bina key ke ready hai. Gemini version ke liye Add Bill page par key dalo.","info");return;}
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
+ var btn=this;btn.disabled=true;btn.classList.add("loading");
+ btn.querySelector("span").textContent="Gemini Urdu likh raha hai…";
+ var prompt="Write a simple Urdu-script explanation of this electricity bill in exactly 3 short numbered points. Point 1: this month's usage and amount. Point 2: change versus last month. Point 3: the single highest-saving action. Use ONLY these facts, do not invent any tariff or extra numbers:\nBuilding: "+b.name+"\nMonth: "+monthLabel(cur.month)+"\nUnits: "+cur.units+"\nAmount: Rs "+cur.cost+"\nCost per unit: Rs "+fmt1(cpu(cur))+
+  (a.prev?"\nPrevious month units: "+a.prev.units+"\nPrevious month amount: Rs "+a.prev.cost+"\nUnits change: "+pctText(a.unitChange):"\nNo previous month data.")+
+  (top?"\nTop saving action: use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month.":"")+
+  "\nReply in Urdu script only.";
+ callGemini([{text:prompt}]).then(function(text){
+  var lines=text.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
+  $("urduText").innerHTML=lines.map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
+  showMsg(msg,"Gemini Urdu summary ready hai.","ok");
+ }).catch(function(err){
+  renderUrdu();
+  showMsg(msg,"Gemini se summary nahi bani ("+err.message+") — local Urdu summary dikha di hai.","err");
+ }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Gemini se Urdu summary banao";});
+});
+
+/* ---- events ---- */
+$("buildingPills").addEventListener("click",function(ev){
+ var btn=ev.target.closest("[data-building]");if(!btn)return;
+ state.selectedId=btn.getAttribute("data-building");save();renderAll();renderBuildingSelect(false);
+});
+$("billBuilding").addEventListener("change",toggleNewBuilding);
+$("billForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var msg=$("billMsg"),month=$("billMonth").value,units=Number($("billUnits").value),cost=Number($("billCost").value);
+ if(!/^\d{4}-\d{2}$/.test(month)){showMsg(msg,"Month chuno — bill kis month ka hai?","err");$("billMonth").focus();return;}
+ if(!(units>0)){showMsg(msg,"Units likho — bill par kitni units aayi hain?","err");$("billUnits").focus();return;}
+ if(!(cost>0)){showMsg(msg,"Total cost (Rs) likho — bill ki kul raqam.","err");$("billCost").focus();return;}
+ var building;
+ if($("billBuilding").value==="__new__"){
+  var name=$("newBuildingName").value.trim();
+  var rooms=Math.round(Number($("newBuildingRooms").value)||0);
+  if(!name){showMsg(msg,"Building ka naam likho.","err");$("newBuildingName").focus();return;}
+  if(!(rooms>=1)){showMsg(msg,"Rooms ki tadaad likho — fair compare ke liye chahiye.","err");$("newBuildingRooms").focus();return;}
+  building={id:"b-"+Date.now().toString(36),name:name,rooms:rooms,bills:[]};
+  state.buildings.push(building);
+ }else{
+  building=state.buildings.filter(function(x){return x.id===$("billBuilding").value;})[0]||selected();
+ }
+ var existing=null;
+ building.bills.forEach(function(x){if(x.month===month)existing=x;});
+ if(existing){existing.units=units;existing.cost=cost;}
+ else building.bills.push({month:month,units:units,cost:cost});
+ state.selectedId=building.id;save();renderAll();renderBuildingSelect(false);
+ showMsg(msg,(existing?"Bill update ho gaya: ":"Bill save ho gaya: ")+building.name+", "+monthLabel(month)+" — "+fmt(units)+" units, "+rs(cost)+" (Rs "+fmt1(cost/units)+"/unit).","ok");
+ toast("Bill save ho gaya — "+esc(building.name)+", "+monthLabel(month));
+ location.hash="#dashboard";
+});
+$("compareTable").addEventListener("click",function(ev){
+ var btn=ev.target.closest("[data-del-bill]");if(!btn)return;
+ var parts=btn.getAttribute("data-del-bill").split("|");
+ var b=state.buildings.filter(function(x){return x.id===parts[0];})[0];if(!b)return;
+ b.bills=b.bills.filter(function(x){return x.month!==parts[1];});
+ if(!b.bills.length){
+  state.buildings=state.buildings.filter(function(x){return x.id!==b.id;});
+  if(state.selectedId===b.id)state.selectedId=state.buildings.length?state.buildings[0].id:null;
+ }
+ save();renderAll();renderBuildingSelect(true);
+ toast("Bill delete ho gaya — "+esc(b.name)+", "+monthLabel(parts[1]));
+});
+$("applianceRows").addEventListener("input",function(ev){
+ var input=ev.target.closest("[data-app]");if(!input)return;
+ var i=Number(input.getAttribute("data-app")),key=input.getAttribute("data-key");
+ if(!state.appliances[i])return;
+ state.appliances[i][key]=key==="name"?input.value:(Number(input.value)||0);
+ save();renderWajah();renderTarget();renderUrdu();
+});
+$("applianceRows").addEventListener("click",function(ev){
+ var btn=ev.target.closest("[data-del-app]");if(!btn)return;
+ var removed=state.appliances.splice(Number(btn.getAttribute("data-del-app")),1)[0];
+ save();renderAppliances();renderAll();
+ if(removed)toast(esc(removed.name)+" remove ho gaya.");
+});
+$("targetRs").addEventListener("input",function(){
+ state.targetRs=Math.max(0,Number(this.value)||0);save();renderTarget();
+});
+$("targetChecklist").addEventListener("change",function(ev){
+ var box=ev.target.closest("[data-check]");if(!box)return;
+ var key=box.getAttribute("data-check");
+ if(box.checked)state.checkedActions[key]=true;else delete state.checkedActions[key];
+ save();renderTarget();
+ var boxes=$("targetChecklist").querySelectorAll("[data-check]");
+ for(var i=0;i<boxes.length;i++)if(boxes[i].getAttribute("data-check")===key)boxes[i].focus();
+});
+$("urduSpeakBtn").addEventListener("click",function(){
+ var msg=$("urduMsg");
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+  showMsg(msg,"Is browser mein Urdu voice available nahi hai — summary parh lo, ya WhatsApp par bhej do.","err");return;
+ }
+ if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();$("speakLabel").textContent="Urdu suno";return;}
+ var text=($("urduText").innerText||"").replace(/\s+/g," ").trim();
+ if(!text){showMsg(msg,"Pehle bill add karo, phir Urdu summary sun sakoge.","err");return;}
+ var utter=new SpeechSynthesisUtterance(text);
+ utter.lang="ur-PK";utter.rate=0.95;
+ try{var voices=window.speechSynthesis.getVoices()||[];
+  for(var i=0;i<voices.length;i++)if(/^ur([-_]|$)/i.test(voices[i].lang)){utter.voice=voices[i];break;}}catch(e){}
+ utter.onend=utter.onerror=function(){$("speakLabel").textContent="Urdu suno";};
+ window.speechSynthesis.cancel();window.speechSynthesis.speak(utter);
+ $("speakLabel").textContent="Roko";
+ showMsg(msg,"Urdu summary sunai ja rahi hai — rokne ke liye dobara dabao. Awaz na aaye to device mein Urdu voice install karni hogi.","info");
+});
+$("whatsappBtn").addEventListener("click",function(){
+ var b=selected(),a=analyze(b),cur=a.cur;
+ if(!cur){showMsg($("urduMsg"),"Pehle bill add karo, phir WhatsApp summary banegi.","err");return;}
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
+ var lines=["Bijli Buddy — bill summary",
+  b.name+" · "+monthLabel(cur.month)+": "+fmt(cur.units)+" units, "+rs(cur.cost)+" (Rs "+fmt1(cpu(cur))+"/unit)"];
+ if(a.jump)lines.push("Unusual jump: units pichle month se +"+fmt1(a.jump.pct)+"% barh gaye ("+fmt(a.prev.units)+" → "+fmt(cur.units)+"). Wajah check karein!");
+ else if(a.cpuRise)lines.push("Units wohi hain lekin Rs/unit +"+fmt1(a.cpuRise.pct)+"% barh gaya — bill charges check karein.");
+ else if(a.prev)lines.push("Koi unusual jump nahi — units pichle month ke qareeb hain ("+fmt(a.prev.units)+" → "+fmt(cur.units)+").");
+ if(top)lines.push("Sab se bari bachat: "+top.a.name+" roz "+fmt1(top.a.reduce)+" ghanta kam chalao = taqreeban "+rs(top.rs)+"/month.");
+ lines.push("Bill samjho, bijli bachao.");
+ window.open("https://wa.me/?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+});
+var clearArmed=false,clearTimer=null;
+function clearData(){
+ var btns=document.querySelectorAll("#clearBtn,#clearBtnMobile");
+ if(!clearArmed){
+  clearArmed=true;
+  btns.forEach(function(b){b.textContent="Pakka? Saara data delete — dobara dabao";});
+  toast("Saara data delete ho jayega aur wapas nahi aayega. Pakka hai to button dobara dabao.");
+  clearTimeout(clearTimer);
+  clearTimer=setTimeout(function(){clearArmed=false;btns.forEach(function(b){b.textContent="Mera data clear karo";});},5000);
+  return;
+ }
+ clearArmed=false;clearTimeout(clearTimer);
+ btns.forEach(function(b){b.textContent="Mera data clear karo";});
+ state=emptyState();save();
+ renderAll();renderBuildingSelect(false);renderAppliances();
+ hideMsg($("billMsg"));hideMsg($("urduMsg"));
+ toast("Data clear ho gaya — ab bilkul khaali hai, apna pehla bill add karo.");
+ location.hash="#dashboard";
+}
+document.querySelectorAll("#clearBtn,#clearBtnMobile").forEach(function(b){b.addEventListener("click",clearData);});
+
+/* ---- demo ---- */
+var demoIndex=-1;
+function demoSteps(){
+ var b=selected(),a=analyze(b),cur=a.cur;
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;}),topSave=ranked[0];
+ var est=estimatedUsage(),culprit=est[0],sel=targetSelection();
+ var step2;
+ if(a.jump)step2=esc(b.name)+" ke latest bill mein <strong>"+fmt(cur.units)+" units</strong> aaye — pichle month ke "+fmt(a.prev.units)+" se <strong>+"+fmt1(a.jump.pct)+"% zyada</strong>. Isi liye laal unusual-jump alert khud lag gaya: 20% ya zyada ka jump app foran pakar leta hai.";
+ else if(a.cpuRise)step2="Units taqreeban wohi hain lekin Rs/unit <strong>+"+fmt1(a.cpuRise.pct)+"% barh gaya</strong> — app alag alert deta hai ke masla rate ka hai.";
+ else if(cur&&a.prev)step2="Units "+fmt(a.prev.units)+" se "+fmt(cur.units)+" hui hain — koi unusual jump nahi. Jump 20% se zyada ho to yehi alert laal ho jata hai.";
+ else step2="Har naya bill pichle month se compare hota hai. Units <strong>20% ya zyada</strong> barh jayen to laal unusual-jump alert lag jata hai. Abhi data khaali hai — pehle apna bill add karo.";
+ return[
+  {page:"add-bill",ord:"1st",title:"Bill do",text:"Bill ki <strong>photo upload karo</strong> — Gemini month, units aur amount nikaal lega, aap check karke Save dabao. Photo na ho to values haath se likho."+(cur?" Masalan "+esc(b.name)+" ka "+monthLabel(cur.month)+" bill: <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>.":" Site par koi fake data nahi — jo aap likhoge wahi dikhega.")},
+  {page:"dashboard",ord:"2nd",title:"Jump pakro",text:step2},
+  {page:"compare",ord:"3rd",title:"Compare karo",text:"Saari buildings aur months <strong>side by side</strong>. Fair ranking <strong>units per room</strong> par hai."+(cur?" "+esc(b.name)+" abhi <strong>"+fmt1(cur.units/Math.max(1,b.rooms))+" units/room</strong> par hai.":"")},
+  {page:"wajah",ord:"4th",title:"Wajah dhoondo",text:culprit?"<strong>Wajah Finder</strong> batata hai bijli kha kaun raha hai. Sab se bara shak: <strong>"+esc(culprit.a.name)+"</strong>, estimated "+fmt1(culprit.units)+" units/month ("+rs(culprit.rs)+").":"<strong>Wajah Finder</strong> mein apne appliances ke asal hours likho — app shak ki ranking aur bill se gap batayega."},
+  {page:"target",ord:"5th",title:"Saving target rakho",text:"Target likho"+(sel.target>0?" — abhi <strong>"+rs(sel.target)+"/month</strong> set hai":"")+" — app best actions chun kar <strong>tickable checklist</strong> bana deta hai."+(topSave?" Pehla action: "+esc(topSave.a.name)+" roz "+fmt1(topSave.a.reduce)+" ghanta kam = taqreeban <strong>"+rs(topSave.rs)+"/month</strong>.":"")},
+  {page:"urdu",ord:"6th",title:"Urdu mein samjho",text:"Aakhir mein poora bill <strong>Urdu ke 3 points</strong> mein. Parho, <strong>“Urdu suno”</strong> se suno, ya <strong>WhatsApp summary</strong> bhej do.<br><strong>Flow: Bill → Jump → Compare → Wajah → Target → Urdu.</strong>"}
+ ];
+}
+function updateDemo(go){
+ var steps=demoSteps();
+ demoIndex=Math.max(0,Math.min(steps.length-1,demoIndex));
+ var step=steps[demoIndex];
+ $("demoProgress").textContent="Step "+(demoIndex+1)+"/"+steps.length;
+ $("demoBar").style.width=((demoIndex+1)/steps.length*100)+"%";
+ $("demoTitle").innerHTML='<span class="ord">'+step.ord+'</span> — '+esc(step.title);
+ $("demoText").innerHTML=step.text;
+ $("demoDots").innerHTML=steps.map(function(s,i){
+  return '<button type="button" class="demo-dot'+(i===demoIndex?" now":i<demoIndex?" done":"")+'" data-demo-goto="'+i+'" aria-label="Demo step '+(i+1)+': '+esc(s.title)+'">'+(i+1)+'</button>';
+ }).join("");
+ $("demoBack").disabled=demoIndex===0;
+ $("demoNext").textContent=demoIndex===steps.length-1?"Khatam karo ✓":"Agla step →";
+ if(go&&currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
+}
+function startDemo(at){
+ demoIndex=Number(at)||0;
+ $("demoCard").hidden=false;
+ updateDemo(true);
+ try{$("demoNext").focus({preventScroll:true});}catch(e){$("demoNext").focus();}
+}
+function closeDemo(finished){
+ demoIndex=-1;$("demoCard").hidden=true;
+ if(finished)toast("Demo khatam — ab apna bill add karke khud try karo.");
+}
+document.querySelectorAll("[data-demo-start]").forEach(function(el){
+ el.addEventListener("click",function(){startDemo(el.getAttribute("data-demo-start"));});
+});
+$("demoNext").addEventListener("click",function(){
+ if(demoIndex<0)return;
+ if(demoIndex>=demoSteps().length-1){closeDemo(true);return;}
+ demoIndex++;updateDemo(true);
+});
+$("demoBack").addEventListener("click",function(){if(demoIndex>0){demoIndex--;updateDemo(true);}});
+$("demoClose").addEventListener("click",function(){closeDemo(false);});
+$("demoDots").addEventListener("click",function(ev){
+ var dot=ev.target.closest("[data-demo-goto]");if(!dot)return;
+ demoIndex=Number(dot.getAttribute("data-demo-goto"))||0;updateDemo(true);
+});
+document.addEventListener("keydown",function(ev){
+ if(demoIndex<0)return;
+ if(ev.key==="Escape"){closeDemo(false);return;}
+ if(ev.target&&ev.target.closest&&ev.target.closest("input,textarea,select"))return;
+ if(ev.key==="ArrowRight"){ev.preventDefault();$("demoNext").click();}
+ else if(ev.key==="ArrowLeft"&&demoIndex>0){demoIndex--;updateDemo(true);}
+});
+
+/* ---- init ---- */
+var now=new Date();
+$("billMonth").value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+renderBuildingSelect(false);
+renderAppliances();
+renderAll();
+save();
+var startPage=pageFromHash();
+if(!PAGES.some(function(p){return p.id===startPage;})){
+ try{startPage=localStorage.getItem(PAGE_KEY)||"dashboard";}catch(e){startPage="dashboard";}
+}
+showPage(startPage);
+})();
+</script>
+</body>
+</html>
