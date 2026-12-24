@@ -656,6 +656,30 @@ body.buddy-auth .buddy-btn{width:76px!important;height:76px!important;min-height
 .buddy-skills .sk-head{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .buddy-skills button{text-align:left;border:0;background:#F1F3EC;color:var(--ink);font-weight:700;font-size:12.5px;padding:7px 10px;min-height:34px;border-radius:10px}
 .buddy-skills button:hover{background:var(--greenbg);color:var(--green2)}
+
+/* ---- declutter pass: breathing room, bigger type, bubble off content ---- */
+.page-wrap{max-width:1180px;padding:36px 36px 150px}
+.page-head{padding:34px 36px 30px;margin-bottom:28px;border-radius:20px}
+.page-head h1{font-size:clamp(34px,4.5vw,46px)}
+.page-head p{font-size:16.5px;line-height:1.65;margin-top:10px}
+.card{padding:30px;border-radius:18px}
+.dash-grid{gap:24px}
+.kpis{gap:18px}
+.urdu-hero{padding:24px 28px;margin-bottom:24px;border-radius:18px;gap:18px}
+.urdu-hero h2{font-size:clamp(24px,3vw,30px)}
+.urdu-hero p{font-size:15.5px;line-height:1.65}
+.page .card+.card,.page section+section{margin-top:24px}
+body{font-size:16px;line-height:1.6}
+.buddy-bubble{width:min(272px,calc(100vw - 24px));padding:24px 28px 20px}
+.buddy-text{font-size:13.5px;line-height:1.55}
+.buddy-title{font-size:15.5px}
+@media(max-width:640px){
+ .page-wrap{padding:22px 18px 170px}
+ .page-head{padding:26px 22px 22px;margin-bottom:22px}
+ .card{padding:22px}
+ .dash-grid{gap:18px}
+ .urdu-hero{padding:20px}
+}
 </style>
 </head>
 <body class="buddy-auth">
