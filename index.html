@@ -676,20 +676,10 @@ body.buddy-auth .buddy-btn{width:76px!important;height:76px!important;min-height
   <div class="auth-buddy-space" aria-hidden="true"></div>
  </section>
  <section class="auth-panel">
- <div class="auth-card" role="dialog" aria-label="Sign in to Bijli Buddy">
-  <h2 class="auth-welcome" id="authHeading">Welcome back</h2>
-  <p class="auth-welcome-sub" id="authSub">Sign in to your workspace.</p>
-  <div class="auth-tabs" role="tablist" aria-label="Sign in or sign up">
-   <button class="auth-tab" type="button" id="tabSignIn" role="tab" aria-selected="true">Sign in</button>
-   <button class="auth-tab" type="button" id="tabSignUp" role="tab" aria-selected="false">Sign up</button>
-  </div>
-  <form class="auth-form" id="signInForm" novalidate>
-   <div class="field"><label for="signInEmail">Email</label><input type="email" id="signInEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
-   <div class="field"><label for="signInPassword">Password</label><input type="password" id="signInPassword" placeholder="Enter your password" autocomplete="current-password"></div>
-   <div class="msg auth-msg" id="signInMsg" role="alert"></div>
-   <button class="btn" type="submit">Sign in</button>
-  </form>
-  <form class="auth-form" id="signUpForm" novalidate hidden>
+ <div class="auth-card" role="dialog" aria-label="Create your Bijli Buddy account">
+  <h2 class="auth-welcome" id="authHeading">Create your account</h2>
+  <p class="auth-welcome-sub" id="authSub">Your own workspace, your own bills — Buddy will guide you.</p>
+  <form class="auth-form" id="signUpForm" novalidate>
    <div class="field"><label for="signUpName">Name</label><input type="text" id="signUpName" placeholder="Enter your name" autocomplete="name"></div>
    <div class="field"><label for="signUpEmail">Email</label><input type="email" id="signUpEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
    <div class="field"><label for="signUpPassword">Password</label><input type="password" id="signUpPassword" placeholder="At least 6 characters" autocomplete="new-password"><span class="help">At least 6 characters.</span></div>
@@ -2570,8 +2560,6 @@ var BUDDY_PAGE_TIPS={
  "urdu":"Here is your bill in 3 simple points. Press Listen to summary to hear it, or send it on WhatsApp."
 };
 var BUDDY_FIELD_TIPS={
- signInEmail:"Enter the email you signed up with — or tap Login as guest below.",
- signInPassword:"Your password stays in this browser.",
  signUpName:"Tell me your name — your workspace will be yours alone.",
  signUpEmail:"Use a real-looking email; each account keeps its own bills.",
  signUpPassword:"At least 6 characters, please.",
@@ -2635,7 +2623,7 @@ function buddySay(text,mood,opts){
   buddyRevertTimer=setTimeout(function(){
    if(guidePhase)return;
    buddySetMood("guide");
-   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or login as guest in one tap.";
+   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.";
   },7000);
  }
 }
@@ -2700,8 +2688,8 @@ function buddyOnMsg(el,text,kind){
   var line;
   if(/wrong password/i.test(text))line="Hey! Wrong password — check it and try again.";
   else if(/mismatch|differ from the bill photo/i.test(text))line="Hey! Those numbers don't match the bill photo. Check again before saving.";
-  else if(/no account found/i.test(text))line="Hey! No account for that email. Sign up first, or login as guest.";
-  else if(/already exists/i.test(text))line="Hey! That email already has an account. Sign in instead.";
+  else if(/no account found/i.test(text))line="Hey! Sign up first, or login as guest.";
+  else if(/already exists/i.test(text))line="Hey! That email already has an account. Use a different email, or login as guest.";
   else if(/storage is full|blocked/i.test(text))line="Careful — that could not be saved. Free up browser storage, then try again.";
   else if(/gemini|photo|unavailable|not an image/i.test(text))line="Hmm, photo reading is unavailable right now. Enter the values manually — that always works.";
   else line="Hey! Check that again — "+text.charAt(0).toLowerCase()+text.slice(1);
@@ -2720,7 +2708,7 @@ function buddyOnSignIn(user){
 function buddyOnSignOut(){
  guideEnd("silent");
  if(buddyPrefs().dismissed){buddyOpen(false);return;}
- buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or login as guest in one tap.","guide");
+ buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.","guide");
 }
 $("buddyClose").addEventListener("click",function(){
  buddyStopVoice();
@@ -2742,7 +2730,7 @@ $("buddyBtn").addEventListener("click",function(){
  if(open){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
-  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or login as guest in one tap.","happy",{force:true});
+  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.","happy",{force:true});
   buddyShowSkills(true);
   if(currentUser){
    buddyShowSkills(true);
@@ -2825,15 +2813,11 @@ if(buddyPrefs().dismissed)buddyOpen(false);
 
 /* ---- auth (local-only demo auth) ---- */
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
-function setAuthTab(signUp){
- $("tabSignIn").setAttribute("aria-selected",String(!signUp));
- $("tabSignUp").setAttribute("aria-selected",String(signUp));
- $("signInForm").hidden=signUp;$("signUpForm").hidden=!signUp;
- $("authHeading").textContent=signUp?"Create your account":"Welcome back";
- $("authSub").textContent=signUp?"Your own workspace, your own bills — Buddy will guide you.":"Sign in to your workspace.";
+function setAuthTab(){
+ $("signUpForm").hidden=false;
+ $("authHeading").textContent="Create your account";
+ $("authSub").textContent="Your own workspace, your own bills — Buddy will guide you.";
 }
-$("tabSignIn").addEventListener("click",function(){setAuthTab(false);$("signInEmail").focus();});
-$("tabSignUp").addEventListener("click",function(){setAuthTab(true);$("signUpName").focus();});
 function signInUser(user,welcome){
  currentUser=user;
  storageSet(SESSION_KEY,user.id);
@@ -2865,25 +2849,14 @@ function signOutUser(){
  renderAppliances();
  renderAll();
  $("sideUser").innerHTML="";
- setAuthTab(false);
- hideMsg($("signInMsg"));hideMsg($("signUpMsg"));
+ setAuthTab();
+ hideMsg($("signUpMsg"));
  $("authScreen").hidden=false;document.body.classList.add("buddy-auth");
  if(typeof buddyOnSignOut==="function")buddyOnSignOut();
- $("signInEmail").focus();
+ $("signUpName").focus();
  toast("Signed out. Your data stays saved in your account in this browser.");
 }
 $("signOutBtn").addEventListener("click",signOutUser);
-$("signInForm").addEventListener("submit",function(ev){
- ev.preventDefault();
- var email=$("signInEmail").value.trim().toLowerCase(),password=$("signInPassword").value,msg=$("signInMsg");
- if(!validEmail(email)){showMsg(msg,"Enter a valid email address.","err");$("signInEmail").focus();return;}
- if(!password){showMsg(msg,"Enter your password.","err");$("signInPassword").focus();return;}
- var user=loadUsers().filter(function(u){return u.email===email;})[0];
- if(!user){showMsg(msg,"No account found for this email. Sign up first, or login as guest below.","err");return;}
- if(user.passHash!==hashPassword(email,password)){showMsg(msg,"Wrong password for this email. Check it and try again.","err");$("signInPassword").focus();return;}
- hideMsg(msg);
- signInUser(user,"Welcome back, "+esc(user.name)+".");
-});
 $("signUpForm").addEventListener("submit",function(ev){
  ev.preventDefault();
  var name=$("signUpName").value.trim(),email=$("signUpEmail").value.trim().toLowerCase(),password=$("signUpPassword").value,msg=$("signUpMsg");
@@ -2892,7 +2865,7 @@ $("signUpForm").addEventListener("submit",function(ev){
  if(password.length<6){showMsg(msg,"Choose a password of at least 6 characters.","err");$("signUpPassword").focus();return;}
  var users=loadUsers();
  if(users.some(function(u){return u.email===email;})){
-  showMsg(msg,"An account with this email already exists. Sign in instead.","err");return;
+  showMsg(msg,"An account with this email already exists. Use a different email, or login as guest below.","err");return;
  }
  var user={id:"u-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36),
   name:name,email:email,passHash:hashPassword(email,password)};
