@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#14532D">
-<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, jump alerts, cause finder, mismatch guard, Urdu summary with audio.">
+<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, demo data, mismatch guard, Urdu summary with audio, solar payback.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Bijli Buddy — Understand your bill, save electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -392,10 +392,84 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  td::before{content:attr(data-label);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);text-align:left;padding-top:3px}
  .rank-amt .rs{font-size:16px}
 }
+
+
+/* Sample data / Urdu hero / solar */
+.sample-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed #B9C4AE;background:#fff;padding:12px 16px;margin-bottom:12px;font-weight:600;line-height:1.55}
+.sample-bar.active{border:2px solid var(--amber);background:var(--amberbg)}
+.sample-bar .spacer{flex:1}
+.sample-tag{display:inline-block;background:var(--amber);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;vertical-align:2px}
+.urdu-hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--green);color:#fff;padding:16px 20px;margin-bottom:12px}
+.urdu-hero h2{margin:0;font-size:clamp(21px,3vw,27px);letter-spacing:-.02em}
+.urdu-hero p{margin:5px 0 0;color:#E3EEDD;font-weight:500;line-height:1.55;max-width:560px}
+.urdu-hero .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.urdu-hero .btn.urdu-listen{flex:0 1 auto;background:#fff;color:var(--green2)}
+.urdu-hero .btn.urdu-listen:hover{background:var(--greenbg)}
+.urdu-hero .btn.secondary{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.urdu-hero .btn.secondary:hover{border-color:#fff;color:#fff}
+.urdu-hero .msg{flex-basis:100%;margin-top:2px}
+.solar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.solar-out{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1020px){.solar-grid,.solar-out{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.solar-grid,.solar-out{grid-template-columns:1fr}.urdu-hero{padding:14px 16px}.urdu-hero h2{font-size:20px}.urdu-hero p{font-size:14px}.urdu-hero .hero-actions{margin-left:0;width:100%}.urdu-hero .hero-actions .btn{flex:1;padding:10px 12px;font-size:15px}.urdu-hero .btn.urdu-listen{flex:1.5;min-height:54px}.sample-bar .btn{width:100%}}
+
+/* ---- Buddy mascot (inline SVG, no external assets) ---- */
+.buddy-wrap{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.buddy-bubble{pointer-events:auto;width:min(308px,calc(100vw - 36px));background:#fff;border:2px solid var(--green);box-shadow:0 18px 40px -14px rgba(14,61,32,.45);padding:13px 15px 12px;position:relative}
+.buddy-bubble::after{content:"";position:absolute;right:34px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg)}
+.buddy-wrap[data-mood="angry"] .buddy-bubble{border-color:var(--red)}
+.buddy-wrap[data-mood="angry"] .buddy-bubble::after{border-color:var(--red)}
+.buddy-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.buddy-name{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.buddy-wrap[data-mood="angry"] .buddy-name{color:var(--red)}
+.buddy-step{font-size:11.5px;font-weight:700;color:var(--muted)}
+.buddy-close{margin-left:auto;background:none;border:0;color:var(--muted);font-weight:800;font-size:15px;line-height:1;padding:4px 2px;min-height:28px;min-width:28px}
+.buddy-close:hover{color:var(--red)}
+.buddy-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+.buddy-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.buddy-actions .btn{min-height:38px;padding:8px 14px;font-size:13.5px}
+.buddy-btn{pointer-events:auto;background:none;border:0;padding:0;width:92px;height:92px;min-height:92px;filter:drop-shadow(0 10px 18px rgba(14,61,32,.35))}
+.buddy-btn svg{width:100%;height:100%;display:block;overflow:visible}
+.buddy-bob{animation:buddyBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes buddyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.buddy-wrap[data-mood="angry"] .buddy-btn{animation:buddyShake .45s ease-in-out 2}
+@keyframes buddyShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px) rotate(-1.5deg)}80%{transform:translateX(3px) rotate(1.5deg)}}
+.buddy-wrap[data-mood="happy"] .buddy-btn{animation:buddyHop .5s var(--ease) 2}
+@keyframes buddyHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+.buddy-eye{transform-box:fill-box;transform-origin:center;transition:transform .08s linear}
+.buddy-btn.blinking .buddy-eye{transform:scaleY(.08)}
+.buddy-brow{transform-box:fill-box;transform-origin:center;transition:transform .18s var(--ease)}
+.buddy-wrap[data-mood="angry"] .brow-l{transform:rotate(24deg) translateY(2px)}
+.buddy-wrap[data-mood="angry"] .brow-r{transform:rotate(-24deg) translateY(2px)}
+.buddy-wrap[data-mood="worried"] .brow-l{transform:rotate(-16deg) translateY(-1px)}
+.buddy-wrap[data-mood="worried"] .brow-r{transform:rotate(16deg) translateY(-1px)}
+.buddy-wrap[data-mood="happy"] .brow-l,.buddy-wrap[data-mood="happy"] .brow-r{transform:translateY(-2.5px)}
+.buddy-mouth{display:none}
+.buddy-wrap[data-mood="idle"] .mouth-smile,.buddy-wrap[data-mood="guide"] .mouth-smile{display:block}
+.buddy-wrap[data-mood="happy"] .mouth-open{display:block}
+.buddy-wrap[data-mood="angry"] .mouth-frown{display:block}
+.buddy-wrap[data-mood="worried"] .mouth-wobble{display:block}
+.buddy-cheek{opacity:.35;transition:opacity .18s}
+.buddy-wrap[data-mood="angry"] .buddy-cheek{opacity:1}
+.buddy-wrap[data-mood="happy"] .buddy-cheek{opacity:.75}
+.buddy-head-group{transform-box:fill-box;transform-origin:50% 60%;transition:transform .12s linear}
+@media(max-width:860px){
+ .auth-screen{place-items:start center;padding:14px 14px 170px}
+ body.buddy-auth .bottom-nav,body.buddy-auth .topbar{display:none!important}
+ body.buddy-auth .buddy-wrap{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .auth-card{padding:20px 18px 18px}.auth-tabs{margin:16px 0 14px}.demo-box{margin-top:14px;padding:13px 14px}.auth-note{margin-top:12px}
+ .buddy-wrap{right:12px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .buddy-btn{width:66px;height:66px;min-height:66px}
+ .buddy-bubble{width:min(218px,calc(100vw - 24px));padding:10px 12px 9px}
+ .buddy-text{font-size:13.5px}
+ .buddy-bubble::after{right:24px}
+}
+@media(prefers-reduced-motion:reduce){.buddy-bob,.buddy-wrap[data-mood="angry"] .buddy-btn,.buddy-wrap[data-mood="happy"] .buddy-btn{animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="buddy-auth">
 <div class="auth-screen" id="authScreen" hidden>
  <div class="auth-card" role="dialog" aria-label="Sign in to Bijli Buddy">
   <div class="auth-brand"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span>Bijli Buddy<small>Understand your bill, save electricity</small></span></div>
@@ -451,7 +525,18 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  <section class="page" id="page-dashboard">
   <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
+  <div class="urdu-hero">
+   <div><h2>Listen to your bill in Urdu</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple Urdu points — no reading needed.</p></div>
+   <div class="hero-actions">
+    <button class="btn urdu-listen" id="dashUrduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="dashSpeakLabel">Listen in Urdu</span></button>
+    <button class="btn urdu-stop" id="dashUrduStopBtn" type="button" hidden>Stop</button>
+    <a class="btn secondary" href="#urdu">Open Urdu Summary</a>
+   </div>
+   <div class="msg" id="dashUrduMsg" role="status" aria-live="polite"></div>
+  </div>
+  <div id="sampleBar"></div>
   <div class="card slab-card" id="slabCard"></div>
+  <div class="card" style="margin-bottom:14px" id="solarCard"></div>
   <div id="dashEmpty"></div>
   <div id="dashBody" hidden>
    <div class="pills" id="buildingPills" role="group" aria-label="Choose a building"></div>
@@ -497,11 +582,8 @@ td .verify-badge{font-size:12px;padding:5px 8px}
      <button class="btn secondary small remove-photo" type="button" id="removePhotoBtn" hidden>Remove photo</button>
      <p class="help" style="margin:8px 0 0">No name, account number, or other personal details are requested — only the month, units, amount, tax, and fuel adjustment.</p>
     </div>
-    <div class="field" style="margin-top:16px"><label for="geminiKey">Gemini API key <span class="opt">(optional)</span></label>
-     <input type="password" id="geminiKey" placeholder="Enter your Gemini API key" autocomplete="off">
-     <span class="help">The key stays only in this tab session and is sent only to Google Gemini.</span></div>
     <button class="btn secondary" id="readPhotoBtn" type="button" style="margin-top:16px;width:100%"><span id="readPhotoLabel">Read bill from photo (Gemini)</span></button>
-    <p class="help" style="margin-top:12px">No key? No problem — enter the values manually and save. Every other feature will still work.</p>
+    <p class="help" style="margin-top:12px">Nothing to set up — photo reading runs through the app backend. If it is unavailable, enter the values manually and save; every other feature will still work.</p>
    </div>
   </div>
   </form>
@@ -581,7 +663,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
      </div>
     </div>
     <div class="card"><h3>What would you like to do with this summary?</h3>
-     <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready even without a Gemini key; add a key on the Add Bill page to generate a Gemini version as well.</p>
+     <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
       <button class="btn wa" id="whatsappBtn" type="button">Send summary on WhatsApp</button>
       <button class="btn secondary" id="urduGeminiBtn" type="button"><span>Generate Urdu summary with Gemini</span></button>
@@ -606,14 +688,56 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  <div class="demo-actions"><button class="demo-back" id="demoBack" type="button">← Back</button><span style="flex:1"></span>
  <button class="btn" id="demoNext" type="button">Next step →</button></div>
 </div>
+
+<div class="buddy-wrap" id="buddyWrap" data-mood="guide">
+ <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
+  <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
+  <button class="buddy-close" id="buddyClose" type="button" aria-label="Minimize Buddy">✕</button></div>
+  <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step.</p>
+  <div class="buddy-actions" id="buddyActions" hidden>
+   <button class="btn secondary" id="buddyBack" type="button">← Back</button>
+   <button class="btn" id="buddyNext" type="button">Next →</button>
+   <button class="btn secondary" id="buddySkip" type="button">Skip tour</button>
+  </div>
+ </div>
+ <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Activate to show or hide guidance." aria-expanded="true">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+   <g class="buddy-bob">
+    <g class="buddy-head-group" id="buddyHead">
+     <circle cx="60" cy="62" r="42" fill="#DCE8D2" stroke="#14532D" stroke-width="3.5"/>
+     <ellipse cx="60" cy="86" rx="24" ry="16" fill="#F6F7F4"/>
+     <path d="M64 74 52 92h8l-3 12 14-19h-8l3-11z" fill="#F98866"/>
+     <path d="M20 58a42 42 0 0 1 80 0" fill="none" stroke="#14532D" stroke-width="7"/>
+     <rect x="12" y="52" width="15" height="26" fill="#14532D"/>
+     <rect x="93" y="52" width="15" height="26" fill="#14532D"/>
+     <rect x="16" y="59" width="7" height="12" fill="#A1BE95"/>
+     <rect x="97" y="59" width="7" height="12" fill="#A1BE95"/>
+     <path d="M100 78q-2 16-22 18" fill="none" stroke="#14532D" stroke-width="4.5"/>
+     <circle cx="75" cy="96" r="5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
+     <path class="buddy-brow brow-l" d="M36 46q8-4 15 0" fill="none" stroke="#14532D" stroke-width="4" stroke-linecap="square"/>
+     <path class="buddy-brow brow-r" d="M69 46q8-4 15 0" fill="none" stroke="#14532D" stroke-width="4" stroke-linecap="square"/>
+     <g id="buddyPupils">
+      <g class="buddy-eye"><circle cx="44" cy="58" r="6.5" fill="#1C1917"/><circle cx="46.2" cy="55.8" r="2.1" fill="#fff"/></g>
+      <g class="buddy-eye"><circle cx="76" cy="58" r="6.5" fill="#1C1917"/><circle cx="78.2" cy="55.8" r="2.1" fill="#fff"/></g>
+     </g>
+     <circle class="buddy-cheek" cx="33" cy="70" r="6" fill="#F98866"/>
+     <circle class="buddy-cheek" cx="87" cy="70" r="6" fill="#F98866"/>
+     <path class="buddy-mouth mouth-smile" d="M50 72q10 8 20 0" fill="none" stroke="#1C1917" stroke-width="4" stroke-linecap="square"/>
+     <path class="buddy-mouth mouth-open" d="M49 70q11 14 22 0q-3 13-11 13t-11-13z" fill="#1C1917"/>
+     <path class="buddy-mouth mouth-frown" d="M50 79q10-8 20 0" fill="none" stroke="#B3401E" stroke-width="4.5" stroke-linecap="square"/>
+     <path class="buddy-mouth mouth-wobble" d="M50 75q5-4 10 0t10 0" fill="none" stroke="#1C1917" stroke-width="4" stroke-linecap="square"/>
+    </g>
+   </g>
+  </svg>
+ </button>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
 "use strict";
-var LS_KEY="bijli-buddy-v2", OLD_KEY="bijli-buddy-v1", SS_KEY="bijli-buddy-gemini-key", PAGE_KEY="bijli-buddy-page";
+var LS_KEY="bijli-buddy-v2", OLD_KEY="bijli-buddy-v1", PAGE_KEY="bijli-buddy-page";
 var USERS_KEY="bijli-buddy-users-v1", SESSION_KEY="bijli-buddy-session-v1", DATA_PREFIX="bijli-buddy-data-v3:";
 var DEMO_EMAIL="demo@bijlibuddy.pk", DEMO_PASSWORD="demo1234", DEMO_ID="demo-user";
-var GEMINI_URL="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var PAGES=[
  {id:"dashboard",label:"Dashboard",icon:'<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>'},
@@ -625,7 +749,7 @@ var PAGES=[
 ];
 var PRESETS=[{name:"AC",watts:1500},{name:"Fridge",watts:150},{name:"Water Motor",watts:750},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
 
-function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[],slab:{limit:200,used:null,day:null,month:null}};}
+function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[],slab:{limit:200,used:null,day:null,month:null},solar:{offset:0,watts:550,cost:0,install:0}};}
 function normalizeState(s){
  if(!s||!Array.isArray(s.buildings)||!Array.isArray(s.appliances))return null;
  if(!(Number(s.targetRs)>=0))s.targetRs=0;if(!(Number(s.budgetRs)>=0))s.budgetRs=0;
@@ -635,6 +759,7 @@ function normalizeState(s){
  s.slab.used=(s.slab.used!==null&&s.slab.used!==undefined&&Number(s.slab.used)>=0)?Number(s.slab.used):null;
  s.slab.day=(Number(s.slab.day)>=1&&Number(s.slab.day)<=31)?Math.round(Number(s.slab.day)):null;
  if(!/^\d{4}-\d{2}$/.test(String(s.slab.month||"")))s.slab.month=null;
+ if(!s.solar||typeof s.solar!=="object")s.solar={offset:0,watts:550,cost:0,install:0};
  s.buildings=s.buildings.filter(function(b){return b&&Array.isArray(b.bills);});
  return s;
 }
@@ -804,8 +929,10 @@ function renderVerify(){
  var signature=v.diffs.map(function(d){return d.text;}).join("|");
  if(signature!==lastDiffSignature){$("mismatchConfirm").checked=false;lastDiffSignature=signature;}
  $("mismatchConfirmRow").hidden=v.status!=="mismatch";
+ if(v.status==="mismatch"&&typeof buddySay==="function")buddySay("Hey! Those numbers don't match the bill photo. Check each red difference, then fix the values or tick the confirmation box.","angry");
+ else if(v.status==="verified"&&typeof buddySay==="function")buddySay("Verified against the bill photo — the numbers match. Press Save Bill.","happy");
 }
-function showMsg(el,text,kind){el.textContent=text;el.className="msg show "+(kind||"info");}
+function showMsg(el,text,kind){el.textContent=text;el.className="msg show "+(kind||"info");if(typeof buddyOnMsg==="function")buddyOnMsg(el,text,kind);}
 function hideMsg(el){el.className="msg";el.textContent="";}
 var toastTimer=null;
 function toast(html){var t=$("toast");t.innerHTML=html;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
@@ -941,6 +1068,7 @@ function showPage(id){
  });
  try{localStorage.setItem(pageKey(),id);}catch(e){}
  window.scrollTo(0,0);
+ if(typeof buddyOnPage==="function")buddyOnPage(id);
 }
 function pageFromHash(){return (location.hash||"").replace("#","");}
 window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
@@ -1014,17 +1142,20 @@ function renderSlab(){
    'For example, if only a few units are left before your limit, you will see exactly how many, and the date you would cross at your current pace.</span></div>'+form;
   return;
  }
+ var rate=ratePerUnit(),extraUnits=Math.max(0,(c.state==="danger"?Math.abs(c.left):c.projected-c.limit));
+ var extraText=rate>0&&extraUnits>0?' Crossing could add about <strong>'+rs(extraUnits*rate)+'</strong> for the '+fmt(extraUnits)+' units over the limit (estimate at Rs '+fmt1(rate)+'/unit from your latest bill; actual slab charges depend on your tariff).'
+  :(extraUnits>0?' Add a bill and this alert will also estimate the extra cost of crossing, from that bill\'s Rs/unit.':"");
  var alertHtml;
  if(c.state==="danger"){
-  alertHtml='<div class="slab-alert danger" role="alert">'+SLAB_ICONS.danger+'<span><strong>Danger — slab crossed.</strong> You have used <strong>'+fmt(c.used)+' units</strong>, which is <strong>'+fmt(Math.abs(c.left))+' units over</strong> your '+fmt(c.limit)+'-unit slab limit. Crossing the slab can make the whole bill much more expensive. Cut usage now to limit further units this month.</span></div>';
+  alertHtml='<div class="slab-alert danger" role="alert">'+SLAB_ICONS.danger+'<span><strong>Danger — slab crossed.</strong> You have used <strong>'+fmt(c.used)+' units</strong>, which is <strong>'+fmt(Math.abs(c.left))+' units over</strong> your '+fmt(c.limit)+'-unit slab limit. Crossing the slab can make the whole bill much more expensive.'+extraText+' Cut usage now to limit further units this month.</span></div>';
  }else if(c.state==="warning"&&c.left<=30){
-  alertHtml='<div class="slab-alert warning" role="alert">'+SLAB_ICONS.warning+'<span><strong>Only '+fmt(c.left)+' units left</strong> — crossing the slab can make the whole bill much more expensive.'+
+  alertHtml='<div class="slab-alert warning" role="alert">'+SLAB_ICONS.warning+'<span><strong>Only '+fmt(c.left)+' units left</strong> — crossing the slab can make the whole bill much more expensive.'+extraText+
    (c.crossingDate?' At your current pace of '+fmt1(c.avgPerDay)+' units/day, you would cross on <strong>'+slabDateText(c.crossingDate)+'</strong>.':'')+
    ' Keep usage at or below <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s) to stay under.</span></div>';
  }else if(c.state==="warning"){
   alertHtml='<div class="slab-alert warning" role="alert">'+SLAB_ICONS.warning+'<span><strong>Warning — on pace to cross the slab.</strong> You have '+fmt(c.left)+' units left, but at '+fmt1(c.avgPerDay)+' units/day you are projected to reach <strong>'+fmt(c.projected)+' units</strong> by month-end'+
    (c.crossingDate?', crossing on <strong>'+slabDateText(c.crossingDate)+'</strong>':'')+
-   '. Keep usage at or below <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s) to stay under.</span></div>';
+   '.'+extraText+' Keep usage at or below <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s) to stay under.</span></div>';
  }else{
   alertHtml='<div class="slab-alert safe">'+SLAB_ICONS.safe+'<span><strong>On track to stay under the slab.</strong> You have <strong>'+fmt(c.left)+' units left</strong> and are projected to finish at about '+fmt(c.projected)+' units, under your '+fmt(c.limit)+'-unit limit. You can safely use up to <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s).</span></div>';
  }
@@ -1052,9 +1183,61 @@ function slabBudgetHtml(){
  return '<span class="status-pill '+(c.state==="warning"?"over":"ok")+'" style="margin-left:8px">Slab safe pace: '+fmt1(c.safePerDay)+' units/day for the remaining '+c.remainingDays+' day(s) — '+fmt(c.left)+' units left before the '+fmt(c.limit)+'-unit slab</span>';
 }
 
+
+/* ---- sample demo data: clearly labelled, tagged, removable, never silent ---- */
+function hasSampleData(){return state.buildings.some(function(b){return b.sample;});}
+function loadSampleData(){
+ if(hasSampleData())return;
+ var now=new Date(),months=[],i;
+ for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);
+  months.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"));}
+ var campuses=[
+  {name:"Sample Campus A (demo)",rooms:40,units:[1180,1240,1310,1290,1420,1860],rate:61},
+  {name:"Sample Campus B (demo)",rooms:28,units:[760,790,815,800,845,880],rate:57},
+  {name:"Sample Campus C (demo)",rooms:55,units:[1620,1580,1660,1710,1690,1745],rate:64}
+ ];
+ campuses.forEach(function(c,ci){
+  state.buildings.push({id:"sample-"+(ci+1),name:c.name,rooms:c.rooms,sample:true,
+   bills:months.map(function(m,mi){
+    var units=c.units[mi],cost=Math.round(units*(c.rate+mi*1.4));
+    return{month:m,units:units,cost:cost,sample:true,
+     verification:{status:"manual-only",diffs:[],ocr:null}};
+   })});
+ });
+ state.selectedId="sample-1";
+ save();renderAll();renderBuildingSelect(false);
+ toast("Sample demo data loaded — 3 sample campuses × 6 months. It is labelled SAMPLE everywhere.");
+ if(typeof buddySay==="function")buddySay("Sample demo data loaded — 3 campuses, 6 months, clearly labelled SAMPLE. Campus A jumped in the latest month; check the red alert.","happy");
+}
+function removeSampleData(){
+ state.buildings=state.buildings.filter(function(b){return !b.sample;});
+ if(!state.buildings.some(function(b){return b.id===state.selectedId;}))
+  state.selectedId=state.buildings.length?state.buildings[0].id:null;
+ save();renderAll();renderBuildingSelect(false);
+ toast("Sample data removed — back to your own data only.");
+ if(typeof buddySay==="function")buddySay("Sample data removed. Only your own bills remain — add one whenever you are ready.","guide");
+}
+function renderSampleBar(){
+ var box=$("sampleBar");if(!box)return;
+ if(hasSampleData()){
+  box.innerHTML='<div class="sample-bar active"><span class="sample-tag">Sample demo data</span><span>Showing <strong>sample</strong> bills for 3 demo campuses × 6 months — not your real data. Your own bills, if any, stay separate and unlabelled.</span><span class="spacer"></span><button class="btn secondary small" type="button" id="removeSampleBtn">Remove sample data</button></div>';
+ }else{
+  box.innerHTML='<div class="sample-bar"><span><strong>New here?</strong> Try clearly-labelled sample bills — 3 campuses × 6 months.</span><span class="spacer"></span><button class="btn" type="button" id="loadSampleBtn">View demo data</button></div>';
+ }
+}
+document.addEventListener("click",function(ev){
+ if(ev.target.closest&&ev.target.closest("#loadSampleBtn"))loadSampleData();
+ if(ev.target.closest&&ev.target.closest("#removeSampleBtn"))removeSampleData();
+});
+
 /* ---- dashboard ---- */
 function renderDashboard(){
+ renderSampleBar();renderSolar();
  var empty=!hasData();
+ var heroText=$("urduHeroText");
+ if(heroText)heroText.textContent=empty
+  ?"Add a bill first — then hear it explained in 3 simple Urdu points, no reading needed."
+  :"Hear the latest bill explained in 3 simple Urdu points — no reading needed.";
  $("dashEmpty").innerHTML=empty?emptyHtml("Add your first bill","There is no data here yet — and no fake or sample data either. Add your building and your bill, and the dashboard will show your actual numbers."):"";
  $("dashBody").hidden=empty;
  renderSlab();
@@ -1175,7 +1358,7 @@ function renderPilot(){
  mismatches.sort(function(x,y){return x.bill.month<y.bill.month?1:x.bill.month>y.bill.month?-1:0;});
  var totalBills=state.buildings.reduce(function(t,b){return t+b.bills.length;},0);
  box.innerHTML='<h3>Saylani Pilot Export<span class="unique-tag">Unique</span></h3>'+
-  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, jump %, and photo verification. Only the data you entered is included.</p>'+
+  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, jump %, photo verification, and a sample column marking any demo rows.</p>'+
   '<div style="margin:14px 0"><button class="btn" type="button" id="csvBtn">Download pilot CSV</button></div>'+
   '<h3 style="margin-top:18px">Bill-photo mismatches — manager list</h3>'+
   (mismatches.length?mismatches.map(function(x){
@@ -1189,11 +1372,11 @@ function renderPilot(){
 }
 function downloadCsv(){
  function cell(v){var t=String(v==null?"":v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
- var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month","verification"].join(",")];
+ var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month","verification","sample"].join(",")];
  state.buildings.forEach(function(b){
   sortedBills(b).forEach(function(bill,i,arr){
    var prev=arr[i-1],ch=prev?pctChange(bill.units,prev.units):null;
-   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10,billVerification(bill).status].join(","));
+   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10,billVerification(bill).status,(b.sample||bill.sample)?"sample":""].join(","));
   });
  });
  var blob=new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"});
@@ -1266,7 +1449,7 @@ function renderCompare(){
    else if(rank===league.length)badge='<span class="league worst">League #'+rank+' · Highest units/room</span>';
    else badge='<span class="league">League #'+rank+' · units/room</span>';
   }
-  return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+badge+'</h3>'+
+  return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+(b.sample?'<span class="sample-tag">Sample</span> ':'')+badge+'</h3>'+
    '<div class="month">Latest: '+monthLabel(cur.month)+' · '+esc(b.rooms)+' rooms</div><dl>'+
    '<div><dt>Units</dt><dd>'+fmt(cur.units)+'</dd></div><div><dt>Bill</dt><dd>'+rs(cur.cost)+'</dd></div>'+
    '<div><dt>Rs / Unit</dt><dd>Rs '+fmt1(cpu(cur))+'</dd></div><div><dt>Units / Room</dt><dd>'+fmt1(cur.units/Math.max(1,b.rooms))+'</dd></div></dl>'+flag+
@@ -1396,6 +1579,52 @@ function checklistHtml(sel){
  }).join("");
 }
 
+
+/* ---- solar payback estimate: all user inputs, labelled estimate ---- */
+function solarOutputHtml(){
+ var sol=state.solar||{},offset=Number(sol.offset)||0,watts=Number(sol.watts)||0,
+  cost=Number(sol.cost)||0,install=Number(sol.install)||0,rate=ratePerUnit();
+ if(!(offset>0)||!(watts>0))
+  return '<p class="help" style="margin-top:12px">Enter the monthly units you want to offset and the panel wattage, and the panels needed, total cost, monthly saving, and payback period will appear here. Nothing is guessed from your data.</p>';
+ var perPanel=watts*4.5*30/1000; /* estimate: 4.5 peak sun hours/day, 30-day month */
+ var panels=Math.ceil(offset/perPanel);
+ var total=panels*cost+install;
+ var saving=rate>0?offset*rate:null;
+ var payback=(saving&&saving>0&&total>0)?total/saving:null;
+ function stat(label,value,note){
+  return '<div class="budget-stat"><div class="label">'+label+'</div><div class="value" style="font-size:25px">'+value+'</div><div class="note hint">'+note+'</div></div>';
+ }
+ return '<div class="solar-out">'+
+  stat("Panels needed",fmt(panels),fmt(watts)+"W each · about "+fmt1(perPanel)+" units/month per panel (estimate)")+
+  stat("Total cost",total>0?rs(total):"—",total>0?fmt(panels)+" × "+rs(cost)+" + "+rs(install)+" install":"enter cost per panel and install cost")+
+  stat("Monthly saving",saving!==null?rs(saving):"—",saving!==null?fmt(offset)+" units × Rs "+fmt1(rate)+"/unit from your latest bill":"add a bill so saving uses your Rs/unit")+
+  stat("Payback",payback!==null?fmt1(payback)+" months":"—",payback!==null?"about "+fmt1(payback/12)+" years to recover the cost (estimate)":"needs total cost and a bill Rs/unit")+
+  '</div><p class="hint" style="margin-top:12px">Estimate only: assumes 4.5 peak sun hours a day over a 30-day month and your latest bill\u2019s Rs/unit. Actual generation, net-metering rules, and prices vary — confirm with an installer before buying.</p>';
+}
+function renderSolar(){
+ var box=$("solarCard");if(!box)return;
+ var sol=state.solar||{offset:0,watts:550,cost:0,install:0};
+ function field(id,label,val,ph,help){
+  return '<div class="field"><label for="'+id+'">'+label+'</label><input type="number" id="'+id+'" min="0" step="any" inputmode="decimal" placeholder="'+ph+'" value="'+(Number(val)>0?val:"")+'" data-solar="'+id+'"><span class="help">'+help+'</span></div>';
+ }
+ box.innerHTML='<h3>Solar Payback Estimate</h3><p class="hint">Thinking about solar? Enter your own numbers — panels needed, total cost, monthly saving, and payback are calculated from them and your bill\u2019s Rs/unit. <span class="estimate-tag">Estimate</span></p>'+
+  '<div class="solar-grid">'+
+  field("solarOffset","Monthly units to offset",sol.offset,"Enter units / month","Units you want solar to cover each month.")+
+  field("solarWatts","Panel wattage (W)",sol.watts,"Enter panel watts","Watts printed on one panel, e.g. 550.")+
+  field("solarCost","Cost per panel (Rs)",sol.cost,"Enter Rs per panel","Price quoted for a single panel.")+
+  field("solarInstall","Install cost (Rs)",sol.install,"Enter install Rs","Inverter, structure, wiring, and labour.")+
+  '</div><div id="solarOut">'+solarOutputHtml()+'</div>';
+}
+document.addEventListener("input",function(ev){
+ var input=ev.target.closest?ev.target.closest("[data-solar]"):null;
+ if(!input)return;
+ if(!state.solar)state.solar={offset:0,watts:550,cost:0,install:0};
+ var map={solarOffset:"offset",solarWatts:"watts",solarCost:"cost",solarInstall:"install"};
+ state.solar[map[input.id]]=Math.max(0,Number(input.value)||0);
+ save();
+ var out=$("solarOut");if(out)out.innerHTML=solarOutputHtml();
+});
+
 /* ---- urdu ---- */
 function urduLocalHtml(){
  var b=selected(),a=analyze(b),cur=a.cur;
@@ -1428,12 +1657,21 @@ function speechAvailable(){
 function setUrduSpeechUI(playing){
  urduSpeaking=playing;
  var btn=$("urduSpeakBtn"),stop=$("urduStopBtn");
- if(!btn||!stop)return;
- btn.disabled=playing;
- btn.classList.toggle("playing",playing);
- btn.setAttribute("aria-pressed",String(playing));
- $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
- stop.hidden=!playing;
+ if(btn&&stop){
+  btn.disabled=playing;
+  btn.classList.toggle("playing",playing);
+  btn.setAttribute("aria-pressed",String(playing));
+  $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
+  stop.hidden=!playing;
+ }
+ var dash=$("dashUrduSpeakBtn"),dashStop=$("dashUrduStopBtn");
+ if(dash&&dashStop){
+  dash.disabled=playing;
+  dash.classList.toggle("playing",playing);
+  dash.setAttribute("aria-pressed",String(playing));
+  $("dashSpeakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
+  dashStop.hidden=!playing;
+ }
 }
 function updateUrduAudioAvailability(){
  if(urduSpeaking)return;
@@ -1584,22 +1822,18 @@ PRESETS.forEach(function(p){
 });
 
 /* ---- gemini ---- */
-function geminiKey(){return $("geminiKey").value.trim();}
+/* Gemini runs only through the backend /api/gemini proxy — no API key in the browser, ever. */
 function callGemini(parts,proxyBody){
- return fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(proxyBody||{})}).then(function(res){
+ return fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(proxyBody||{})}).then(function(res){
   return res.json().catch(function(){return{};}).then(function(data){
-   if(res.ok&&data.text)return data.text;
-   if(geminiKey())return callGeminiDirect(parts);
-   throw new Error(data&&data.error?data.error:"Gemini backend is not available.");});
- }).catch(function(err){ if(geminiKey())return callGeminiDirect(parts); throw err; });
-}
-function callGeminiDirect(parts){
- return fetch(GEMINI_URL,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":geminiKey()},body:JSON.stringify({contents:[{parts:parts}]})}).then(function(res){
-  return res.json().catch(function(){return{};}).then(function(data){
-   if(!res.ok)throw new Error(data&&data.error&&data.error.message?data.error.message:("HTTP "+res.status));
-   var text="";try{text=data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");}catch(e){}
-   if(!text)throw new Error("Gemini returned an empty response.");
-   return text;});
+   if(!res.ok)throw new Error("backend unavailable (HTTP "+res.status+")");
+   var text="";
+   if(data&&typeof data.text==="string")text=data.text;
+   else try{text=data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");}catch(e){}
+   if(!text)throw new Error("empty response from the backend");
+   return text;
+  });
  });
 }
 ["billMonth","billUnits","billCost"].forEach(function(id){
@@ -1629,15 +1863,11 @@ $("billPhoto").addEventListener("change",function(ev){
   photoData={mime:file.type,base64:dataUrl.slice(dataUrl.indexOf(",")+1)};
   var img=$("photoPreview");img.src=dataUrl;img.hidden=false;
   $("removePhotoBtn").hidden=false;
-  showMsg($("billMsg"),"Photo ready. Enter your Gemini key and press “Read bill from photo” — the guard will then compare the photo with your entered values. The photo will not be stored anywhere.","info");
+  showMsg($("billMsg"),"Photo ready. Press “Read bill from photo” — the guard will then compare the photo with your entered values. The photo will not be stored anywhere.","info");
  };
  reader.onerror=function(){showMsg($("billMsg"),"The photo could not be read — try another photo or enter the values manually.","err");};
  reader.readAsDataURL(file);
 });
-$("geminiKey").addEventListener("input",function(){
- try{if(geminiKey())sessionStorage.setItem(SS_KEY,geminiKey());else sessionStorage.removeItem(SS_KEY);}catch(e){}
-});
-try{var sk=sessionStorage.getItem(SS_KEY);if(sk)$("geminiKey").value=sk;}catch(e){}
 
 $("readPhotoBtn").addEventListener("click",function(){
  var msg=$("billMsg");
@@ -1673,7 +1903,7 @@ $("readPhotoBtn").addEventListener("click",function(){
   $("billUnits").focus();
  }).catch(function(err){
   ocrData=null;renderVerify();
-  showMsg(msg,"The bill could not be read with Gemini ("+err.message+"). Check the key and photo — or enter the values yourself and save; manual entry works just as well.","err");
+  showMsg(msg,"Photo reading is unavailable right now ("+err.message+"). No problem — enter the month, units, and cost yourself and save; manual entry works just as well.","err");
  }).then(function(){btn.disabled=false;btn.classList.remove("loading");$("readPhotoLabel").textContent="Read bill from photo (Gemini)";});
 });
 
@@ -1695,7 +1925,7 @@ $("urduGeminiBtn").addEventListener("click",function(){
   showMsg(msg,"The Gemini Urdu summary is ready — press Listen in Urdu under it to hear this version aloud.","ok");
  }).catch(function(err){
   renderUrdu();
-  showMsg(msg,"The summary could not be generated with Gemini ("+err.message+") — the local Urdu summary is shown instead.","err");
+  showMsg(msg,"The Gemini summary is unavailable right now ("+err.message+") — the local Urdu summary is shown instead, and Listen in Urdu still works.","err");
  }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Generate Urdu summary with Gemini";});
 });
 
@@ -1719,6 +1949,7 @@ document.addEventListener("submit",function(ev){
   var savedOk=save();renderDashboard();
   if(!savedOk){showMsg($("slabMsg"),"The reading is shown but could not be saved — browser storage is full or blocked. Free up space or allow site storage, then save again.","err");return;}
   var c=slabCalc();
+  if(typeof buddySay==="function")buddySay(c.state==="danger"?"Hey! Slab crossed — "+fmt(Math.abs(c.left))+" units over the limit. That can make the whole bill much more expensive. Cut usage now.":c.state==="warning"?"Careful — only "+fmt(c.left)+" units left before the slab. Keep to "+fmt1(c.safePerDay)+" units a day.":"Good — on track to stay under the slab. Safe pace: "+fmt1(c.safePerDay)+" units a day.",c.state==="danger"?"angry":c.state==="warning"?"worried":"happy");
   toast(c.state==="danger"?"Slab Danger Alert: slab crossed — "+fmt(Math.abs(c.left))+" units over the limit."
    :c.state==="warning"?"Slab Danger Alert: only "+fmt(c.left)+" units left before the slab."
    :"Slab Danger Alert: on track to stay under the slab.");
@@ -1787,6 +2018,7 @@ $("billForm").addEventListener("submit",function(ev){
   :" Manual entry — not photo-verified.";
  showMsg(msg,(existing?"Bill updated: ":"Bill saved: ")+building.name+", "+monthLabel(month)+" — "+fmt(units)+" units, "+rs(cost)+" (Rs "+fmt1(cost/units)+"/unit)."+verifyNote,verification.status==="mismatch"?"err":"ok");
  clearPhoto();touchedFields={};$("billUnits").value="";$("billCost").value="";
+ if(verification.status!=="mismatch"&&typeof buddySay==="function")buddySay(verification.status==="verified"?"Bill saved and verified against the photo. Excellent work!":"Bill saved. Now check the dashboard for jumps and slab risk.","happy");
  toast("Bill saved — "+esc(building.name)+", "+monthLabel(month));
  location.hash="#dashboard";
 });
@@ -1822,12 +2054,23 @@ $("targetRs").addEventListener("input",function(){
 $("targetChecklist").addEventListener("change",function(ev){
  var box=ev.target.closest("[data-check]");if(!box)return;
  var key=box.getAttribute("data-check");
- if(box.checked)state.checkedActions[key]=true;else delete state.checkedActions[key];
+ if(box.checked){state.checkedActions[key]=true;if(typeof buddySay==="function")buddySay("Nice — action ticked off. That saving is locked into your plan.","happy");}else delete state.checkedActions[key];
  save();renderTarget();
  var boxes=$("targetChecklist").querySelectorAll("[data-check]");
  for(var i=0;i<boxes.length;i++)if(boxes[i].getAttribute("data-check")===key)boxes[i].focus();
 });
 $("urduSpeakBtn").addEventListener("click",speakUrduSummary);
+$("dashUrduSpeakBtn").addEventListener("click",function(){
+ if(!hasData()){
+  showMsg($("dashUrduMsg"),"Add a bill first — then Buddy will read its Urdu summary aloud here. Or tap View demo data to hear a sample.","err");
+  if(typeof buddySay==="function")buddySay("Hey! No bill yet, so there is nothing to read. Add a bill first — or view the sample demo data.","worried");
+  return;
+ }
+ renderUrdu();
+ hideMsg($("dashUrduMsg"));
+ speakUrduSummary();
+});
+$("dashUrduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
 $("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
 $("whatsappBtn").addEventListener("click",function(){
  var b=selected(),a=analyze(b),cur=a.cur;
@@ -1905,12 +2148,14 @@ function updateDemo(go){
 }
 function startDemo(at){
  demoIndex=Number(at)||0;
+ if(typeof buddyOpen==="function")buddyOpen(false);
  $("demoCard").hidden=false;
  updateDemo(true);
  try{$("demoNext").focus({preventScroll:true});}catch(e){$("demoNext").focus();}
 }
 function closeDemo(finished){
  demoIndex=-1;$("demoCard").hidden=true;
+ if(typeof buddyOpen==="function"&&typeof buddyPrefs==="function"&&!buddyPrefs().dismissed)buddyOpen(true);
  if(finished)toast("Demo finished — now add your own bill and try it yourself.");
 }
 document.querySelectorAll("[data-demo-start]").forEach(function(el){
@@ -1935,6 +2180,205 @@ document.addEventListener("keydown",function(ev){
  else if(ev.key==="ArrowLeft"&&demoIndex>0){demoIndex--;updateDemo(true);}
 });
 
+/* ---- Buddy mascot: guide, tour, expressions (principles after nilbuild/page-mascot: cursor-tracking eyes, expression states, click reaction, reduced-motion respected; drawn in inline SVG, no external scripts/assets) ---- */
+var BUDDY_KEY="bijli-buddy-buddy-v1:";
+var buddyTourIndex=-1,buddyRevertTimer=null,buddyLastMsg="",buddyLastMsgAt=0,buddyClickCount=0,buddySuppressTipsUntil=0;
+var buddyReduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var BUDDY_PAGE_TIPS={
+ "dashboard":"Dashboard: check the Slab Danger Alert first — it warns you before crossing gets expensive.",
+ "add-bill":"Step 1: add your bill. Enter the units and total cost exactly as printed, or let Gemini read a bill photo and guard against mismatches.",
+ "compare":"Compare buildings fairly by units per room — a bigger building should not look worse just because of its size.",
+ "cause":"Cause Finder ranks every appliance by cost per hour, per day, and per month. The biggest money eater comes first.",
+ "target":"Set a monthly saving target in Rs, then tick off the actions. Move the What-If sliders to see the bill fall.",
+ "urdu":"Here is your bill in 3 Urdu points. Press Listen in Urdu to hear it, or send it on WhatsApp."
+};
+var BUDDY_TOUR=[
+ {page:"dashboard",text:"Welcome! I'm Buddy. I'll guide you step by step. First, the dashboard — the Slab Danger Alert warns you before you cross your slab limit."},
+ {page:"add-bill",text:"Step 2: add a bill here. A bill photo can be read by Gemini, and the guard flags any number that does not match the photo."},
+ {page:"compare",text:"Step 3: Compare shows every building and month side by side, ranked fairly by units per room."},
+ {page:"cause",text:"Step 4: Cause Finder shows what each appliance costs per hour, per day, and per month — so you see who is eating the money."},
+ {page:"target",text:"Step 5: set a savings target, tick off actions, then open Urdu Summary to listen to your bill in Urdu. You are ready!"}
+];
+var BUDDY_FIELD_TIPS={
+ signInEmail:"Enter the email you signed up with — or tap Use demo account below.",
+ signInPassword:"Your password stays in this browser. The demo password is demo1234.",
+ signUpName:"Tell me your name — your workspace will be yours alone.",
+ signUpEmail:"Use a real-looking email; each account keeps its own bills.",
+ signUpPassword:"At least 6 characters, please.",
+ billBuilding:"Pick your building, or add a new one with its number of rooms.",
+ newBuildingName:"Name it clearly, like Home or Block A.",
+ newBuildingRooms:"Rooms make the comparison fair — units per room, not just total units.",
+ billMonth:"Which month is this bill for? Pick it exactly as printed.",
+ billUnits:"Units (kWh) — copy the total units from the bill, not the meter reading.",
+ billCost:"Total cost in Rs — the full payable amount on the bill.",
+ billPhoto:"Choose a clear bill photo. It is never stored — only the numbers are checked.",
+ readPhotoBtn:"Press this and Gemini reads the photo, then I check it against your entered values.",
+ slabUsed:"Units used so far this month, from your meter — this powers the slab warning.",
+ slabDay:"The day of the month this reading is from. Today is filled in for you.",
+ slabLimit:"Your slab limit in units. 200 is only an example — confirm yours from your bill.",
+ budgetRs:"Your target monthly bill in Rs — I will turn it into allowed units per day.",
+ targetRs:"How much do you want to save each month, in Rs? I will pick the best actions.",
+ solarOffset:"Units you want solar to cover each month — from your bill.",
+ solarWatts:"Watts of one panel, as printed on it.",
+ solarCost:"Price of one panel in Rs, from your quote.",
+ solarInstall:"Inverter, structure, wiring, and labour — the full install cost."
+};
+function buddyPrefsKey(){return BUDDY_KEY+(currentUser?currentUser.id:"guest");}
+function buddyPrefs(){
+ try{var raw=storageGet(buddyPrefsKey());if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")return p;}}catch(e){}
+ return{};
+}
+function buddySavePrefs(patch){
+ var p=buddyPrefs();for(var k in patch)p[k]=patch[k];
+ storageSet(buddyPrefsKey(),JSON.stringify(p));return p;
+}
+function buddySetMood(mood){$("buddyWrap").setAttribute("data-mood",mood||"guide");}
+function buddyOpen(open){
+ $("buddyBubble").hidden=!open;
+ $("buddyBtn").setAttribute("aria-expanded",String(!!open));
+}
+function buddySay(text,mood,opts){
+ opts=opts||{};
+ var prefs=buddyPrefs();
+ if(prefs.dismissed&&!opts.force){
+  /* Stay minimized, but still show the expression so mistakes/success register. */
+  buddySetMood(mood||"guide");
+  clearTimeout(buddyRevertTimer);
+  buddyRevertTimer=setTimeout(function(){buddySetMood("guide");},5000);
+  return;
+ }
+ buddyOpen(true);
+ buddySetMood(mood||"guide");
+ $("buddyText").textContent=text;
+ if(buddyTourIndex<0){$("buddyActions").hidden=true;$("buddyStep").textContent="";}
+ clearTimeout(buddyRevertTimer);
+ if(mood==="angry"||mood==="worried"||mood==="happy")buddySuppressTipsUntil=Date.now()+6500;
+ if((mood==="angry"||mood==="worried"||mood==="happy")&&!opts.sticky){
+  buddyRevertTimer=setTimeout(function(){
+   if(buddyTourIndex>=0)return;
+   buddySetMood("guide");
+   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.";
+  },7000);
+ }
+}
+function buddyOnPage(id){
+ if(buddyTourIndex>=0||!currentUser)return;
+ if(buddyPrefs().dismissed)return;
+ buddySay(BUDDY_PAGE_TIPS[id]||BUDDY_PAGE_TIPS.dashboard,"guide");
+}
+function buddyOnMsg(el,text,kind){
+ if(!text)return;
+ var now=Date.now();
+ if(text===buddyLastMsg&&now-buddyLastMsgAt<4000)return;
+ buddyLastMsg=text;buddyLastMsgAt=now;
+ if(el&&el.id==="urduAudioMsg"&&kind!=="ok")return; /* device-audio limits are not the user's mistake */
+ if(kind==="err"){
+  var line;
+  if(/wrong password/i.test(text))line="Hey! Wrong password — check it and try again.";
+  else if(/mismatch|differ from the bill photo/i.test(text))line="Hey! Those numbers don't match the bill photo. Check again before saving.";
+  else if(/no account found/i.test(text))line="Hey! No account for that email. Sign up first, or use the demo account.";
+  else if(/already exists/i.test(text))line="Hey! That email already has an account. Sign in instead.";
+  else if(/storage is full|blocked/i.test(text))line="Careful — that could not be saved. Free up browser storage, then try again.";
+  else if(/gemini|photo|unavailable|not an image/i.test(text))line="Hmm, photo reading is unavailable right now. Enter the values manually — that always works.";
+  else line="Hey! Check that again — "+text.charAt(0).toLowerCase()+text.slice(1);
+  buddySay(line,"angry");
+ }else if(kind==="ok"){
+  if(/bill saved|bill updated/i.test(text))return; /* bill-save handler already celebrates */
+  buddySay(text.length>140?"Done — nicely handled.":text,"happy");
+ }
+}
+function buddyTourShow(){
+ var step=BUDDY_TOUR[buddyTourIndex];
+ if(!step){buddyTourEnd(true);return;}
+ buddyOpen(true);buddySetMood("guide");
+ $("buddyText").textContent=step.text;
+ $("buddyStep").textContent="Tour · Step "+(buddyTourIndex+1)+" of "+BUDDY_TOUR.length;
+ $("buddyActions").hidden=false;
+ $("buddyBack").disabled=buddyTourIndex===0;
+ $("buddyNext").textContent=buddyTourIndex===BUDDY_TOUR.length-1?"Finish ✓":"Next →";
+ if(currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
+}
+function buddyTourEnd(finished){
+ buddyTourIndex=-1;
+ $("buddyActions").hidden=true;$("buddyStep").textContent="";
+ buddySavePrefs({tourDone:true});
+ if(finished)buddySay("Tour complete. Start by adding your first bill — I will be right here if a number looks wrong.","happy");
+}
+function buddyOnSignIn(user){
+ var prefs=buddyPrefs();
+ if(prefs.dismissed){buddyOpen(false);buddySetMood("guide");return;}
+ if(!prefs.tourDone){buddyTourIndex=0;buddyTourShow();return;}
+ buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm Buddy — I'll guide you step by step.","happy");
+}
+function buddyOnSignOut(){
+ buddyTourIndex=-1;$("buddyActions").hidden=true;$("buddyStep").textContent="";
+ if(buddyPrefs().dismissed){buddyOpen(false);return;}
+ buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","guide");
+}
+$("buddyClose").addEventListener("click",function(){
+ if(buddyTourIndex>=0)buddyTourEnd(false);
+ buddySavePrefs({dismissed:true});
+ buddyOpen(false);buddySetMood("guide");
+ toast("Buddy minimized — tap Buddy any time for guidance.");
+});
+$("buddyBtn").addEventListener("click",function(){
+ var open=$("buddyBubble").hidden;
+ if(open){
+  buddySavePrefs({dismissed:false});
+  buddyClickCount++;
+  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","happy",{force:true});
+ }else{
+  buddySavePrefs({dismissed:true});
+  buddyOpen(false);buddySetMood("guide");
+ }
+});
+$("buddyNext").addEventListener("click",function(){
+ if(buddyTourIndex<0)return;
+ if(buddyTourIndex>=BUDDY_TOUR.length-1){buddyTourEnd(true);return;}
+ buddyTourIndex++;buddyTourShow();
+});
+$("buddyBack").addEventListener("click",function(){
+ if(buddyTourIndex>0){buddyTourIndex--;buddyTourShow();}
+});
+$("buddySkip").addEventListener("click",function(){
+ buddyTourEnd(false);
+ buddySay("Tour skipped. Tap me any time and I will explain the page you are on.","guide");
+});
+document.addEventListener("focusin",function(ev){
+ if(buddyTourIndex>=0||buddyPrefs().dismissed||Date.now()<buddySuppressTipsUntil)return;
+ var id=ev.target&&ev.target.id;
+ if(id&&BUDDY_FIELD_TIPS[id])buddySay(BUDDY_FIELD_TIPS[id],"guide");
+});
+/* Eyes + head follow the cursor (fine pointers only); blink periodically. */
+(function(){
+ if(buddyReduced)return;
+ var pupils=$("buddyPupils"),head=$("buddyHead"),btn=$("buddyBtn"),raf=0,lastX=0,lastY=0;
+ if(window.matchMedia&&window.matchMedia("(pointer: fine)").matches){
+  document.addEventListener("mousemove",function(ev){
+   lastX=ev.clientX;lastY=ev.clientY;
+   if(raf)return;
+   raf=requestAnimationFrame(function(){
+    raf=0;
+    var r=btn.getBoundingClientRect();
+    var dx=lastX-(r.left+r.width/2),dy=lastY-(r.top+r.height/2);
+    var dist=Math.max(1,Math.hypot(dx,dy));
+    var ex=Math.max(-4,Math.min(4,dx/dist*4)),ey=Math.max(-3,Math.min(3,dy/dist*3));
+    pupils.style.transform="translate("+ex.toFixed(1)+"px,"+ey.toFixed(1)+"px)";
+    head.style.transform="rotate("+Math.max(-5,Math.min(5,dx/dist*5)).toFixed(1)+"deg)";
+   });
+  },{passive:true});
+ }
+ (function blink(){
+  setTimeout(function(){
+   btn.classList.add("blinking");
+   setTimeout(function(){btn.classList.remove("blinking");blink();},140);
+  },2400+Math.random()*2600);
+ })();
+})();
+
+
+if(buddyPrefs().dismissed)buddyOpen(false);
+
 /* ---- auth (local-only demo auth) ---- */
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
 function setAuthTab(signUp){
@@ -1951,7 +2395,7 @@ function signInUser(user,welcome){
  simHours={};touchedFields={};
  try{clearPhoto();}catch(e){}
  save(); /* persist migrated demo data under the demo account */
- $("authScreen").hidden=true;
+ $("authScreen").hidden=true;document.body.classList.remove("buddy-auth");
  $("sideUser").innerHTML=esc(user.name)+"<small>"+esc(user.email)+"</small>";
  renderBuildingSelect(false);
  renderAppliances();
@@ -1962,6 +2406,7 @@ function signInUser(user,welcome){
  }
  showPage(startPage);
  if(welcome)toast(welcome);
+ if(typeof buddyOnSignIn==="function")buddyOnSignIn(user);
 }
 function signOutUser(){
  if(currentUser)save();
@@ -1976,7 +2421,8 @@ function signOutUser(){
  $("sideUser").innerHTML="";
  setAuthTab(false);
  hideMsg($("signInMsg"));hideMsg($("signUpMsg"));
- $("authScreen").hidden=false;
+ $("authScreen").hidden=false;document.body.classList.add("buddy-auth");
+ if(typeof buddyOnSignOut==="function")buddyOnSignOut();
  $("signInEmail").focus();
  toast("Signed out. Your data stays saved in your account in this browser.");
 }
