@@ -112,7 +112,7 @@ svg.chart rect.bar{transform-box:fill-box;transform-origin:50% 100%;animation:gr
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
 label{font-weight:700;font-size:14.5px}label .opt{color:var(--muted);font-weight:500}
-input[type=text],input[type=number],input[type=month],input[type=password],select{border:1px solid var(--line);border-radius:0;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;width:100%}
+input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{border:1px solid var(--line);border-radius:0;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;width:100%}
 input:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(20,83,45,.15)}
 .help{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55}
 .photo-box{border:1.5px dashed #B9C4AE;border-radius:0;padding:16px;background:var(--bg)}
@@ -140,7 +140,7 @@ input:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0
 .league.best{background:var(--greenbg);color:var(--green2);border-color:#B9D2AC}
 .league.worst{background:var(--redbg);color:var(--red);border-color:#F6C4B2}
 .table-wrap{overflow-x:auto}
-table{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+table{width:100%;min-width:860px;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
 td{padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
 td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
@@ -224,6 +224,53 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 .manager-alert:last-child{border-bottom:0}
 @media(max-width:640px){.budget-grid,.sim-out{grid-template-columns:1fr}}
 
+/* Bill-photo verification guard */
+.verify-badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;border-radius:0;padding:7px 11px;line-height:1.35;text-align:left}
+.verify-badge svg{width:16px;height:16px;flex:0 0 auto}
+.verify-badge.mismatch{background:var(--red);color:#fff;border:1px solid var(--red)}
+.verify-badge.verified{background:var(--greenbg);color:var(--green2);border:1px solid #B9D2AC}
+.verify-badge.manual{background:var(--bg);color:#44403C;border:1px solid var(--line)}
+.verify-panel{border-radius:0;padding:16px 18px;margin-top:16px;font-size:14.5px;line-height:1.6;font-weight:500}
+.verify-panel.mismatch{background:var(--redbg);border:2px solid var(--red)}
+.verify-panel.verified{background:var(--greenbg);border:1px solid #B9D2AC}
+.verify-panel.manual{background:var(--bg);border:1px solid var(--line)}
+.verify-panel h4{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.verify-panel.mismatch h4{color:var(--red)}.verify-panel.verified h4{color:var(--green2)}
+.diff-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.diff-list li{background:#fff;border:1px solid #F6C4B2;border-radius:0;padding:9px 12px;font-weight:600}
+.diff-list li strong{color:var(--red)}
+.verify-breakdown{margin-top:10px;font-weight:700}
+.confirm-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--red);border-radius:0;padding:14px 16px;margin-top:14px;cursor:pointer;font-weight:700;line-height:1.55}
+.confirm-row input[type=checkbox]{width:25px;height:25px;flex:0 0 auto;accent-color:var(--red);margin-top:1px;cursor:pointer}
+.dash-verify{margin-bottom:14px}
+.dash-verify .verify-panel{margin-top:0}
+.bcard .verify-badge{margin-top:12px}
+td .verify-badge{font-size:12px;padding:5px 8px}
+.manager-alert .verify-badge{margin:0}
+.manager-diffs{flex-basis:100%;color:var(--muted);font-size:13.5px}
+.remove-photo{margin-top:10px}
+
+/* Auth */
+.auth-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#14532D 0%,#0E3D20 55%,#0A2E18 100%);display:grid;place-items:center;padding:20px 16px;overflow-y:auto}
+.auth-card{background:#fff;border-radius:0;box-shadow:0 24px 56px -12px rgba(0,0,0,.45);width:min(460px,100%);padding:30px 28px 24px}
+.auth-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.02em}
+.auth-brand svg{width:26px;height:26px}
+.auth-brand small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 18px;border:1px solid var(--line)}
+.auth-tab{background:#fff;border:0;border-radius:0;padding:12px;font-weight:800;font-size:15px;color:var(--muted)}
+.auth-tab[aria-selected="true"]{background:var(--green);color:#fff}
+.auth-form{display:grid;gap:14px}
+.auth-form .btn{width:100%;padding:13px 20px;font-size:16px}
+.demo-box{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:15px 16px;margin-top:18px}
+.demo-box strong{color:var(--green2)}
+.demo-box code{font-weight:800;color:var(--green2);font-size:14px}
+.demo-box .btn{width:100%;margin-top:11px}
+.auth-note{color:var(--muted);font-size:13px;font-weight:600;line-height:1.6;margin:16px 0 0;text-align:center}
+.auth-msg{margin-top:0}
+.side-user{color:#fff;font-weight:700;font-size:14px;line-height:1.45;word-break:break-word}
+.side-user small{display:block;color:#B9D2AC;font-weight:600;font-size:12px}
+@media(max-width:640px){.auth-card{padding:24px 18px 20px}}
+
 /* Demo */
 .demo-card{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(580px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:0;box-shadow:0 24px 56px -12px rgba(28,25,23,.5);padding:18px 20px 16px}
 .demo-top{display:flex;align-items:center;gap:10px}
@@ -271,11 +318,42 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 </style>
 </head>
 <body>
+<div class="auth-screen" id="authScreen" hidden>
+ <div class="auth-card" role="dialog" aria-label="Sign in to Bijli Buddy">
+  <div class="auth-brand"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span>Bijli Buddy<small>Understand your bill, save electricity</small></span></div>
+  <div class="auth-tabs" role="tablist" aria-label="Sign in or sign up">
+   <button class="auth-tab" type="button" id="tabSignIn" role="tab" aria-selected="true">Sign in</button>
+   <button class="auth-tab" type="button" id="tabSignUp" role="tab" aria-selected="false">Sign up</button>
+  </div>
+  <form class="auth-form" id="signInForm" novalidate>
+   <div class="field"><label for="signInEmail">Email</label><input type="email" id="signInEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
+   <div class="field"><label for="signInPassword">Password</label><input type="password" id="signInPassword" placeholder="Enter your password" autocomplete="current-password"></div>
+   <div class="msg auth-msg" id="signInMsg" role="alert"></div>
+   <button class="btn" type="submit">Sign in</button>
+  </form>
+  <form class="auth-form" id="signUpForm" novalidate hidden>
+   <div class="field"><label for="signUpName">Name</label><input type="text" id="signUpName" placeholder="Enter your name" autocomplete="name"></div>
+   <div class="field"><label for="signUpEmail">Email</label><input type="email" id="signUpEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
+   <div class="field"><label for="signUpPassword">Password</label><input type="password" id="signUpPassword" placeholder="At least 6 characters" autocomplete="new-password"><span class="help">At least 6 characters.</span></div>
+   <div class="msg auth-msg" id="signUpMsg" role="alert"></div>
+   <button class="btn" type="submit">Create account</button>
+  </form>
+  <div class="demo-box">
+   <strong>Demo account — one tap, no sign-up needed</strong><br>
+   Email: <code>demo@bijlibuddy.pk</code><br>Password: <code>demo1234</code>
+   <button class="btn" type="button" id="demoLoginBtn">Use demo account</button>
+  </div>
+  <p class="auth-note">Demo auth — accounts stay in this browser. Each account gets its own workspace; your bills are never mixed with another user's.</p>
+ </div>
+</div>
+
 <aside class="sidebar">
  <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Understand your bill, save electricity</small></span></a>
  <nav id="sideNav" aria-label="Pages"></nav>
  <div class="side-foot">
+  <div class="side-user" id="sideUser"></div>
   <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo: 1st → 2nd → 3rd</button>
+  <button class="btn secondary small" type="button" id="signOutBtn">Sign out</button>
   <button class="btn danger-ghost small" type="button" id="clearBtn">Clear my data</button>
   <p class="side-note">Add your own data — nothing is pre-filled. Your data is saved only in this browser.</p>
  </div>
@@ -285,6 +363,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
  <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>Bijli Buddy</a>
  <span class="spacer"></span>
  <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo</button>
+ <button class="btn secondary small" type="button" id="signOutBtnMobile">Sign out</button>
 </div>
 
 <div class="content">
@@ -298,6 +377,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
   <div id="dashBody" hidden>
    <div class="pills" id="buildingPills" role="group" aria-label="Choose a building"></div>
    <div class="kpis" id="kpis"></div>
+   <div class="dash-verify" id="dashVerify"></div>
    <div class="dash-grid">
     <div class="card"><h3 id="chartTitle">Units by month</h3><p class="hint">A red bar marks an unusual jump (20% or more above the previous month).</p><div id="chartBox"></div></div>
     <div><div id="alertBox"></div>
@@ -311,7 +391,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 
  <!-- ADD BILL -->
  <section class="page" id="page-add-bill">
-  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo.</p></div></div>
+  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p></div></div>
   <form id="billForm" novalidate>
   <div class="two-col">
    <div class="card">
@@ -324,16 +404,19 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
      <div class="field"><label for="billUnits">Units (kWh)</label><input type="number" id="billUnits" min="0" step="any" placeholder="Enter units" inputmode="decimal" required></div>
      <div class="field full"><label for="billCost">Total cost (Rs)</label><input type="number" id="billCost" min="0" step="any" placeholder="Enter the total amount" inputmode="decimal" required></div>
     </div>
+    <div id="verifyBox" aria-live="polite"></div>
+    <label class="confirm-row" id="mismatchConfirmRow" hidden><input type="checkbox" id="mismatchConfirm"><span>I checked the bill — save with these entered values.</span></label>
     <div class="msg" id="billMsg" role="status"></div>
     <div style="margin-top:20px"><button class="btn" type="submit" style="font-size:16px;padding:13px 26px">Save Bill</button></div>
    </div>
    <div class="card">
     <h3>Bill photo — read it with Gemini</h3>
-    <p class="hint" style="margin-bottom:14px">Bonus feature: the photo provides the month, units, and amount. The values will appear in the form — check them, then press Save yourself. The photo is never stored.</p>
+    <p class="hint" style="margin-bottom:14px">Bonus feature with a fraud guard: Gemini reads the month, units, amount, and — if printed — tax and fuel adjustment from the photo, then checks them against the values you entered. If they differ, a red <strong>Mismatch</strong> badge lists every difference. Your entered values are never overwritten silently. The photo is never stored.</p>
     <div class="photo-box">
      <img id="photoPreview" alt="Bill photo preview" hidden>
      <input type="file" id="billPhoto" accept="image/*" aria-label="Choose a bill photo">
-     <p class="help" style="margin:8px 0 0">No name, account number, or other personal details are requested — only the month, units, and amount.</p>
+     <button class="btn secondary small remove-photo" type="button" id="removePhotoBtn" hidden>Remove photo</button>
+     <p class="help" style="margin:8px 0 0">No name, account number, or other personal details are requested — only the month, units, amount, tax, and fuel adjustment.</p>
     </div>
     <div class="field" style="margin-top:16px"><label for="geminiKey">Gemini API key <span class="opt">(optional)</span></label>
      <input type="password" id="geminiKey" placeholder="Enter your Gemini API key" autocomplete="off">
@@ -422,7 +505,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
  </section>
 
 </main>
-<footer><button type="button" id="clearBtnMobile" class="btn danger-ghost small mobile-only" style="margin-bottom:12px">Clear my data</button><br>Bijli Buddy — CodeStorm Task 5. Add your own data; nothing is pre-filled. Data is saved in this browser (localStorage), and bill photos are never stored. Savings estimates use the effective Rs/unit rate from your own bill.</footer>
+<footer><button type="button" id="clearBtnMobile" class="btn danger-ghost small mobile-only" style="margin-bottom:12px">Clear my data</button><br>Bijli Buddy — CodeStorm Task 5. Add your own data; nothing is pre-filled. Data is saved per account in this browser (localStorage), and bill photos are never stored. Savings estimates use the effective Rs/unit rate from your own bill.</footer>
 </div>
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Pages"></nav>
@@ -440,6 +523,8 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 (function(){
 "use strict";
 var LS_KEY="bijli-buddy-v2", OLD_KEY="bijli-buddy-v1", SS_KEY="bijli-buddy-gemini-key", PAGE_KEY="bijli-buddy-page";
+var USERS_KEY="bijli-buddy-users-v1", SESSION_KEY="bijli-buddy-session-v1", DATA_PREFIX="bijli-buddy-data-v3:";
+var DEMO_EMAIL="demo@bijlibuddy.pk", DEMO_PASSWORD="demo1234", DEMO_ID="demo-user";
 var GEMINI_URL="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var PAGES=[
@@ -453,28 +538,71 @@ var PAGES=[
 var PRESETS=[{name:"AC",watts:1500},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
 
 function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[]};}
-function load(){
+function normalizeState(s){
+ if(!s||!Array.isArray(s.buildings)||!Array.isArray(s.appliances))return null;
+ if(!(Number(s.targetRs)>=0))s.targetRs=0;if(!(Number(s.budgetRs)>=0))s.budgetRs=0;
+ if(!s.checkedActions||typeof s.checkedActions!=="object")s.checkedActions={};
+ s.buildings=s.buildings.filter(function(b){return b&&Array.isArray(b.bills);});
+ return s;
+}
+function storageGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
+function storageSet(key,value){
+ try{localStorage.setItem(key,value);return true;}
+ catch(e){
+  if(typeof toast==="function")toast("Could not save — browser storage is full or blocked. Free up space or allow site storage, then try again.");
+  return false;
+ }
+}
+function storageRemove(key){try{localStorage.removeItem(key);}catch(e){}}
+/* Simple hash for demo auth only — passwords are never stored in plain text. */
+function hashPassword(email,password){
+ var text="bijli-buddy|"+String(email).toLowerCase()+"|"+String(password),h1=0x811c9dc5,h2=0x01000193;
+ for(var round=0;round<3;round++)for(var i=0;i<text.length;i++){
+  h1^=text.charCodeAt(i);h1=Math.imul(h1,0x01000193)>>>0;
+  h2=(Math.imul(h2^text.charCodeAt(i),0x85ebca6b))>>>0;
+ }
+ return "h"+h1.toString(16)+"-"+h2.toString(16);
+}
+function loadUsers(){
+ var users=[];
+ try{var raw=storageGet(USERS_KEY);if(raw){var parsed=JSON.parse(raw);if(Array.isArray(parsed))users=parsed.filter(function(u){return u&&u.id&&u.email&&u.passHash;});}}catch(e){}
+ if(!users.some(function(u){return u.email===DEMO_EMAIL;})){
+  users.unshift({id:DEMO_ID,name:"Demo User",email:DEMO_EMAIL,passHash:hashPassword(DEMO_EMAIL,DEMO_PASSWORD)});
+  storageSet(USERS_KEY,JSON.stringify(users));
+ }
+ return users;
+}
+function saveUsers(users){return storageSet(USERS_KEY,JSON.stringify(users));}
+var currentUser=null;
+var state=emptyState();
+function loadStateFor(user){
  try{
-  var raw=localStorage.getItem(LS_KEY);
-  if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.buildings)&&Array.isArray(s.appliances)){
-    if(!(Number(s.targetRs)>=0))s.targetRs=0;if(!(Number(s.budgetRs)>=0))s.budgetRs=0;
-    if(!s.checkedActions||typeof s.checkedActions!=="object")s.checkedActions={};
-    return s;}}
-  // Migrate old v1: drop sample seed entirely; keep only non-sample (user-entered) buildings.
-  var old=localStorage.getItem(OLD_KEY);
-  if(old){var o=JSON.parse(old);var st=emptyState();
+  var raw=storageGet(DATA_PREFIX+user.id);
+  if(raw){var s=normalizeState(JSON.parse(raw));if(s)return s;}
+  if(user.id===DEMO_ID){
+   // Migrate pre-auth data to the demo account so nothing is lost.
+   var legacy=storageGet(LS_KEY);
+   if(legacy){var migrated=normalizeState(JSON.parse(legacy));if(migrated)return migrated;}
+   var old=storageGet(OLD_KEY);
+   if(old){var o=JSON.parse(old),st=emptyState();
     if(o&&Array.isArray(o.buildings)){
-      st.buildings=o.buildings.filter(function(b){return b&&!b.sample&&Array.isArray(b.bills);});
-      if(st.buildings.length)st.selectedId=st.buildings[0].id;
+     st.buildings=o.buildings.filter(function(b){return b&&!b.sample&&Array.isArray(b.bills);});
+     if(st.buildings.length)st.selectedId=st.buildings[0].id;
     }
-    localStorage.removeItem(OLD_KEY);
+    storageRemove(OLD_KEY);
     return st;}
+  }
  }catch(e){}
  return emptyState();
 }
-var state=load();
 var photoData=null;
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+var ocrData=null; /* numbers read from the bill photo only — the photo itself is never stored */
+var touchedFields={};
+function save(){
+ if(!currentUser)return false;
+ return storageSet(DATA_PREFIX+currentUser.id,JSON.stringify(state));
+}
+function pageKey(){return PAGE_KEY+":"+(currentUser?currentUser.id:"guest");}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString("en-US");}
@@ -503,6 +631,86 @@ function analyze(b){
  }
  if(!out.jump&&Math.abs(out.unitChange)<=6&&out.cpuChange>=5)out.cpuRise={pct:out.cpuChange};
  return out;
+}
+/* ---- bill-photo verification guard: OCR vs entered data ---- */
+function verifyEntered(entered,ocr){
+ if(!ocr)return{status:"manual-only",diffs:[],ocr:null};
+ var diffs=[];
+ if(ocr.month&&entered.month&&ocr.month!==entered.month)
+  diffs.push({field:"month",text:"Month: entered "+monthLabel(entered.month)+", photo "+monthLabel(ocr.month)});
+ if(ocr.units!==null&&ocr.units!==undefined&&isFinite(ocr.units)&&entered.units>0){
+  var du=Math.abs(entered.units-ocr.units);
+  if(du>2||du>Math.abs(ocr.units)*0.01)
+   diffs.push({field:"units",text:"Units: entered "+fmt(entered.units)+", photo "+fmt(ocr.units)});
+ }
+ var amountDiff=false;
+ if(ocr.amount!==null&&ocr.amount!==undefined&&isFinite(ocr.amount)&&entered.cost>0){
+  var da=Math.abs(entered.cost-ocr.amount);
+  if(da>50||da>Math.abs(ocr.amount)*0.01){
+   amountDiff=true;
+   diffs.push({field:"amount",text:"Amount: entered "+rs(entered.cost)+", photo "+rs(ocr.amount)});
+  }
+ }
+ var hasBreakdown=(ocr.tax!==null&&ocr.tax!==undefined&&isFinite(ocr.tax))||(ocr.fuel!==null&&ocr.fuel!==undefined&&isFinite(ocr.fuel));
+ if(hasBreakdown&&amountDiff){
+  var parts=[];
+  if(ocr.tax!==null&&ocr.tax!==undefined&&isFinite(ocr.tax))parts.push("tax "+rs(ocr.tax));
+  if(ocr.fuel!==null&&ocr.fuel!==undefined&&isFinite(ocr.fuel))parts.push("fuel adjustment "+rs(ocr.fuel));
+  diffs.push({field:"breakdown",text:"Breakdown differs: the photo shows "+parts.join(" and ")+" inside its total of "+rs(ocr.amount)+", which does not match the entered amount of "+rs(entered.cost)});
+ }
+ return{status:diffs.length?"mismatch":"verified",diffs:diffs,
+  ocr:{month:ocr.month||null,units:ocr.units,amount:ocr.amount,
+   tax:(ocr.tax===undefined?null:ocr.tax),fuel:(ocr.fuel===undefined?null:ocr.fuel)}};
+}
+function billVerification(bill){
+ var v=bill&&bill.verification;
+ if(v&&(v.status==="verified"||v.status==="mismatch"||v.status==="manual-only"))
+  return{status:v.status,diffs:Array.isArray(v.diffs)?v.diffs:[],ocr:v.ocr||null};
+ return{status:"manual-only",diffs:[],ocr:null};
+}
+var VERIFY_ICONS={
+ mismatch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="miter"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg>',
+ verified:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg>',
+ manual:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 20h14M14.5 4.5l5 5L9 20H4v-5L14.5 4.5z" stroke-linejoin="miter"/></svg>'
+};
+function verifyBadgeHtml(v){
+ if(v.status==="mismatch")return '<span class="verify-badge mismatch">'+VERIFY_ICONS.mismatch+'Mismatch — entered data differs from bill photo</span>';
+ if(v.status==="verified")return '<span class="verify-badge verified">'+VERIFY_ICONS.verified+'Verified against bill photo</span>';
+ return '<span class="verify-badge manual">'+VERIFY_ICONS.manual+'Manual entry — not photo-verified</span>';
+}
+function verifyPanelHtml(v,heading){
+ var breakdown="";
+ if(v.ocr&&((v.ocr.tax!==null&&v.ocr.tax!==undefined)||(v.ocr.fuel!==null&&v.ocr.fuel!==undefined))){
+  var parts=[];
+  if(v.ocr.tax!==null&&v.ocr.tax!==undefined)parts.push("Tax "+rs(v.ocr.tax));
+  if(v.ocr.fuel!==null&&v.ocr.fuel!==undefined)parts.push("Fuel adjustment "+rs(v.ocr.fuel));
+  breakdown='<p class="verify-breakdown">Bill photo breakdown: '+parts.join(" · ")+'</p>';
+ }
+ if(v.status==="mismatch")
+  return '<div class="verify-panel mismatch" role="alert"><h4>'+verifyBadgeHtml(v)+'</h4>'+
+   '<p>'+esc(heading||"The values entered do not match the bill photo. Check each difference below before saving:")+'</p>'+
+   '<ul class="diff-list">'+v.diffs.map(function(d){return '<li><strong>'+esc(d.text.split(":")[0])+':</strong>'+esc(d.text.slice(d.text.indexOf(":")+1))+'</li>';}).join("")+'</ul>'+breakdown+'</div>';
+ if(v.status==="verified")
+  return '<div class="verify-panel verified"><h4>'+verifyBadgeHtml(v)+'</h4><p>The entered month, units, and amount match the bill photo.</p>'+breakdown+'</div>';
+ return '<div class="verify-panel manual"><h4>'+verifyBadgeHtml(v)+'</h4><p>No bill photo was checked for this bill. Add a photo and read it with Gemini to verify the entered values.</p></div>';
+}
+function currentEntered(){
+ return{month:$("billMonth").value,units:Number($("billUnits").value)||0,cost:Number($("billCost").value)||0};
+}
+var lastDiffSignature="";
+function renderVerify(){
+ var box=$("verifyBox");if(!box)return;
+ if(!ocrData){box.innerHTML="";$("mismatchConfirmRow").hidden=true;lastDiffSignature="";return;}
+ var entered=currentEntered();
+ if(!(entered.units>0)||!(entered.cost>0)){
+  box.innerHTML='<div class="verify-panel manual"><h4>'+VERIFY_ICONS.manual+' Bill photo read — now check the entered values</h4><p>Enter the units and amount, and the guard will compare them with the photo (photo: '+(ocrData.month?monthLabel(ocrData.month)+", ":"")+fmt(ocrData.units)+' units, '+rs(ocrData.amount)+').</p></div>';
+  $("mismatchConfirmRow").hidden=true;return;
+ }
+ var v=verifyEntered(entered,ocrData);
+ box.innerHTML=verifyPanelHtml(v);
+ var signature=v.diffs.map(function(d){return d.text;}).join("|");
+ if(signature!==lastDiffSignature){$("mismatchConfirm").checked=false;lastDiffSignature=signature;}
+ $("mismatchConfirmRow").hidden=v.status!=="mismatch";
 }
 function showMsg(el,text,kind){el.textContent=text;el.className="msg show "+(kind||"info");}
 function hideMsg(el){el.className="msg";el.textContent="";}
@@ -543,7 +751,7 @@ function showPage(id){
   a.classList.toggle("active",on);
   if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  });
- try{localStorage.setItem(PAGE_KEY,id);}catch(e){}
+ try{localStorage.setItem(pageKey(),id);}catch(e){}
  window.scrollTo(0,0);
 }
 function pageFromHash(){return (location.hash||"").replace("#","");}
@@ -565,7 +773,9 @@ function renderDashboard(){
  $("buildingPills").innerHTML=state.buildings.map(function(x){
   return '<button type="button" class="pill" data-building="'+esc(x.id)+'" aria-pressed="'+(x.id===b.id)+'">'+esc(x.name)+'</button>';
  }).join("");
- if(!cur){$("kpis").innerHTML='<div class="card" style="grid-column:1/-1">This building has no bill yet — add one from Add Bill.</div>';$("alertBox").innerHTML="";$("chartBox").innerHTML="";$("dashNext").textContent="";$("budgetCard").innerHTML="";return;}
+ if(!cur){$("kpis").innerHTML='<div class="card" style="grid-column:1/-1">This building has no bill yet — add one from Add Bill.</div>';$("dashVerify").innerHTML="";$("alertBox").innerHTML="";$("chartBox").innerHTML="";$("dashNext").textContent="";$("budgetCard").innerHTML="";return;}
+ $("dashVerify").innerHTML=verifyPanelHtml(billVerification(cur),
+  "Latest bill ("+monthLabel(cur.month)+") — the entered values do not match the bill photo:");
  var cls=a.unitChange===null?"":(a.unitChange>0?"up":"down");
  $("kpis").innerHTML=
   '<div class="kpi main"><div class="label">'+esc(b.name)+' · '+monthLabel(cur.month)+'</div><div class="value">'+fmt(cur.units)+' <small>units</small></div><div class="note">'+esc(b.rooms)+' rooms · '+fmt1(cur.units/Math.max(1,b.rooms))+' units/room</div></div>'+
@@ -664,12 +874,24 @@ function renderGhost(b,a,est,totalEst){
 }
 function renderPilot(){
  var box=$("pilotCard");if(!box)return;
- var alerts=[];
- state.buildings.forEach(function(b){var a=analyze(b);if(a.jump)alerts.push({b:b,a:a});});
+ var alerts=[],mismatches=[];
+ state.buildings.forEach(function(b){
+  var a=analyze(b);if(a.jump)alerts.push({b:b,a:a});
+  sortedBills(b).forEach(function(bill){
+   var v=billVerification(bill);
+   if(v.status==="mismatch")mismatches.push({b:b,bill:bill,v:v});
+  });
+ });
+ mismatches.sort(function(x,y){return x.bill.month<y.bill.month?1:x.bill.month>y.bill.month?-1:0;});
  var totalBills=state.buildings.reduce(function(t,b){return t+b.bills.length;},0);
  box.innerHTML='<h3>Saylani Pilot Export<span class="unique-tag">Unique</span></h3>'+
-  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, and jump %. Only the data you entered is included.</p>'+
+  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, jump %, and photo verification. Only the data you entered is included.</p>'+
   '<div style="margin:14px 0"><button class="btn" type="button" id="csvBtn">Download pilot CSV</button></div>'+
+  '<h3 style="margin-top:18px">Bill-photo mismatches — manager list</h3>'+
+  (mismatches.length?mismatches.map(function(x){
+    return '<div class="manager-alert"><span><strong>'+esc(x.b.name)+'</strong> · '+monthLabel(x.bill.month)+' — entered '+fmt(x.bill.units)+' units, '+rs(x.bill.cost)+'</span>'+verifyBadgeHtml(x.v)+
+     '<span class="manager-diffs">'+x.v.diffs.map(function(d){return esc(d.text);}).join(" · ")+'</span></div>';
+   }).join(""):'<p class="hint">No bill-photo mismatches — no entered bill differs from its bill photo.</p>')+
   '<h3 style="margin-top:18px">Jump alerts only — manager list</h3>'+
   (alerts.length?alerts.map(function(x){
     return '<div class="manager-alert"><span><strong>'+esc(x.b.name)+'</strong> · '+monthLabel(x.a.cur.month)+' — '+fmt(x.a.prev.units)+' → '+fmt(x.a.cur.units)+' units</span><span class="flag red" style="margin:0">Jump +'+fmt1(x.a.jump.pct)+'%</span></div>';
@@ -677,11 +899,11 @@ function renderPilot(){
 }
 function downloadCsv(){
  function cell(v){var t=String(v==null?"":v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
- var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month"].join(",")];
+ var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month","verification"].join(",")];
  state.buildings.forEach(function(b){
   sortedBills(b).forEach(function(bill,i,arr){
    var prev=arr[i-1],ch=prev?pctChange(bill.units,prev.units):null;
-   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10].join(","));
+   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10,billVerification(bill).status].join(","));
   });
  });
  var blob=new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"});
@@ -757,7 +979,9 @@ function renderCompare(){
   return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+badge+'</h3>'+
    '<div class="month">Latest: '+monthLabel(cur.month)+' · '+esc(b.rooms)+' rooms</div><dl>'+
    '<div><dt>Units</dt><dd>'+fmt(cur.units)+'</dd></div><div><dt>Bill</dt><dd>'+rs(cur.cost)+'</dd></div>'+
-   '<div><dt>Rs / Unit</dt><dd>Rs '+fmt1(cpu(cur))+'</dd></div><div><dt>Units / Room</dt><dd>'+fmt1(cur.units/Math.max(1,b.rooms))+'</dd></div></dl>'+flag+'</div>';
+   '<div><dt>Rs / Unit</dt><dd>Rs '+fmt1(cpu(cur))+'</dd></div><div><dt>Units / Room</dt><dd>'+fmt1(cur.units/Math.max(1,b.rooms))+'</dd></div></dl>'+flag+
+   '<div>'+verifyBadgeHtml(billVerification(cur))+'</div>'+
+   (billVerification(cur).status==="mismatch"?'<ul class="diff-list">'+billVerification(cur).diffs.map(function(d){return '<li>'+esc(d.text)+'</li>';}).join("")+'</ul>':"")+'</div>';
  }).join("");
  var rows=[];
  state.buildings.forEach(function(b){sortedBills(b).forEach(function(bill,i,arr){
@@ -766,11 +990,12 @@ function renderCompare(){
  });});
  rows.sort(function(x,y){if(x.bill.month!==y.bill.month)return x.bill.month<y.bill.month?1:-1;return x.b.name<y.b.name?-1:1;});
  renderPilot();
- $("compareTable").innerHTML='<table><thead><tr><th>Building</th><th>Month</th><th class="num">Units</th><th class="num">Cost</th><th class="num">Rs/Unit</th><th class="num">Units/Room</th><th class="num">Change</th><th></th></tr></thead><tbody>'+
-  rows.map(function(r){return '<tr><td data-label="Building"><strong>'+esc(r.b.name)+'</strong></td><td data-label="Month">'+monthLabel(r.bill.month)+'</td>'+
+ $("compareTable").innerHTML='<table><thead><tr><th>Building</th><th>Month</th><th class="num">Units</th><th class="num">Cost</th><th class="num">Rs/Unit</th><th class="num">Units/Room</th><th class="num">Change</th><th>Verification</th><th></th></tr></thead><tbody>'+
+  rows.map(function(r){var v=billVerification(r.bill);return '<tr><td data-label="Building"><strong>'+esc(r.b.name)+'</strong></td><td data-label="Month">'+monthLabel(r.bill.month)+'</td>'+
    '<td data-label="Units" class="num">'+fmt(r.bill.units)+'</td><td data-label="Cost" class="num">'+rs(r.bill.cost)+'</td>'+
    '<td data-label="Rs/Unit" class="num">Rs '+fmt1(cpu(r.bill))+'</td><td data-label="Units/Room" class="num">'+fmt1(r.bill.units/Math.max(1,r.b.rooms))+'</td>'+
    '<td data-label="Change" class="num" style="'+(r.isJump?'color:var(--red);font-weight:800':'')+'">'+pctText(r.ch)+'</td>'+
+   '<td data-label="Verification">'+verifyBadgeHtml(v)+(v.status==="mismatch"?'<div class="manager-diffs" style="margin-top:6px;white-space:normal">'+v.diffs.map(function(d){return esc(d.text);}).join("<br>")+'</div>':"")+'</td>'+
    '<td data-label="Delete"><button type="button" class="del-btn" data-del-bill="'+esc(r.b.id)+'|'+esc(r.bill.month)+'" aria-label="Delete '+esc(r.b.name)+' '+monthLabel(r.bill.month)+' bill">Delete</button></td></tr>';}).join("")+'</tbody></table>';
 }
 
@@ -958,9 +1183,25 @@ function callGeminiDirect(parts){
    return text;});
  });
 }
+["billMonth","billUnits","billCost"].forEach(function(id){
+ $(id).addEventListener("input",function(){touchedFields[id]=true;renderVerify();});
+ $(id).addEventListener("change",function(){touchedFields[id]=true;renderVerify();});
+});
+function clearPhoto(){
+ photoData=null;ocrData=null;lastDiffSignature="";
+ $("photoPreview").hidden=true;$("photoPreview").removeAttribute("src");
+ $("billPhoto").value="";$("removePhotoBtn").hidden=true;
+ $("mismatchConfirm").checked=false;
+ renderVerify();
+}
+$("removePhotoBtn").addEventListener("click",function(){
+ clearPhoto();
+ showMsg($("billMsg"),"Photo removed. This bill will be saved as manual entry — not photo-verified.","info");
+});
 $("billPhoto").addEventListener("change",function(ev){
  var file=ev.target.files&&ev.target.files[0];
- photoData=null;$("photoPreview").hidden=true;
+ photoData=null;ocrData=null;$("mismatchConfirm").checked=false;renderVerify();
+ $("photoPreview").hidden=true;$("removePhotoBtn").hidden=true;
  if(!file)return;
  if(!/^image\//.test(file.type)){showMsg($("billMsg"),"That is not an image file — choose a bill photo (JPG/PNG). Manual entry will still work.","err");return;}
  var reader=new FileReader();
@@ -968,7 +1209,8 @@ $("billPhoto").addEventListener("change",function(ev){
   var dataUrl=String(reader.result||"");
   photoData={mime:file.type,base64:dataUrl.slice(dataUrl.indexOf(",")+1)};
   var img=$("photoPreview");img.src=dataUrl;img.hidden=false;
-  showMsg($("billMsg"),"Photo ready. Enter your Gemini key and press “Read bill from photo” — or enter the values yourself and save. The photo will not be stored anywhere.","info");
+  $("removePhotoBtn").hidden=false;
+  showMsg($("billMsg"),"Photo ready. Enter your Gemini key and press “Read bill from photo” — the guard will then compare the photo with your entered values. The photo will not be stored anywhere.","info");
  };
  reader.onerror=function(){showMsg($("billMsg"),"The photo could not be read — try another photo or enter the values manually.","err");};
  reader.readAsDataURL(file);
@@ -983,19 +1225,35 @@ $("readPhotoBtn").addEventListener("click",function(){
  if(!photoData){showMsg(msg,"Choose a bill photo first, then press this button. Or enter the month, units, and cost yourself and save.","err");return;}
  var btn=this;btn.disabled=true;btn.classList.add("loading");
  $("readPhotoLabel").textContent="Gemini is reading the bill…";
- var prompt="Read this electricity bill photo. Return ONLY a JSON object, no markdown, no explanation, with exactly these fields: {\"month\": \"YYYY-MM\", \"units\": number, \"amount\": number}. month is the billing month, units is total units consumed (kWh), amount is the total payable amount in PKR. Do not include any name, account number, address or other personal details.";
+ var prompt="Read this electricity bill photo. Return ONLY a JSON object, no markdown, no explanation, with exactly these fields: {\"month\": \"YYYY-MM\", \"units\": number, \"amount\": number, \"tax\": number or null, \"fuel_adjustment\": number or null}. month is the billing month, units is total units consumed (kWh), amount is the total payable amount in PKR, tax is the total tax amount printed on the bill (null if not clearly visible), fuel_adjustment is the fuel price adjustment / FPA amount printed on the bill (null if not clearly visible; keep its sign). Do not include any name, account number, address or other personal details.";
  callGemini([{text:prompt},{inline_data:{mime_type:photoData.mime,data:photoData.base64}}],{action:"bill",image:{mime:photoData.mime,base64:photoData.base64}}).then(function(text){
   var cleaned=text.replace(/```json/gi,"").replace(/```/g,"").trim();
   var start=cleaned.indexOf("{"),end=cleaned.lastIndexOf("}");
   if(start<0||end<0)throw new Error("The response could not be understood.");
-  var data=JSON.parse(cleaned.slice(start,end+1)),filled=[];
-  if(data.month&&/^\d{4}-\d{2}$/.test(String(data.month))){$("billMonth").value=data.month;filled.push("month");}
-  if(isFinite(Number(data.units))){$("billUnits").value=Number(data.units);filled.push("units");}
-  if(isFinite(Number(data.amount))){$("billCost").value=Number(data.amount);filled.push("amount");}
-  if(!filled.length)throw new Error("No month, units, or amount was found in the photo — try a clearer photo or enter them manually.");
-  showMsg(msg,"Gemini read the bill: "+filled.join(", ")+" have been filled into the form. Check the values against the bill, correct anything wrong, then press “Save Bill”. The photo was not stored.","ok");
+  var data=JSON.parse(cleaned.slice(start,end+1));
+  function numOrNull(v){return v===null||v===undefined||v===""||!isFinite(Number(v))?null:Number(v);}
+  ocrData={
+   month:(data.month&&/^\d{4}-\d{2}$/.test(String(data.month)))?String(data.month):null,
+   units:numOrNull(data.units),amount:numOrNull(data.amount),
+   tax:numOrNull(data.tax),fuel:numOrNull(data.fuel_adjustment)
+  };
+  if(ocrData.units===null&&ocrData.amount===null&&!ocrData.month)
+   throw new Error("No month, units, or amount was found in the photo — try a clearer photo or enter them manually.");
+  /* Never silently overwrite values the user already entered: fill only untouched/empty fields. */
+  var filled=[],kept=[];
+  if(ocrData.month){if(!touchedFields.billMonth){$("billMonth").value=ocrData.month;filled.push("month");}else kept.push("month");}
+  if(ocrData.units!==null){if(!$("billUnits").value){$("billUnits").value=ocrData.units;filled.push("units");}else kept.push("units");}
+  if(ocrData.amount!==null){if(!$("billCost").value){$("billCost").value=ocrData.amount;filled.push("amount");}else kept.push("amount");}
+  $("mismatchConfirm").checked=false;lastDiffSignature="";
+  renderVerify();
+  var entered=currentEntered(),v=(entered.units>0&&entered.cost>0)?verifyEntered(entered,ocrData):null;
+  if(v&&v.status==="mismatch")
+   showMsg(msg,"Mismatch found: your entered values differ from the bill photo — see the red badge above. Your entered values were NOT overwritten. Correct them, or tick the confirmation box to save as entered. The photo was not stored.","err");
+  else
+   showMsg(msg,"Gemini read the bill photo"+(filled.length?": "+filled.join(", ")+" filled into the empty form fields":"")+(kept.length?". Your entered "+kept.join(", ")+" was kept and checked against the photo":"")+". Check the verification badge, then press “Save Bill”. The photo was not stored.","ok");
   $("billUnits").focus();
  }).catch(function(err){
+  ocrData=null;renderVerify();
   showMsg(msg,"The bill could not be read with Gemini ("+err.message+"). Check the key and photo — or enter the values yourself and save; manual entry works just as well.","err");
  }).then(function(){btn.disabled=false;btn.classList.remove("loading");$("readPhotoLabel").textContent="Read bill from photo (Gemini)";});
 });
@@ -1054,6 +1312,13 @@ $("billForm").addEventListener("submit",function(ev){
  if(!/^\d{4}-\d{2}$/.test(month)){showMsg(msg,"Choose the month — which month is this bill for?","err");$("billMonth").focus();return;}
  if(!(units>0)){showMsg(msg,"Enter the units — how many units are on the bill?","err");$("billUnits").focus();return;}
  if(!(cost>0)){showMsg(msg,"Enter the total cost (Rs) — the full amount on the bill.","err");$("billCost").focus();return;}
+ var verification=verifyEntered({month:month,units:units,cost:cost},ocrData);
+ renderVerify();
+ if(verification.status==="mismatch"&&!$("mismatchConfirm").checked){
+  showMsg(msg,"Not saved: the entered values differ from the bill photo (see the red Mismatch badge). Correct the values, or tick “I checked the bill — save with these entered values” and save again.","err");
+  $("mismatchConfirm").focus();
+  return;
+ }
  var building;
  if($("billBuilding").value==="__new__"){
   var name=$("newBuildingName").value.trim();
@@ -1067,10 +1332,19 @@ $("billForm").addEventListener("submit",function(ev){
  }
  var existing=null;
  building.bills.forEach(function(x){if(x.month===month)existing=x;});
- if(existing){existing.units=units;existing.cost=cost;}
- else building.bills.push({month:month,units:units,cost:cost});
- state.selectedId=building.id;save();renderAll();renderBuildingSelect(false);
- showMsg(msg,(existing?"Bill updated: ":"Bill saved: ")+building.name+", "+monthLabel(month)+" — "+fmt(units)+" units, "+rs(cost)+" (Rs "+fmt1(cost/units)+"/unit).","ok");
+ if(existing){existing.units=units;existing.cost=cost;existing.verification=verification;}
+ else building.bills.push({month:month,units:units,cost:cost,verification:verification});
+ state.selectedId=building.id;
+ var savedOk=save();renderAll();renderBuildingSelect(false);
+ if(!savedOk){
+  showMsg(msg,"The bill is shown in the app but could not be saved — browser storage is full or blocked. Free up space or allow site storage, then save the bill again.","err");
+  return;
+ }
+ var verifyNote=verification.status==="mismatch"?" Saved with a Mismatch badge — managers will see it flagged."
+  :verification.status==="verified"?" Verified against the bill photo."
+  :" Manual entry — not photo-verified.";
+ showMsg(msg,(existing?"Bill updated: ":"Bill saved: ")+building.name+", "+monthLabel(month)+" — "+fmt(units)+" units, "+rs(cost)+" (Rs "+fmt1(cost/units)+"/unit)."+verifyNote,verification.status==="mismatch"?"err":"ok");
+ clearPhoto();touchedFields={};$("billUnits").value="";$("billCost").value="";
  toast("Bill saved — "+esc(building.name)+", "+monthLabel(month));
  location.hash="#dashboard";
 });
@@ -1154,7 +1428,7 @@ function clearData(){
  }
  clearArmed=false;clearTimeout(clearTimer);
  btns.forEach(function(b){b.textContent="Clear my data";});
- state=emptyState();simHours={};save();
+ state=emptyState();simHours={};save();clearPhoto();touchedFields={};
  renderAll();renderBuildingSelect(false);renderAppliances();
  hideMsg($("billMsg"));hideMsg($("urduMsg"));
  toast("Data cleared — everything is empty now. Add your first bill.");
@@ -1174,7 +1448,7 @@ function demoSteps(){
  else if(cur&&a.prev)step2="Units moved from "+fmt(a.prev.units)+" to "+fmt(cur.units)+" — no unusual jump. If the jump exceeded 20%, this alert would turn red.";
  else step2="Every new bill is compared with the previous month. If units rise <strong>20% or more</strong>, a red unusual-jump alert appears. There is no data yet — add your bill first.";
  return[
-  {page:"add-bill",ord:"1st",title:"Add the bill",text:"<strong>Upload a photo of the bill</strong> — Gemini will extract the month, units, and amount; check them and press Save. No photo? Enter the values manually."+(cur?" For example, the "+monthLabel(cur.month)+" bill for "+esc(b.name)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>.":" There is no fake data on this site — only what you enter is shown.")},
+  {page:"add-bill",ord:"1st",title:"Add the bill",text:"<strong>Upload a photo of the bill</strong> — Gemini extracts the month, units, amount, tax, and fuel adjustment, and the <strong>photo guard</strong> compares them with your entered values: a match earns a <strong>Verified</strong> badge, any difference raises a red <strong>Mismatch</strong> badge. No photo? Enter the values manually."+(cur?" For example, the "+monthLabel(cur.month)+" bill for "+esc(b.name)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>.":" There is no fake data on this site — only what you enter is shown.")},
   {page:"dashboard",ord:"2nd",title:"Spot the jump",text:step2},
   {page:"compare",ord:"3rd",title:"Compare",text:"All buildings and months <strong>side by side</strong>, with a fair ranking based on <strong>units per room</strong>."+(cur?" "+esc(b.name)+" is currently at <strong>"+fmt1(cur.units/Math.max(1,b.rooms))+" units/room</strong>.":"")},
   {page:"cause",ord:"4th",title:"Find the cause",text:culprit?"<strong>Cause Finder</strong> shows what is consuming the electricity. The biggest suspect: <strong>"+esc(culprit.a.name)+"</strong>, estimated "+fmt1(culprit.units)+" units/month ("+rs(culprit.rs)+").":"Enter the actual hours your appliances run in <strong>Cause Finder</strong> — the app will rank the suspects and show the gap against your bill."},
@@ -1229,18 +1503,99 @@ document.addEventListener("keydown",function(ev){
  else if(ev.key==="ArrowLeft"&&demoIndex>0){demoIndex--;updateDemo(true);}
 });
 
+/* ---- auth (local-only demo auth) ---- */
+function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
+function setAuthTab(signUp){
+ $("tabSignIn").setAttribute("aria-selected",String(!signUp));
+ $("tabSignUp").setAttribute("aria-selected",String(signUp));
+ $("signInForm").hidden=signUp;$("signUpForm").hidden=!signUp;
+}
+$("tabSignIn").addEventListener("click",function(){setAuthTab(false);$("signInEmail").focus();});
+$("tabSignUp").addEventListener("click",function(){setAuthTab(true);$("signUpName").focus();});
+function signInUser(user,welcome){
+ currentUser=user;
+ storageSet(SESSION_KEY,user.id);
+ state=loadStateFor(user);
+ simHours={};touchedFields={};
+ try{clearPhoto();}catch(e){}
+ save(); /* persist migrated demo data under the demo account */
+ $("authScreen").hidden=true;
+ $("sideUser").innerHTML=esc(user.name)+"<small>"+esc(user.email)+"</small>";
+ renderBuildingSelect(false);
+ renderAppliances();
+ renderAll();
+ var startPage=pageFromHash();
+ if(!PAGES.some(function(p){return p.id===startPage;})){
+  startPage=storageGet(pageKey())||"dashboard";
+ }
+ showPage(startPage);
+ if(welcome)toast(welcome);
+}
+function signOutUser(){
+ if(currentUser)save();
+ currentUser=null;
+ storageRemove(SESSION_KEY);
+ state=emptyState();simHours={};touchedFields={};
+ try{clearPhoto();}catch(e){}
+ closeDemo(false);
+ renderBuildingSelect(false);
+ renderAppliances();
+ renderAll();
+ $("sideUser").innerHTML="";
+ setAuthTab(false);
+ hideMsg($("signInMsg"));hideMsg($("signUpMsg"));
+ $("authScreen").hidden=false;
+ $("signInEmail").focus();
+ toast("Signed out. Your data stays saved in your account in this browser.");
+}
+$("signOutBtn").addEventListener("click",signOutUser);
+$("signOutBtnMobile").addEventListener("click",signOutUser);
+$("signInForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var email=$("signInEmail").value.trim().toLowerCase(),password=$("signInPassword").value,msg=$("signInMsg");
+ if(!validEmail(email)){showMsg(msg,"Enter a valid email address.","err");$("signInEmail").focus();return;}
+ if(!password){showMsg(msg,"Enter your password.","err");$("signInPassword").focus();return;}
+ var user=loadUsers().filter(function(u){return u.email===email;})[0];
+ if(!user){showMsg(msg,"No account found for this email. Sign up first, or use the demo account below.","err");return;}
+ if(user.passHash!==hashPassword(email,password)){showMsg(msg,"Wrong password for this email. Check it and try again.","err");$("signInPassword").focus();return;}
+ hideMsg(msg);
+ signInUser(user,"Welcome back, "+esc(user.name)+".");
+});
+$("signUpForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var name=$("signUpName").value.trim(),email=$("signUpEmail").value.trim().toLowerCase(),password=$("signUpPassword").value,msg=$("signUpMsg");
+ if(name.length<2){showMsg(msg,"Enter your name.","err");$("signUpName").focus();return;}
+ if(!validEmail(email)){showMsg(msg,"Enter a valid email address.","err");$("signUpEmail").focus();return;}
+ if(password.length<6){showMsg(msg,"Choose a password of at least 6 characters.","err");$("signUpPassword").focus();return;}
+ var users=loadUsers();
+ if(users.some(function(u){return u.email===email;})){
+  showMsg(msg,"An account with this email already exists. Sign in instead.","err");return;
+ }
+ var user={id:"u-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36),
+  name:name,email:email,passHash:hashPassword(email,password)};
+ users.push(user);
+ if(!saveUsers(users)){showMsg(msg,"Your account could not be saved — browser storage is full or blocked. Free up space or allow site storage, then try again.","err");return;}
+ hideMsg(msg);
+ signInUser(user,"Account created — welcome, "+esc(name)+". Your workspace starts empty; add your first bill.");
+});
+$("demoLoginBtn").addEventListener("click",function(){
+ $("signInEmail").value=DEMO_EMAIL;
+ $("signInPassword").value=DEMO_PASSWORD;
+ setAuthTab(false);
+ var user=loadUsers().filter(function(u){return u.email===DEMO_EMAIL;})[0];
+ if(user)signInUser(user,"Signed in with the demo account.");
+});
+
 /* ---- init ---- */
 var now=new Date();
 $("billMonth").value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
 renderBuildingSelect(false);
 renderAppliances();
 renderAll();
-save();
-var startPage=pageFromHash();
-if(!PAGES.some(function(p){return p.id===startPage;})){
- try{startPage=localStorage.getItem(PAGE_KEY)||"dashboard";}catch(e){startPage="dashboard";}
-}
-showPage(startPage);
+var sessionId=storageGet(SESSION_KEY);
+var sessionUser=sessionId?loadUsers().filter(function(u){return u.id===sessionId;})[0]:null;
+if(sessionUser)signInUser(sessionUser);
+else{$("authScreen").hidden=false;showPage("dashboard");}
 })();
 </script>
 </body>
