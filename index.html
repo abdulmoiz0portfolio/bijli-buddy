@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#14532D">
-<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, demo data, mismatch guard, Urdu summary with audio, solar payback.">
+<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, Buddy guide, mismatch guard, Urdu summary with audio, solar payback.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Bijli Buddy — Understand your bill, save electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,33 +37,30 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 .btn.loading::before{content:"";width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* Sidebar desktop — deep forest-green panel */
-.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:linear-gradient(180deg,#14532D 0%,#0E3D20 100%);color:#fff;padding:24px 16px 18px;display:flex;flex-direction:column;gap:4px;z-index:40;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.02em;padding:4px 8px 18px}
-.brand .mark{width:36px;height:36px;border-radius:0;background:var(--green);display:grid;place-items:center}
-.brand .mark svg{width:20px;height:20px}
-.brand small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
-.sidebar .brand{color:#fff;font-size:21px;padding:2px 8px 22px;align-items:flex-start}
-.sidebar .brand .mark{width:auto;height:auto;background:transparent;border-radius:0;padding-top:2px}
-.sidebar .brand .mark svg{width:24px;height:24px}
-.sidebar .brand small{color:#B9D2AC;font-size:12px;margin-top:3px;line-height:1.45}
-.sidebar :focus-visible{outline-color:rgba(249,136,102,.75)}
-.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:0;color:rgba(255,255,255,.86);text-decoration:none;font-weight:600;font-size:15px;min-height:46px;transition:background .15s,color .15s}
-.nav-item svg{width:19px;height:19px;flex:0 0 auto;opacity:.92}
+/* Top navigation bar — deep forest, sticky, full width */
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:9px 16px;color:#fff;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(90deg,#14532D 0%,#0E3D20 70%,#0A2E18 100%);box-shadow:0 14px 30px -18px rgba(10,46,24,.75)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:18.5px;letter-spacing:-.02em;flex:0 0 auto}
+.brand .mark{width:37px;height:37px;background:rgba(255,255,255,.08);border:1.5px solid rgba(161,190,149,.65);display:grid;place-items:center;flex:0 0 auto}
+.brand .mark svg{width:22px;height:22px}
+.brand small{display:block;font-size:11.5px;color:#B9D2AC;font-weight:600;letter-spacing:0;margin-top:1px}
+.topnav :focus-visible{outline-color:rgba(249,136,102,.85)}
+.topnav nav{display:flex;align-items:center;gap:2px;margin:0 auto;flex-wrap:nowrap}
+.nav-item{display:flex;align-items:center;gap:7px;padding:9px 9px;border-radius:0;color:rgba(255,255,255,.86);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;white-space:nowrap;transition:background .15s,color .15s}
+.nav-item svg{width:18px;height:18px;flex:0 0 auto;opacity:.92}
 .nav-item:hover{background:rgba(255,255,255,.09);color:#fff}
-.nav-item.active{background:rgba(161,190,149,.30);color:#fff;box-shadow:inset 3px 0 0 var(--coral)}
-.nav-pill{margin-left:auto;background:var(--sage);color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:0;padding:3px 8px;white-space:nowrap}
+.nav-item.active{background:linear-gradient(180deg,rgba(161,190,149,.30),rgba(161,190,149,.14));color:#fff;box-shadow:inset 0 -3px 0 var(--coral)}
+.nav-pill{background:var(--sage);color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:0;padding:3px 7px;white-space:nowrap}
 .bottom-nav .nav-pill{display:none}
-.side-foot{margin-top:auto;border:1px solid rgba(255,255,255,.28);border-radius:0;background:rgba(255,255,255,.05);padding:14px;display:grid;gap:9px}
-.side-foot .btn{width:100%}
-.side-foot .btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.side-foot .btn.secondary:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff}
-.side-foot .btn.danger-ghost{background:#FFF1E8;color:var(--red);border:1px solid #FFF1E8}
-.side-foot .btn.danger-ghost:hover{background:#FFE3D3;color:var(--red)}
-.side-note{font-size:12px;color:rgba(255,255,255,.72);line-height:1.6;margin:2px 0 0}
-.topbar{display:none}
-.content{margin-left:248px}
-.page-wrap{max-width:1200px;margin:0 auto;padding:34px 32px 64px}
+.top-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.top-actions .btn.small{padding:7px 10px;font-size:13px;white-space:nowrap}
+.top-user{color:#fff;font-weight:800;font-size:13.5px;line-height:1.3;text-align:right;max-width:150px}
+.top-user small{display:block;color:#B9D2AC;font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions .btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.top-actions .btn.secondary:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff}
+.top-actions .btn.danger-ghost{background:#FFF1E8;color:var(--red);border:1px solid #FFF1E8;box-shadow:none}
+.top-actions .btn.danger-ghost:hover{background:#FFE3D3;color:var(--red)}
+.content{margin-left:0}
+.page-wrap{max-width:1260px;margin:0 auto;padding:26px 32px 64px}
 .page{display:none}.page.active{display:block;animation:fade .25s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -328,51 +325,80 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 @media(max-width:1020px){.slab-stats{grid-template-columns:repeat(2,1fr)}.slab-form{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.slab-stats{grid-template-columns:1fr}.slab-form{grid-template-columns:1fr}.slab-bar-labels .limit-label{white-space:normal;width:110px}}
 
-/* Auth */
-.auth-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#14532D 0%,#0E3D20 55%,#0A2E18 100%);display:grid;place-items:center;padding:20px 16px;overflow-y:auto}
-.auth-card{background:#fff;border-radius:0;box-shadow:0 24px 56px -12px rgba(0,0,0,.45);width:min(460px,100%);padding:30px 28px 24px}
-.auth-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.02em}
-.auth-brand svg{width:26px;height:26px}
-.auth-brand small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+/* Auth — split-screen: forest hero left, warm stone card right */
+.auth-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;grid-template-columns:55% 45%;overflow-y:auto}
+.auth-hero{background:linear-gradient(160deg,#14532D 0%,#0E3D20 55%,#0A2E18 100%);color:#fff;padding:44px 52px 28px;display:flex;flex-direction:column;min-height:100%}
+.auth-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:-.02em;color:#fff}
+.auth-brand .mark{width:44px;height:44px;background:rgba(255,255,255,.08);border:1.5px solid rgba(161,190,149,.65);display:grid;place-items:center;flex:0 0 auto}
+.auth-brand .mark svg{width:24px;height:24px}
+.auth-brand small{display:block;font-size:12.5px;color:#B9D2AC;font-weight:600;letter-spacing:0;margin-top:2px}
+.auth-headline{margin:44px 0 0;font-size:clamp(38px,4.2vw,56px);line-height:1.12;letter-spacing:-.03em;font-weight:800;max-width:600px}
+.auth-headline .accent{color:var(--sage)}
+.auth-sub{margin:16px 0 0;font-size:16.5px;line-height:1.65;color:#DCE8D2;font-weight:500;max-width:520px}
+.auth-features{margin-top:36px;display:grid;gap:20px;max-width:540px}
+.auth-feature{display:flex;gap:15px;align-items:flex-start}
+.auth-feature .fico{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;background:rgba(161,190,149,.22);border:1.5px solid rgba(161,190,149,.55)}
+.auth-feature .fico.coral{background:rgba(249,136,102,.20);border-color:rgba(249,136,102,.65)}
+.auth-feature .fico svg{width:24px;height:24px}
+.auth-feature h3{margin:1px 0 3px;font-size:16.5px;letter-spacing:-.01em}
+.auth-feature p{margin:0;font-size:14px;line-height:1.6;color:#C4D8B8;font-weight:500}
+.auth-hero-spacer{flex:1;min-height:24px}
+.auth-buddy-space{min-height:238px}
+.auth-panel{display:grid;place-items:center;padding:36px 32px;background:var(--bg)}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);width:min(460px,100%);padding:32px 30px 26px}
+.auth-welcome{margin:0;font-size:28px;letter-spacing:-.025em;line-height:1.15}
+.auth-welcome-sub{margin:7px 0 0;color:var(--muted);font-weight:500;font-size:14.5px;line-height:1.55}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 18px;border:1px solid var(--line)}
 .auth-tab{background:#fff;border:0;border-radius:0;padding:12px;font-weight:800;font-size:15px;color:var(--muted)}
 .auth-tab[aria-selected="true"]{background:var(--green);color:#fff}
 .auth-form{display:grid;gap:14px}
 .auth-form .btn{width:100%;padding:13px 20px;font-size:16px}
-.demo-box{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:15px 16px;margin-top:18px}
+.demo-box{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:15px 16px;margin-top:18px;line-height:1.65}
 .demo-box strong{color:var(--green2)}
 .demo-box code{font-weight:800;color:var(--green2);font-size:14px}
 .demo-box .btn{width:100%;margin-top:11px}
 .auth-note{color:var(--muted);font-size:13px;font-weight:600;line-height:1.6;margin:16px 0 0;text-align:center}
 .auth-msg{margin-top:0}
-.side-user{color:#fff;font-weight:700;font-size:14px;line-height:1.45;word-break:break-word}
-.side-user small{display:block;color:#B9D2AC;font-weight:600;font-size:12px}
-@media(max-width:640px){.auth-card{padding:24px 18px 20px}}
+@media(min-width:861px){
+ /* Buddy lives on the forest panel while signing in */
+ body.buddy-auth .buddy-wrap{right:auto;left:44px;bottom:24px}
+}
+@media(max-width:860px){
+ .auth-screen{display:block}
+ .auth-hero{min-height:0;padding:10px 20px 10px}
+ .auth-brand{font-size:17px;gap:9px}
+ .auth-brand .mark{width:30px;height:30px}
+ .auth-brand .mark svg{width:19px;height:19px}
+ .auth-brand small{display:none}
+ .auth-headline{margin-top:7px;font-size:19px;line-height:1.28;max-width:none}
+ .auth-sub,.auth-features,.auth-hero-spacer,.auth-buddy-space{display:none}
+ .auth-panel{padding:12px 14px 190px}
+ .auth-card{padding:16px 18px 14px;margin:0 auto}
+ .auth-welcome{font-size:21px}
+ .auth-welcome-sub{display:none}
+ .auth-tabs{margin:11px 0 10px}
+ .auth-form{gap:9px}
+ .demo-box{margin-top:11px;padding:10px 13px;font-size:14px;line-height:1.55}
+ .auth-note{margin-top:8px;font-size:12px}
+ body.buddy-auth .buddy-bubble{width:min(240px,calc(100vw - 20px));padding:21px 25px 19px}
+ body.buddy-auth .buddy-btn{width:48px;height:48px;min-height:48px}
+}
 
-/* Demo */
-.demo-card{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(580px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:0;box-shadow:0 24px 56px -12px rgba(28,25,23,.5);padding:18px 20px 16px}
-.demo-top{display:flex;align-items:center;gap:10px}
-.demo-label{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#B9D2AC}
-.demo-dots{display:flex;gap:5px;flex:1}
-.demo-dot{width:25px;height:25px;min-height:25px;border-radius:0;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#D6D3C8;font-size:11.5px;font-weight:800;padding:0}
-.demo-dot.done{background:rgba(20,83,45,.5);border-color:#A1BE95;color:#B9D2AC}
-.demo-dot.now{background:#A1BE95;border-color:#A1BE95;color:#14532D}
-.demo-close{margin-left:auto;background:transparent;border:0;color:#D6D3C8;font-weight:700;font-size:14px;padding:8px 4px;min-height:40px}
-.demo-bar{height:6px;border-radius:0;background:rgba(255,255,255,.18);margin:12px 0 14px;overflow:hidden}
-.demo-bar i{display:block;height:100%;background:#A1BE95;transition:width .3s var(--ease)}
-.demo-title{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
-.demo-title .ord{color:#A1BE95}
-.demo-text{margin:8px 0 0;font-size:15px;line-height:1.65;color:#E7E4DA;font-weight:500}
-.demo-actions{display:flex;gap:10px;margin-top:16px}
-.demo-back{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:0;padding:10px 17px;font-weight:700}
-.demo-back[disabled]{opacity:.35}
+/* Guided tour highlight — Buddy points at the real thing on the page */
+.guide-highlight{outline:3px solid var(--coral)!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(249,136,102,.28)!important;animation:guidePulse 1.15s ease-in-out infinite}
+@keyframes guidePulse{0%,100%{outline-color:#F98866;box-shadow:0 0 0 4px rgba(249,136,102,.38)}50%{outline-color:#B3401E;box-shadow:0 0 0 10px rgba(249,136,102,.14)}}
 
+@media(max-width:1560px){.brand small{display:none}.top-user small{display:none}}
+@media(max-width:1240px){.top-user{display:none}.nav-item{padding:9px 7px;font-size:13.5px}}
 @media(max-width:1020px){.kpis{grid-template-columns:1fr 1fr}.dash-grid,.two-col{grid-template-columns:1fr}}
 @media(max-width:860px){
- .sidebar{display:none}.content{margin-left:0}
- .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;background:rgba(246,247,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px}
- .topbar .brand{padding:0;font-size:18px}.topbar .mark{width:32px;height:32px}
- .topbar .spacer{flex:1}
+ .topnav{padding:8px 14px;gap:10px}
+ .topnav nav{display:none}
+ .brand{font-size:18px}
+ .brand .mark{width:34px;height:34px}
+ .brand small{display:none}
+ .top-actions{margin-left:auto}
+ .top-user,#clearBtn{display:none}
  .page-wrap{padding:22px 16px 110px}footer{padding:0 16px 110px}
  .mobile-only{display:inline-flex!important}
  .bottom-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -380,7 +406,6 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  .bottom-nav a svg{width:21px;height:21px}
  .bottom-nav a.active{color:var(--green);background:var(--greenbg)}
  .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .demo-card{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:640px){
  .form-grid{grid-template-columns:1fr}.cause-kpis{grid-template-columns:1fr}
@@ -413,22 +438,107 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 @media(max-width:1020px){.solar-grid,.solar-out{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.solar-grid,.solar-out{grid-template-columns:1fr}.urdu-hero{padding:14px 16px}.urdu-hero h2{font-size:20px}.urdu-hero p{font-size:14px}.urdu-hero .hero-actions{margin-left:0;width:100%}.urdu-hero .hero-actions .btn{flex:1;padding:10px 12px;font-size:15px}.urdu-hero .btn.urdu-listen{flex:1.5;min-height:54px}.sample-bar .btn{width:100%}}
 
+
+/* ---- Visual polish: designed, not boxy (square corners; cloud bubble is the exception) ---- */
+body{background-color:#F3F1E9;background-image:radial-gradient(rgba(20,83,45,.055) 1.2px,transparent 1.3px),linear-gradient(135deg,rgba(161,190,149,.10),transparent 42%,rgba(249,136,102,.07));background-size:22px 22px,100% 100%;background-attachment:fixed}
+.page-wrap{padding-top:26px}
+.page-head{position:relative;overflow:hidden;background:linear-gradient(120deg,#14532D 0%,#0E3D20 62%,#0A2E18 100%);color:#F6F7F4;padding:28px 30px 24px;margin-bottom:18px;box-shadow:0 18px 36px -18px rgba(14,61,32,.55);align-items:center}
+.page-head::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 26px);pointer-events:none}
+.page-head::after{content:"";position:absolute;right:-26px;top:-46px;width:190px;height:190px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z' fill='%23A1BE95' fill-opacity='.20'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(14deg);pointer-events:none}
+.page-head>*{position:relative;z-index:1}
+.page-head h1{color:#F6F7F4;font-size:clamp(30px,4vw,42px)}
+.page-head p{color:#C4D8B8;max-width:680px}
+.page-head .btn{background:#fff;color:var(--green2);box-shadow:0 10px 22px -10px rgba(0,0,0,.5)}
+.page-head .btn:hover{background:var(--greenbg);color:var(--green2)}
+.head-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.head-chips span{font-size:12px;font-weight:800;letter-spacing:.02em;color:#E3EEDD;background:rgba(161,190,149,.20);border:1px solid rgba(161,190,149,.55);padding:6px 10px}
+.head-chips span.coral{color:#FFE3D3;background:rgba(249,136,102,.22);border-color:rgba(249,136,102,.65)}
+.card{border-color:#DDD9C9;box-shadow:inset 5px 0 0 var(--sage),0 14px 30px -20px rgba(28,25,23,.35)}
+.card>h3{display:flex;align-items:center;gap:10px;font-size:18px}
+.card>h3::before{content:"";width:29px;height:29px;flex:0 0 auto;background:var(--greenbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z' fill='%2314532D'/%3E%3C/svg%3E") center/16px no-repeat;border:1px solid #B9D2AC}
+#slabCard{box-shadow:inset 5px 0 0 var(--coral),0 16px 34px -20px rgba(179,64,30,.45)}
+#solarCard{box-shadow:inset 5px 0 0 #D9A441,0 14px 30px -20px rgba(28,25,23,.35)}
+#simCard{box-shadow:inset 5px 0 0 var(--coral),0 14px 30px -20px rgba(28,25,23,.35)}
+#ghostCard{box-shadow:inset 5px 0 0 #D97706,0 14px 30px -20px rgba(28,25,23,.35)}
+#budgetCard,#pilotCard{box-shadow:inset 5px 0 0 var(--green),0 14px 30px -20px rgba(28,25,23,.35)}
+.kpi{border-color:#DDD9C9;box-shadow:inset 0 5px 0 var(--sage),0 14px 28px -20px rgba(28,25,23,.35)}
+.kpi:nth-child(2){box-shadow:inset 0 5px 0 var(--coral),0 14px 28px -20px rgba(28,25,23,.35)}
+.kpi:nth-child(3){box-shadow:inset 0 5px 0 #D9A441,0 14px 28px -20px rgba(28,25,23,.35)}
+.kpi:nth-child(4){box-shadow:inset 0 5px 0 var(--green),0 14px 28px -20px rgba(28,25,23,.35)}
+.kpi .value{font-size:clamp(30px,3.6vw,42px)}
+.kpi.main{background:linear-gradient(135deg,#14532D,#0A2E18)}
+.bcard{box-shadow:inset 0 5px 0 var(--sage),0 14px 28px -20px rgba(28,25,23,.35)}
+.bcard.selected{box-shadow:inset 0 5px 0 var(--coral),0 16px 32px -20px rgba(179,64,30,.4)}
+.btn{background:linear-gradient(180deg,#1B6338,#14532D);box-shadow:0 10px 20px -12px rgba(14,61,32,.65)}
+.btn:hover{background:linear-gradient(180deg,#14532D,#0E3D20);transform:translateY(-1px)}
+.btn.secondary{background:#fff;box-shadow:none}
+.btn.secondary:hover{transform:translateY(-1px)}
+.btn.wa{background:linear-gradient(180deg,#17A355,#128C4A)}
+.btn.urdu-listen{background:linear-gradient(180deg,#FB9A7C,#F98866);color:#431407;box-shadow:0 14px 26px -14px rgba(179,64,30,.7)}
+.btn.urdu-listen:hover{background:linear-gradient(180deg,#F98866,#EE744E);color:#431407}
+.btn.urdu-listen .play-ico{background:var(--green)}
+.urdu-hero .btn.urdu-listen{background:#fff;color:var(--green2)}
+.urdu-hero .btn.urdu-listen:hover{background:var(--greenbg)}
+.urdu-hero{background:linear-gradient(120deg,#14532D,#0A2E18);box-shadow:0 18px 36px -20px rgba(14,61,32,.6)}
+input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{background:#FCFBF7;border-color:#D8D3C2}
+input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 0 0 4px rgba(161,190,149,.45),inset 4px 0 0 var(--coral)}
+.empty{border:1.5px solid #B9C4AE;background:linear-gradient(160deg,#FFFFFF,#EDF3E9);box-shadow:inset 0 5px 0 var(--sage),0 16px 34px -22px rgba(14,61,32,.45)}
+.empty .ico{width:84px;height:84px;background:transparent}
+.empty .ico svg{width:84px;height:84px}
+.flow-steps span{background:#fff;border-color:#B9C4AE;box-shadow:0 6px 14px -10px rgba(14,61,32,.5)}
+.sample-bar{box-shadow:inset 5px 0 0 #D9A441}
+.sample-bar.active{box-shadow:inset 5px 0 0 var(--amber)}
+/* Urdu letter card */
+.urdu-card{padding:0;overflow:hidden;border-color:#DDD9C9;box-shadow:inset 0 5px 0 var(--coral),0 20px 40px -24px rgba(28,25,23,.45)}
+.urdu-letter-head{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#14532D,#0A2E18);color:#F6F7F4;padding:16px 22px}
+.urdu-letter-head svg{width:28px;height:28px;flex:0 0 auto}
+.urdu-letter-head h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.urdu-letter-head p{margin:2px 0 0;color:#C4D8B8;font-size:13px;font-weight:600}
+.urdu-letter-head .letter-chip{margin-left:auto;background:rgba(249,136,102,.25);border:1px solid rgba(249,136,102,.7);color:#FFE3D3;font-size:11.5px;font-weight:800;padding:6px 10px;white-space:nowrap}
+.urdu-text{padding:26px 30px 10px;background-color:#FFFBF1;background-image:repeating-linear-gradient(180deg,transparent 0 52px,rgba(161,190,149,.20) 52px 53px);font-size:clamp(20px,3vw,24px)}
+.urdu-audio{margin-top:0;border-top:1px solid #E7DFC8;padding:20px 24px 24px;background:#FFFBF1}
+.urdu-side{box-shadow:inset 5px 0 0 var(--coral),0 14px 30px -20px rgba(28,25,23,.35)}
+.urdu-actions .btn svg{width:20px;height:20px;flex:0 0 auto}
+@media(max-width:860px){
+ .page-wrap{padding-top:16px}
+ .page-head{padding:22px 20px 19px}
+ .page-head::after{width:130px;height:130px;right:-34px;top:-40px}
+ .urdu-text{padding:20px 20px 6px}
+ .urdu-audio{padding:16px 18px 20px}
+ .urdu-letter-head{padding:14px 18px}
+}
+
 /* ---- Buddy mascot (inline SVG, no external assets) ---- */
-.buddy-wrap{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-.buddy-bubble{pointer-events:auto;width:min(308px,calc(100vw - 36px));background:#fff;border:2px solid var(--green);box-shadow:0 18px 40px -14px rgba(14,61,32,.45);padding:13px 15px 12px;position:relative}
-.buddy-bubble::after{content:"";position:absolute;right:34px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg)}
-.buddy-wrap[data-mood="angry"] .buddy-bubble{border-color:var(--red)}
-.buddy-wrap[data-mood="angry"] .buddy-bubble::after{border-color:var(--red)}
-.buddy-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.buddy-name{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.buddy-wrap{position:fixed;right:18px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+/* Cloud speech bubble — the one rounded exception; every other UI corner stays square */
+.buddy-bubble{pointer-events:auto;width:min(344px,calc(100vw - 28px));background:transparent;border:0;box-shadow:none;padding:34px 40px 30px;position:relative;z-index:2}
+.buddy-cloud-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 16px 24px rgba(14,61,32,.30));pointer-events:none}
+.buddy-cloud-shape{fill:#fff;stroke:var(--green);stroke-width:3.5}
+.buddy-wrap[data-mood="angry"] .buddy-cloud-shape{stroke:var(--red)}
+.buddy-cloud-tail{position:absolute;z-index:1;background:#fff;border:2.5px solid var(--green);border-radius:50%!important;pointer-events:none}
+.buddy-wrap[data-mood="angry"] .buddy-cloud-tail{border-color:var(--red)}
+.tail-1{width:20px;height:20px;right:56px;bottom:-13px}
+.tail-2{width:13px;height:13px;right:42px;bottom:-27px}
+.tail-3{width:8px;height:8px;right:33px;bottom:-37px}
+.buddy-bubble-inner{position:relative;z-index:2}
+.buddy-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.buddy-name{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .buddy-wrap[data-mood="angry"] .buddy-name{color:var(--red)}
 .buddy-step{font-size:11.5px;font-weight:700;color:var(--muted)}
 .buddy-close{margin-left:auto;background:none;border:0;color:var(--muted);font-weight:800;font-size:15px;line-height:1;padding:4px 2px;min-height:28px;min-width:28px}
 .buddy-close:hover{color:var(--red)}
+.buddy-title{margin:2px 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--green2);line-height:1.3}
 .buddy-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink)}
-.buddy-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.buddy-actions .btn{min-height:38px;padding:8px 14px;font-size:13.5px}
-.buddy-btn{pointer-events:auto;background:none;border:0;padding:0;width:92px;height:92px;min-height:92px;filter:drop-shadow(0 10px 18px rgba(14,61,32,.35))}
+.buddy-progress{display:flex;gap:5px;margin-top:11px}
+.guide-square{width:24px;height:24px;min-height:24px;padding:0;border:1.5px solid #B9C4AE;background:#fff;color:var(--muted);font-size:11.5px;font-weight:800}
+.guide-square.done{background:var(--sage);border-color:var(--sage);color:var(--green2)}
+.guide-square.now{background:var(--coral);border-color:var(--coral);color:#fff}
+.guide-square:hover{border-color:var(--green);color:var(--green2)}
+.guide-square.now:hover{color:#fff}
+.buddy-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.buddy-actions .btn{min-height:38px;padding:8px 13px;font-size:13.5px}
+.buddy-actions .btn[disabled]{opacity:.4;cursor:default}
+.buddy-btn{pointer-events:auto;background:none;border:0;padding:0;width:92px;height:92px;min-height:92px;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(14,61,32,.35))}
 .buddy-btn svg{width:100%;height:100%;display:block;overflow:visible}
 .buddy-bob{animation:buddyBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
 @keyframes buddyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -453,26 +563,58 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 .buddy-wrap[data-mood="angry"] .buddy-cheek{opacity:1}
 .buddy-wrap[data-mood="happy"] .buddy-cheek{opacity:.75}
 .buddy-head-group{transform-box:fill-box;transform-origin:50% 60%;transition:transform .12s linear}
+/* Pointing / waving arm — out while Buddy is guiding */
+.buddy-arm{opacity:0;transform:rotate(38deg);transform-box:fill-box;transform-origin:88% 94%;transition:opacity .2s var(--ease),transform .25s var(--ease)}
+.buddy-wrap.guiding .buddy-arm{opacity:1;animation:buddyWave 1.15s ease-in-out infinite}
+@keyframes buddyWave{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(11deg)}}
+.buddy-sparkle{opacity:0;transform-box:fill-box;transform-origin:center}
+.buddy-wrap.celebrating .buddy-sparkle{opacity:1;animation:buddySparkle .7s ease-in-out infinite alternate}
+.buddy-wrap.celebrating .sparkle-2{animation-delay:.18s}
+.buddy-wrap.celebrating .sparkle-3{animation-delay:.36s}
+@keyframes buddySparkle{from{transform:scale(.65) rotate(0deg)}to{transform:scale(1.15) rotate(18deg)}}
 @media(max-width:860px){
- .auth-screen{place-items:start center;padding:14px 14px 170px}
- body.buddy-auth .bottom-nav,body.buddy-auth .topbar{display:none!important}
- body.buddy-auth .buddy-wrap{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .auth-card{padding:20px 18px 18px}.auth-tabs{margin:16px 0 14px}.demo-box{margin-top:14px;padding:13px 14px}.auth-note{margin-top:12px}
- .buddy-wrap{right:12px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .buddy-btn{width:66px;height:66px;min-height:66px}
- .buddy-bubble{width:min(218px,calc(100vw - 24px));padding:10px 12px 9px}
- .buddy-text{font-size:13.5px}
- .buddy-bubble::after{right:24px}
+ body.buddy-auth .bottom-nav,body.buddy-auth .topnav{display:none!important}
+ body.buddy-auth .buddy-wrap{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .buddy-wrap{right:10px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .buddy-btn{width:64px;height:64px;min-height:64px}
+ .buddy-wrap.guiding .buddy-btn{width:58px;height:58px;min-height:58px}
+ .buddy-bubble{width:min(296px,calc(100vw - 20px));padding:29px 33px 25px;max-height:calc(100dvh - 190px);overflow-y:auto}
+ .buddy-title{font-size:15.5px}
+ .buddy-text{font-size:13.5px;line-height:1.5}
+ .buddy-actions{gap:6px;margin-top:9px}
+ .buddy-actions .btn{min-height:36px;padding:7px 10px;font-size:13px}
+ .buddy-progress{margin-top:9px}
+ .guide-square{width:21px;height:21px;min-height:21px}
+ .tail-1{width:17px;height:17px;right:44px;bottom:-11px}
+ .tail-2{width:11px;height:11px;right:33px;bottom:-23px}
+ .tail-3{width:7px;height:7px;right:26px;bottom:-32px}
 }
-@media(prefers-reduced-motion:reduce){.buddy-bob,.buddy-wrap[data-mood="angry"] .buddy-btn,.buddy-wrap[data-mood="happy"] .buddy-btn{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.buddy-bob,.buddy-wrap[data-mood="angry"] .buddy-btn,.buddy-wrap[data-mood="happy"] .buddy-btn,.buddy-wrap.guiding .buddy-arm,.buddy-wrap.celebrating .buddy-sparkle{animation:none!important}.buddy-wrap.guiding .buddy-arm{transform:rotate(0)}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="buddy-auth">
 <div class="auth-screen" id="authScreen" hidden>
+ <section class="auth-hero">
+  <div class="auth-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Your electricity bill companion</small></span></div>
+  <h1 class="auth-headline">Understand your bill, <span class="accent">save electricity.</span></h1>
+  <p class="auth-sub">Add a bill, spot the jump, and hear the whole thing in Urdu — Buddy guides you at every step.</p>
+  <div class="auth-features">
+   <div class="auth-feature"><span class="fico coral"><svg viewBox="0 0 24 24" fill="none" stroke="#F98866" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="miter"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="#F98866"/></svg></span>
+    <div><h3>Slab Danger Alert</h3><p>Warns you before crossing your slab limit makes the whole bill much more expensive.</p></div></div>
+   <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>
+    <div><h3>Bill-photo mismatch guard</h3><p>Gemini reads your bill photo and flags any entered number that does not match it.</p></div></div>
+   <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#A1BE95" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg></span>
+    <div><h3>Listen in Urdu</h3><p>Hear your bill explained in 3 simple Urdu points, or send it on WhatsApp.</p></div></div>
+  </div>
+  <div class="auth-hero-spacer"></div>
+  <div class="auth-buddy-space" aria-hidden="true"></div>
+ </section>
+ <section class="auth-panel">
  <div class="auth-card" role="dialog" aria-label="Sign in to Bijli Buddy">
-  <div class="auth-brand"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span>Bijli Buddy<small>Understand your bill, save electricity</small></span></div>
+  <h2 class="auth-welcome" id="authHeading">Welcome back</h2>
+  <p class="auth-welcome-sub" id="authSub">Sign in to your workspace.</p>
   <div class="auth-tabs" role="tablist" aria-label="Sign in or sign up">
    <button class="auth-tab" type="button" id="tabSignIn" role="tab" aria-selected="true">Sign in</button>
    <button class="auth-tab" type="button" id="tabSignUp" role="tab" aria-selected="false">Sign up</button>
@@ -491,39 +633,32 @@ td .verify-badge{font-size:12px;padding:5px 8px}
    <button class="btn" type="submit">Create account</button>
   </form>
   <div class="demo-box">
-   <strong>Demo account — one tap, no sign-up needed</strong><br>
+   <strong>Demo account — one tap</strong><br>
    Email: <code>demo@bijlibuddy.pk</code><br>Password: <code>demo1234</code>
    <button class="btn" type="button" id="demoLoginBtn">Use demo account</button>
   </div>
-  <p class="auth-note">Demo auth — accounts stay in this browser. Each account gets its own workspace; your bills are never mixed with another user's.</p>
+  <p class="auth-note">Demo auth — accounts stay in this browser, each with its own workspace.</p>
  </div>
+ </section>
 </div>
 
-<aside class="sidebar">
+<header class="topnav">
  <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Understand your bill, save electricity</small></span></a>
- <nav id="sideNav" aria-label="Pages"></nav>
- <div class="side-foot">
-  <div class="side-user" id="sideUser"></div>
-  <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo: 1st → 2nd → 3rd</button>
+ <nav id="topNav" aria-label="Pages"></nav>
+ <div class="top-actions">
+  <div class="top-user" id="sideUser"></div>
+  <button class="btn secondary small" type="button" data-guide-start="0">▶ Guide</button>
   <button class="btn secondary small" type="button" id="signOutBtn">Sign out</button>
   <button class="btn danger-ghost small" type="button" id="clearBtn">Clear my data</button>
-  <p class="side-note">Add your own data — nothing is pre-filled. Your data is saved only in this browser.</p>
  </div>
-</aside>
-
-<div class="topbar">
- <a class="brand" href="#dashboard"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>Bijli Buddy</a>
- <span class="spacer"></span>
- <button class="btn secondary small" type="button" data-demo-start="0">▶ Demo</button>
- <button class="btn secondary small" type="button" id="signOutBtnMobile">Sign out</button>
-</div>
+</header>
 
 <div class="content">
 <main class="page-wrap">
 
  <!-- DASHBOARD -->
  <section class="page" id="page-dashboard">
-  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p></div>
+  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen in Urdu</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div class="urdu-hero">
    <div><h2>Listen to your bill in Urdu</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple Urdu points — no reading needed.</p></div>
@@ -555,7 +690,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- ADD BILL -->
  <section class="page" id="page-add-bill">
-  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p></div></div>
+  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p><div class="head-chips"><span>Step 1 of 6</span><span class="coral">Photo mismatch guard</span><span>Gemini reads the bill</span></div></div></div>
   <form id="billForm" novalidate>
   <div class="two-col">
    <div class="card">
@@ -576,7 +711,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
    <div class="card">
     <h3>Bill photo — read it with Gemini</h3>
     <p class="hint" style="margin-bottom:14px">Bonus feature with a fraud guard: Gemini reads the month, units, amount, and — if printed — tax and fuel adjustment from the photo, then checks them against the values you entered. If they differ, a red <strong>Mismatch</strong> badge lists every difference. Your entered values are never overwritten silently. The photo is never stored.</p>
-    <div class="photo-box">
+    <div class="photo-box" id="billPhotoBox">
      <img id="photoPreview" alt="Bill photo preview" hidden>
      <input type="file" id="billPhoto" accept="image/*" aria-label="Choose a bill photo">
      <button class="btn secondary small remove-photo" type="button" id="removePhotoBtn" hidden>Remove photo</button>
@@ -591,7 +726,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- COMPARE -->
  <section class="page" id="page-compare">
-  <div class="page-head"><div><h1>Compare</h1><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p></div>
+  <div class="page-head"><div><h1>Compare</h1><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p><div class="head-chips"><span>Units-per-room league</span><span class="coral">Jump flags</span><span>Pilot CSV export</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div id="compareEmpty"></div>
   <div id="compareBody" hidden>
@@ -603,7 +738,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- CAUSE FINDER -->
  <section class="page" id="page-cause">
-  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p></div></div>
+  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
   <div id="causeEmpty"></div>
   <div id="causeBody" hidden>
    <div class="two-col">
@@ -622,7 +757,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- TARGET -->
  <section class="page" id="page-target">
-  <div class="page-head"><div><h1>Rs Target Plan</h1><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p></div></div>
+  <div class="page-head"><div><h1>Rs Target Plan</h1><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p><div class="head-chips"><span>Savings checklist</span><span class="coral">What-If sliders</span><span>Progress tracker</span></div></div></div>
   <div id="targetEmpty"></div>
   <div id="targetBody" hidden>
    <div class="formula">Formula: <code>units saved = watts × quantity × hours reduced × 30 ÷ 1000</code> · <code>Rs saved = units × the Rs/unit rate from your bill</code><br><span id="rateNote"></span> This is an estimate, not an official tariff.</div>
@@ -648,11 +783,11 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- URDU -->
  <section class="page" id="page-urdu">
-  <div class="page-head"><div><h1>Urdu Summary</h1><p>A plain Urdu summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p></div></div>
+  <div class="page-head"><div><h1>Urdu Summary</h1><p>A plain Urdu summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 Urdu points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
   <div id="urduEmpty"></div>
   <div id="urduBody" hidden>
    <div class="two-col">
-    <div class="urdu-card"><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div>
+    <div class="urdu-card"><div class="urdu-letter-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F98866"/><path d="M17.5 3l.7 1.8L20 5.5l-1.8.7L17.5 8l-.7-1.8L15 5.5l1.8-.7L17.5 3z" fill="#A1BE95"/></svg><div><h3>Your bill, in Urdu</h3><p>Read it like a letter — or press play and listen.</p></div><span class="letter-chip">3 points</span></div><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div>
      <div class="urdu-audio">
       <div class="urdu-audio-row">
        <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen in Urdu</span></button>
@@ -662,11 +797,11 @@ td .verify-badge{font-size:12px;padding:5px 8px}
       <div class="msg" id="urduAudioMsg" role="status" aria-live="polite"></div>
      </div>
     </div>
-    <div class="card"><h3>What would you like to do with this summary?</h3>
+    <div class="card urdu-side"><h3>What would you like to do with this summary?</h3>
      <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
-      <button class="btn wa" id="whatsappBtn" type="button">Send summary on WhatsApp</button>
-      <button class="btn secondary" id="urduGeminiBtn" type="button"><span>Generate Urdu summary with Gemini</span></button>
+      <button class="btn wa" id="whatsappBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M8.5 9.5c.5 2.5 3.5 5.5 6 6l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10 17 7 14 6.5 8.5 6.5 7 7.5 5.8 9 5.5l1 2.5L8.5 9.5z" fill="currentColor" stroke="none"/></svg>Send summary on WhatsApp</button>
+      <button class="btn secondary" id="urduGeminiBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#F98866"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#14532D"/></svg><span>Generate Urdu summary with Gemini</span></button>
      </div>
      <div class="msg" id="urduMsg" role="status"></div>
     </div>
@@ -680,29 +815,37 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Pages"></nav>
 
-<div class="demo-card" id="demoCard" role="dialog" aria-label="Guided demo" aria-live="polite" hidden>
- <div class="demo-top"><span class="demo-label" id="demoProgress">Step 1/6</span><span class="demo-dots" id="demoDots"></span>
- <button class="demo-close" id="demoClose" type="button">Close ✕</button></div>
- <div class="demo-bar"><i id="demoBar" style="width:16.6%"></i></div>
- <h3 class="demo-title" id="demoTitle"></h3><p class="demo-text" id="demoText"></p>
- <div class="demo-actions"><button class="demo-back" id="demoBack" type="button">← Back</button><span style="flex:1"></span>
- <button class="btn" id="demoNext" type="button">Next step →</button></div>
-</div>
-
 <div class="buddy-wrap" id="buddyWrap" data-mood="guide">
  <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
-  <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
-  <button class="buddy-close" id="buddyClose" type="button" aria-label="Minimize Buddy">✕</button></div>
-  <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step.</p>
-  <div class="buddy-actions" id="buddyActions" hidden>
-   <button class="btn secondary" id="buddyBack" type="button">← Back</button>
-   <button class="btn" id="buddyNext" type="button">Next →</button>
-   <button class="btn secondary" id="buddySkip" type="button">Skip tour</button>
+  <svg class="buddy-cloud-bg" viewBox="0 0 340 220" preserveAspectRatio="none" aria-hidden="true"><path class="buddy-cloud-shape" vector-effect="non-scaling-stroke" d="M50 22 Q66 5 89 15 Q106 3 129 13 Q149 3 171 13 Q193 3 215 13 Q237 3 255 15 Q277 5 293 22 Q323 30 319 54 Q337 70 327 92 Q341 110 329 130 Q339 152 321 166 Q327 192 299 200 Q283 216 259 206 Q241 220 217 208 Q197 220 175 209 Q153 220 131 208 Q109 220 89 206 Q65 216 49 200 Q21 192 25 166 Q7 152 16 130 Q3 110 15 92 Q5 70 23 54 Q19 30 50 22 Z"/></svg>
+  <span class="buddy-cloud-tail tail-1" aria-hidden="true"></span>
+  <span class="buddy-cloud-tail tail-2" aria-hidden="true"></span>
+  <span class="buddy-cloud-tail tail-3" aria-hidden="true"></span>
+  <div class="buddy-bubble-inner">
+   <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
+   <button class="buddy-close" id="buddyClose" type="button" aria-label="Close Buddy">✕</button></div>
+   <p class="buddy-title" id="buddyTitle" hidden></p>
+   <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step.</p>
+   <div class="buddy-progress" id="buddyProgress" hidden></div>
+   <div class="buddy-actions" id="buddyActions" hidden>
+    <button class="btn secondary" id="buddyBack" type="button">← Back</button>
+    <button class="btn" id="buddyExtra" type="button" hidden>View demo data</button>
+    <button class="btn" id="buddyNext" type="button">Next →</button>
+    <button class="btn secondary" id="buddySkip" type="button">Skip</button>
+   </div>
   </div>
  </div>
  <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Activate to show or hide guidance." aria-expanded="true">
   <svg viewBox="0 0 120 120" aria-hidden="true">
    <g class="buddy-bob">
+    <g class="buddy-arm" aria-hidden="true">
+     <path d="M32 88 Q8 74 4 46" fill="none" stroke="#14532D" stroke-width="11" stroke-linecap="square"/>
+     <path d="M4 44 L0 25" fill="none" stroke="#F98866" stroke-width="5.5" stroke-linecap="square"/>
+     <circle cx="4" cy="44" r="9" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
+    </g>
+    <path class="buddy-sparkle sparkle-1" d="M14 6 l2.5 7 7 2.5 -7 2.5 L14 25 l-2.5-7 -7-2.5 7-2.5z" fill="#F98866"/>
+    <path class="buddy-sparkle sparkle-2" d="M106 2 l2.5 7 7 2.5 -7 2.5 L106 21 l-2.5-7 -7-2.5 7-2.5z" fill="#A1BE95"/>
+    <path class="buddy-sparkle sparkle-3" d="M114 44 l2 5.5 5.5 2 -5.5 2 L114 59 l-2-5.5 -5.5-2 5.5-2z" fill="#F98866"/>
     <g class="buddy-head-group" id="buddyHead">
      <circle cx="60" cy="62" r="42" fill="#DCE8D2" stroke="#14532D" stroke-width="3.5"/>
      <ellipse cx="60" cy="86" rx="24" ry="16" fill="#F6F7F4"/>
@@ -1053,7 +1196,7 @@ function navHtml(cls){
   return '<a class="'+cls+'" href="#'+p.id+'" data-page-link="'+p.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">'+p.icon+'</svg>'+p.label+(p.id==="urdu"?'<span class="nav-pill">Gemini AI</span>':'')+'</a>';
  }).join("");
 }
-$("sideNav").innerHTML=navHtml("nav-item");
+$("topNav").innerHTML=navHtml("nav-item");
 $("bottomNav").innerHTML=navHtml("");
 var currentPage="dashboard";
 function showPage(id){
@@ -1074,7 +1217,7 @@ function pageFromHash(){return (location.hash||"").replace("#","");}
 window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
 
 function emptyHtml(title,text,cta){
- return '<div class="empty"><div class="ico"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>'+
+ return '<div class="empty"><div class="ico"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="42" fill="#DCE8D2" stroke="#14532D" stroke-width="3.5"/><ellipse cx="60" cy="86" rx="24" ry="16" fill="#F6F7F4"/><path d="M64 74 52 92h8l-3 12 14-19h-8l3-11z" fill="#F98866"/><path d="M20 58a42 42 0 0 1 80 0" fill="none" stroke="#14532D" stroke-width="7"/><rect x="12" y="52" width="15" height="26" fill="#14532D"/><rect x="93" y="52" width="15" height="26" fill="#14532D"/><circle cx="44" cy="58" r="6.5" fill="#1C1917"/><circle cx="76" cy="58" r="6.5" fill="#1C1917"/><circle cx="33" cy="70" r="6" fill="#F98866" opacity=".55"/><circle cx="87" cy="70" r="6" fill="#F98866" opacity=".55"/><path d="M50 72q10 8 20 0" fill="none" stroke="#1C1917" stroke-width="4" stroke-linecap="square"/></svg></div>'+
  '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+
  '<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Urdu summary</span></div></div>';
 }
@@ -1205,24 +1348,34 @@ function loadSampleData(){
    })});
  });
  state.selectedId="sample-1";
- save();renderAll();renderBuildingSelect(false);
- toast("Sample demo data loaded — 3 sample campuses × 6 months. It is labelled SAMPLE everywhere.");
- if(typeof buddySay==="function")buddySay("Sample demo data loaded — 3 campuses, 6 months, clearly labelled SAMPLE. Campus A jumped in the latest month; check the red alert.","happy");
+ if(!state.appliances.length){
+  state.appliances=[
+   {name:"Air Conditioner (sample)",watts:1500,qty:3,hours:5,reduce:1,sample:true},
+   {name:"Ceiling Fan (sample)",watts:75,qty:30,hours:6,reduce:2,sample:true},
+   {name:"Fridge (sample)",watts:150,qty:4,hours:12,reduce:0,sample:true},
+   {name:"Water Motor (sample)",watts:750,qty:2,hours:2,reduce:1,sample:true}
+  ];
+ }
+ save();renderAll();renderBuildingSelect(false);renderAppliances();
+ toast("Sample demo data loaded — 3 sample campuses × 6 months + sample appliances. It is labelled SAMPLE everywhere.");
+ if(typeof buddySay==="function")buddySay("Sample demo data loaded — 3 campuses, 6 months, plus sample appliances, all labelled SAMPLE. Campus A jumped in the latest month; check the red alert.","happy");
 }
 function removeSampleData(){
  state.buildings=state.buildings.filter(function(b){return !b.sample;});
+ state.appliances=state.appliances.filter(function(a){return !a.sample;});
+ simHours={};
  if(!state.buildings.some(function(b){return b.id===state.selectedId;}))
   state.selectedId=state.buildings.length?state.buildings[0].id:null;
- save();renderAll();renderBuildingSelect(false);
+ save();renderAll();renderBuildingSelect(false);renderAppliances();
  toast("Sample data removed — back to your own data only.");
  if(typeof buddySay==="function")buddySay("Sample data removed. Only your own bills remain — add one whenever you are ready.","guide");
 }
 function renderSampleBar(){
  var box=$("sampleBar");if(!box)return;
  if(hasSampleData()){
-  box.innerHTML='<div class="sample-bar active"><span class="sample-tag">Sample demo data</span><span>Showing <strong>sample</strong> bills for 3 demo campuses × 6 months — not your real data. Your own bills, if any, stay separate and unlabelled.</span><span class="spacer"></span><button class="btn secondary small" type="button" id="removeSampleBtn">Remove sample data</button></div>';
+  box.innerHTML='<div class="sample-bar active"><span class="sample-tag">Sample demo data</span><span>Showing <strong>sample</strong> bills for 3 demo campuses × 6 months, plus sample appliances — not your real data. Your own bills, if any, stay separate and unlabelled.</span><span class="spacer"></span><button class="btn secondary small" type="button" id="removeSampleBtn">Remove sample data</button></div>';
  }else{
-  box.innerHTML='<div class="sample-bar"><span><strong>New here?</strong> Try clearly-labelled sample bills — 3 campuses × 6 months.</span><span class="spacer"></span><button class="btn" type="button" id="loadSampleBtn">View demo data</button></div>';
+  box.innerHTML='<div class="sample-bar"><span><strong>New here?</strong> Try clearly-labelled sample bills — 3 campuses × 6 months, with sample appliances.</span><span class="spacer"></span><button class="btn" type="button" id="loadSampleBtn">View demo data</button></div>';
  }
 }
 document.addEventListener("click",function(ev){
@@ -1805,7 +1958,7 @@ function toggleNewBuilding(){
 }
 function renderAll(){
  renderDashboard();renderCompare();renderCause();renderTarget();renderUrdu();
- if(demoIndex>=0)updateDemo(false);
+ if(typeof guideOnRenderAll==="function")guideOnRenderAll();
 }
 
 /* ---- presets ---- */
@@ -2106,83 +2259,209 @@ function clearData(){
 }
 document.querySelectorAll("#clearBtn,#clearBtnMobile").forEach(function(b){b.addEventListener("click",clearData);});
 
-/* ---- demo ---- */
-var demoIndex=-1;
-function demoSteps(){
- var b=selected(),a=analyze(b),cur=a.cur;
- var ranked=rankedSavings().filter(function(r){return r.rs>0;}),topSave=ranked[0];
- var est=estimatedUsage(),culprit=est[0],sel=targetSelection();
+/* ---- Buddy guided tour: the mascot guides, step by step, on the real pages ---- */
+var guidePhase=null; /* "offer" | "steps" | "finish" */
+var guideIndex=-1;
+var buddyExtraAction=null; /* "sample" | "tour" */
+function guideSteps(){
+ var b=selected(),a=analyze(b),cur=a.cur,slab=slabCalc(),sample=hasSampleData();
+ var costs=applianceCosts(),topCost=null,i;
+ for(i=0;i<costs.rows.length;i++)if(costs.rows[i].complete&&costs.rows[i].perHour!==null){topCost=costs.rows[i];break;}
+ var ranked=rankedSavings().filter(function(r){return r.rs>0;}),topSave=ranked[0],rate=ratePerUnit();
  var step2;
- if(a.jump)step2="The latest bill for "+esc(b.name)+" shows <strong>"+fmt(cur.units)+" units</strong> — up from "+fmt(a.prev.units)+" last month, a rise of <strong>+"+fmt1(a.jump.pct)+"%</strong>. That is why the red unusual-jump alert appeared automatically: the app flags any jump of 20% or more.";
- else if(a.cpuRise)step2="Units are almost unchanged, but Rs/unit rose <strong>+"+fmt1(a.cpuRise.pct)+"%</strong> — so the app shows a separate alert that the issue is the rate.";
- else if(cur&&a.prev)step2="Units moved from "+fmt(a.prev.units)+" to "+fmt(cur.units)+" — no unusual jump. If the jump exceeded 20%, this alert would turn red.";
- else step2="Every new bill is compared with the previous month. If units rise <strong>20% or more</strong>, a red unusual-jump alert appears. There is no data yet — add your bill first.";
- var slab=slabCalc();
- step2+=" <strong>Slab Danger Alert:</strong> "+(slab.entered
-  ?(slab.state==="danger"?"the entered reading is already <strong>"+fmt(Math.abs(slab.left))+" units over</strong> the "+fmt(slab.limit)+"-unit slab limit."
-    :"only <strong>"+fmt(slab.left)+" units left</strong> before the "+fmt(slab.limit)+"-unit slab limit — safe pace <strong>"+fmt1(slab.safePerDay)+" units/day</strong>"+(slab.crossingDate?", crossing on <strong>"+slabDateText(slab.crossingDate)+"</strong> at the current pace":"")+".")
-  :"enter this month’s meter units on the dashboard and it warns you <strong>before</strong> you cross your slab limit — how many units are left, your safe units/day, and the crossing date at your current pace.");
+ if(a.jump)step2=esc(b.name)+" jumped <strong>+"+fmt1(a.jump.pct)+"%</strong> to <strong>"+fmt(cur.units)+" units</strong> — that is the red alert. The <strong>Slab Danger Alert</strong> above warns you before crossing your limit gets expensive.";
+ else if(a.cpuRise)step2="Units are almost unchanged, but Rs/unit rose <strong>+"+fmt1(a.cpuRise.pct)+"%</strong> — the rate is the problem. The <strong>Slab Danger Alert</strong> above warns you before crossing your limit.";
+ else if(cur&&a.prev)step2="Units moved "+fmt(a.prev.units)+" → "+fmt(cur.units)+" — no unusual jump (20%+ turns red). The <strong>Slab Danger Alert</strong> above warns you before crossing your limit.";
+ else if(cur)step2="First bill saved: <strong>"+fmt(cur.units)+" units</strong>. Next month I compare and flag any jump of 20%+. The <strong>Slab Danger Alert</strong> above warns you before crossing your limit.";
+ else step2="Every bill is compared with last month — a jump of <strong>20%+</strong> turns red. The <strong>Slab Danger Alert</strong> warns you before crossing your slab limit gets expensive.";
+ if(slab.entered&&slab.state!=="danger")step2+=" Only <strong>"+fmt(slab.left)+" units left</strong> before your "+fmt(slab.limit)+"-unit slab — safe pace "+fmt1(slab.safePerDay)+" units/day.";
+ if(slab.entered&&slab.state==="danger")step2+=" Careful: the slab is already crossed by <strong>"+fmt(Math.abs(slab.left))+" units</strong>.";
  return[
-  {page:"add-bill",ord:"1st",title:"Add the bill",text:"<strong>Upload a photo of the bill</strong> — Gemini extracts the month, units, amount, tax, and fuel adjustment, and the <strong>photo guard</strong> compares them with your entered values: a match earns a <strong>Verified</strong> badge, any difference raises a red <strong>Mismatch</strong> badge. No photo? Enter the values manually."+(cur?" For example, the "+monthLabel(cur.month)+" bill for "+esc(b.name)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>.":" There is no fake data on this site — only what you enter is shown.")},
-  {page:"dashboard",ord:"2nd",title:"Spot the jump — and the slab danger",text:step2},
-  {page:"compare",ord:"3rd",title:"Compare",text:"All buildings and months <strong>side by side</strong>, with a fair ranking based on <strong>units per room</strong>."+(cur?" "+esc(b.name)+" is currently at <strong>"+fmt1(cur.units/Math.max(1,b.rooms))+" units/room</strong>.":"")},
-  {page:"cause",ord:"4th",title:"Find the cause",text:culprit?"<strong>Cause Finder</strong> shows what each appliance costs — <strong>Rs/hour, Rs/day, and Rs/month</strong>. The biggest money eater: <strong>"+esc(culprit.a.name)+"</strong>, estimated "+fmt1(culprit.units)+" units/month ("+rs(culprit.rs)+"/month).":"Enter the actual hours your appliances run in <strong>Cause Finder</strong> — every appliance will show its <strong>cost per hour, per day, and per month</strong>, ranked with the biggest money eater first."},
-  {page:"target",ord:"5th",title:"Set a savings target",text:"Enter a target"+(sel.target>0?" — currently set to <strong>"+rs(sel.target)+"/month</strong>":"")+" — the app chooses the best actions and builds a <strong>checklist you can tick off</strong>."+(topSave?" First action: run "+esc(topSave.a.name)+" "+fmt1(topSave.a.reduce)+" hour(s) less per day = about <strong>"+rs(topSave.rs)+"/month</strong>.":"")},
-  {page:"urdu",ord:"6th",title:"Understand it in Urdu",text:"Finally, the whole bill in <strong>3 Urdu points</strong>. Read it, press the big <strong>“Listen in Urdu”</strong> play button to hear it aloud (with a Stop button while it plays), or send the <strong>WhatsApp summary</strong>.<br><strong>Flow: Bill → Jump → Compare → Cause → Target → Urdu.</strong>"}
+  {page:"add-bill",title:"1st — Add the bill",targets:["#billPhotoBox","#readPhotoBtn"],
+   text:cur?"Upload a <strong>bill photo</strong> — Gemini reads it and I flag any mismatch with a red badge. "+(sample?"Sample: ":"Latest: ")+esc(b.name)+", "+monthLabel(cur.month)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>."
+    :"Upload a <strong>bill photo</strong> or type the units and cost — I flag any number that does not match the photo."},
+  {page:"dashboard",title:"2nd — Spot the jump & slab danger",highlightAll:true,targets:["#alertBox .alert","#slabCard .slab-alert"],
+   text:step2},
+  {page:"compare",title:"3rd — Compare fairly",targets:["#compareGrid .bcard.selected","#compareGrid .bcard","#compareEmpty .empty"],
+   text:cur?esc(b.name)+" is at <strong>"+fmt1(cur.units/Math.max(1,b.rooms))+" units/room</strong> — ranked fairly across "+state.buildings.length+" building(s), so a bigger building never looks worse just for its size."
+    :"All buildings and months <strong>side by side</strong>, ranked by <strong>units per room</strong> — bigger never looks worse just for being bigger."},
+  {page:"cause",title:"4th — Who eats the money?",targets:["#culpritList .cost-item.money-eater","#culpritList .cost-item","#presets"],
+   targetsMobile:["#culpritList .cost-item.money-eater .cost-stats","#culpritList .cost-item .cost-stats","#presets"],
+   text:topCost?"<strong>"+esc(topCost.a.name)+"</strong> costs <strong>"+rsExact(topCost.perHour)+"/hour</strong> while running — "+rs(topCost.perMonth)+"/month, the biggest money eater."
+    :(rate>0?"Add AC, fridge, and motor with their real hours — at <strong>Rs "+fmt1(rate)+"/unit</strong> from this bill, a 1,500W AC costs about <strong>"+rsExact(1.5*rate)+"/hour</strong> while running."
+    :"Add AC, fridge, and motor with their real hours — each one shows its <strong>cost per hour, per day, and per month</strong>, biggest money eater first.")},
+  {page:"target",title:"5th — Set a target, move the sliders",targets:["#simCard .sim-row","#simCard"],
+   text:topSave?"Run <strong>"+esc(topSave.a.name)+"</strong> "+fmt1(topSave.a.reduce)+" hour(s) less per day ≈ <strong>"+rs(topSave.rs)+"/month</strong> saved. Move the <strong>What-If sliders</strong> and watch the predicted bill fall."
+    :(cur?"Enter a <strong>Rs saving target</strong>, tick off actions, and move the <strong>What-If sliders</strong> to see the predicted bill change."
+    :"Set a monthly <strong>Rs saving target</strong> — I pick the best actions, and the <strong>What-If sliders</strong> show the bill falling.")},
+  {page:"urdu",title:"6th — Understand it in Urdu",targets:["#urduSpeakBtn","#urduEmpty .empty"],
+   text:cur?"The whole bill in <strong>3 Urdu points</strong> — "+fmt(cur.units)+" units, "+rs(cur.cost)+". Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."
+    :"The whole bill in <strong>3 Urdu points</strong>. Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."}
  ];
 }
-function updateDemo(go){
- var steps=demoSteps();
- demoIndex=Math.max(0,Math.min(steps.length-1,demoIndex));
- var step=steps[demoIndex];
- $("demoProgress").textContent="Step "+(demoIndex+1)+"/"+steps.length;
- $("demoBar").style.width=((demoIndex+1)/steps.length*100)+"%";
- $("demoTitle").innerHTML='<span class="ord">'+step.ord+'</span> — '+esc(step.title);
- $("demoText").innerHTML=step.text;
- $("demoDots").innerHTML=steps.map(function(s,i){
-  return '<button type="button" class="demo-dot'+(i===demoIndex?" now":i<demoIndex?" done":"")+'" data-demo-goto="'+i+'" aria-label="Demo step '+(i+1)+': '+esc(s.title)+'">'+(i+1)+'</button>';
+function guideClearHighlight(){
+ document.querySelectorAll(".guide-highlight").forEach(function(el){el.classList.remove("guide-highlight");});
+}
+function guideVisible(el){
+ return !!el&&el.getClientRects().length>0;
+}
+function guideHighlight(selectors,all){
+ guideClearHighlight();
+ var found=[];
+ (selectors||[]).forEach(function(sel){
+  if(found.length>=(all?2:1))return;
+  var el=document.querySelector(sel);
+  if(guideVisible(el)&&found.indexOf(el)<0)found.push(el);
+ });
+ found.forEach(function(el){el.classList.add("guide-highlight");});
+ return found[0]||null;
+}
+function guideScrollTo(el){
+ if(!el)return;
+ var topPad=window.innerWidth<=860?72:92;
+ var y=window.scrollY+el.getBoundingClientRect().top-topPad;
+ window.scrollTo({top:Math.max(0,y),behavior:buddyReduced?"auto":"smooth"});
+ /* If the cloud would cover the highlighted target, nudge the page so the target sits above it. */
+ setTimeout(function(){
+  if(!guidePhase||!el.classList.contains("guide-highlight"))return;
+  var bubble=$("buddyBubble").getBoundingClientRect(),r=el.getBoundingClientRect();
+  var overlap=r.bottom>bubble.top&&r.top<bubble.bottom&&r.right>bubble.left&&r.left<bubble.right;
+  if(!overlap)return;
+  var minTop=window.innerWidth<=860?66:84;
+  var shift=Math.min(r.bottom-(bubble.top-12),r.top-minTop);
+  if(shift>4)window.scrollBy({top:shift,behavior:buddyReduced?"auto":"smooth"});
+ },buddyReduced?60:520);
+}
+function guideProgress(nowIndex){
+ var steps=guideSteps();
+ $("buddyProgress").hidden=false;
+ $("buddyProgress").innerHTML=steps.map(function(s,i){
+  var cls=guidePhase==="finish"||i<nowIndex?"done":i===nowIndex?"now":"";
+  return '<button type="button" class="guide-square '+cls+'" data-guide-goto="'+i+'" aria-label="Guide step '+(i+1)+': '+esc(s.title)+'">'+(i+1)+'</button>';
  }).join("");
- $("demoBack").disabled=demoIndex===0;
- $("demoNext").textContent=demoIndex===steps.length-1?"Finish ✓":"Next step →";
- if(go&&currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
 }
-function startDemo(at){
- demoIndex=Number(at)||0;
- if(typeof buddyOpen==="function")buddyOpen(false);
- $("demoCard").hidden=false;
- updateDemo(true);
- try{$("demoNext").focus({preventScroll:true});}catch(e){$("demoNext").focus();}
+function guideChrome(title,html,stepLabel){
+ buddyOpen(true);
+ $("buddyWrap").classList.add("guiding");
+ $("buddyTitle").hidden=false;$("buddyTitle").textContent=title;
+ $("buddyText").innerHTML=html;
+ $("buddyStep").textContent=stepLabel;
+ $("buddyActions").hidden=false;
 }
-function closeDemo(finished){
- demoIndex=-1;$("demoCard").hidden=true;
- if(typeof buddyOpen==="function"&&typeof buddyPrefs==="function"&&!buddyPrefs().dismissed)buddyOpen(true);
- if(finished)toast("Demo finished — now add your own bill and try it yourself.");
+function guideShow(scroll){
+ var steps=guideSteps();
+ guideIndex=Math.max(0,Math.min(steps.length-1,guideIndex));
+ var step=steps[guideIndex];
+ guidePhase="steps";buddyExtraAction=null;
+ $("buddyWrap").classList.remove("celebrating");
+ buddySetMood("happy");
+ guideChrome(step.title,step.text,"Step "+(guideIndex+1)+"/"+steps.length);
+ guideProgress(guideIndex);
+ $("buddyBack").hidden=false;$("buddyBack").disabled=guideIndex===0;
+ $("buddyExtra").hidden=true;
+ $("buddyNext").hidden=false;$("buddyNext").textContent="Next →";
+ $("buddySkip").hidden=false;$("buddySkip").textContent="Skip";
+ if(currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
+ requestAnimationFrame(function(){
+  var el=guideHighlight(window.innerWidth<=860&&step.targetsMobile?step.targetsMobile:step.targets,step.highlightAll);
+  if(scroll!==false)guideScrollTo(el);
+ });
 }
-document.querySelectorAll("[data-demo-start]").forEach(function(el){
- el.addEventListener("click",function(){startDemo(el.getAttribute("data-demo-start"));});
+function guideOffer(){
+ guidePhase="offer";guideIndex=-1;buddyExtraAction="sample";
+ $("buddyWrap").classList.remove("celebrating");
+ buddySetMood("happy");
+ guideChrome("Hi, I’m Buddy!",
+  "No bills yet. Tap <strong>View demo data</strong> and I’ll guide you with sample numbers — or start anyway and add your own bill.",
+  "Guided tour");
+ guideProgress(-1);
+ $("buddyBack").hidden=false;$("buddyBack").disabled=true;
+ $("buddyExtra").hidden=false;$("buddyExtra").textContent="View demo data";
+ $("buddyNext").hidden=false;$("buddyNext").textContent="Start anyway →";
+ $("buddySkip").hidden=false;$("buddySkip").textContent="Skip";
+ if(currentPage!=="dashboard"){history.replaceState(null,"","#dashboard");showPage("dashboard");}
+ requestAnimationFrame(function(){
+  guideScrollTo(guideHighlight(["#loadSampleBtn","#sampleBar .sample-bar"]));
+ });
+}
+function guideFinish(){
+ guidePhase="finish";buddyExtraAction=null;
+ buddySetMood("happy");
+ guideChrome("That’s it!",
+  "<strong>That’s it — now try it yourself!</strong> Add your own bill, or keep exploring. I’ll be right here if a number looks wrong.",
+  "Tour complete");
+ guideProgress(guideSteps().length);
+ $("buddyBack").hidden=false;$("buddyBack").disabled=false;
+ $("buddyExtra").hidden=true;
+ $("buddyNext").hidden=false;$("buddyNext").textContent="Finish ✓";
+ $("buddySkip").hidden=true;
+ $("buddyWrap").classList.add("celebrating");
+ guideClearHighlight();
+}
+function guideEnd(mode){
+ var wasGuiding=!!guidePhase;
+ guidePhase=null;guideIndex=-1;buddyExtraAction=null;
+ guideClearHighlight();
+ $("buddyWrap").classList.remove("guiding","celebrating");
+ $("buddyTitle").hidden=true;$("buddyProgress").hidden=true;
+ $("buddyActions").hidden=true;$("buddyStep").textContent="";
+ if(mode==="silent"||!wasGuiding)return;
+ buddySavePrefs({tourDone:true});
+ if(mode==="finish")buddySay("Tour complete. Start by adding your first bill — I will be right here if a number looks wrong.","happy");
+ else if(mode==="skip")buddySay("Tour skipped. Tap me any time and I will explain the page you are on.","guide");
+}
+function startGuide(at){
+ buddySavePrefs({dismissed:false});
+ buddyOpen(true);
+ if(!hasData()){guideOffer();return;}
+ guideIndex=Number(at)||0;
+ guideShow(true);
+}
+function guideOnRenderAll(){
+ if(guidePhase==="offer"&&hasData()){guideIndex=0;guideShow(true);return;}
+ if(guidePhase==="steps")guideShow(false);
+}
+function guideNext(){
+ if(guidePhase==="offer"){guideIndex=0;guideShow(true);}
+ else if(guidePhase==="steps"){
+  if(guideIndex>=guideSteps().length-1)guideFinish();
+  else{guideIndex++;guideShow(true);}
+ }
+ else if(guidePhase==="finish")guideEnd("finish");
+}
+function guideBack(){
+ if(guidePhase==="finish"){guideIndex=guideSteps().length-1;guideShow(true);}
+ else if(guidePhase==="steps"&&guideIndex>0){guideIndex--;guideShow(true);}
+}
+document.querySelectorAll("[data-guide-start]").forEach(function(el){
+ el.addEventListener("click",function(){startGuide(el.getAttribute("data-guide-start"));});
 });
-$("demoNext").addEventListener("click",function(){
- if(demoIndex<0)return;
- if(demoIndex>=demoSteps().length-1){closeDemo(true);return;}
- demoIndex++;updateDemo(true);
+$("buddyNext").addEventListener("click",guideNext);
+$("buddyBack").addEventListener("click",guideBack);
+$("buddySkip").addEventListener("click",function(){if(guidePhase)guideEnd("skip");});
+$("buddyExtra").addEventListener("click",function(){
+ if(buddyExtraAction==="tour"){startGuide(0);return;}
+ if(buddyExtraAction==="sample"){
+  loadSampleData(); /* renderAll advances the offer into step 1 */
+  if(guidePhase==="offer"){guideIndex=0;guideShow(true);}
+ }
 });
-$("demoBack").addEventListener("click",function(){if(demoIndex>0){demoIndex--;updateDemo(true);}});
-$("demoClose").addEventListener("click",function(){closeDemo(false);});
-$("demoDots").addEventListener("click",function(ev){
- var dot=ev.target.closest("[data-demo-goto]");if(!dot)return;
- demoIndex=Number(dot.getAttribute("data-demo-goto"))||0;updateDemo(true);
+$("buddyProgress").addEventListener("click",function(ev){
+ var dot=ev.target.closest("[data-guide-goto]");if(!dot)return;
+ guideIndex=Number(dot.getAttribute("data-guide-goto"))||0;
+ guideShow(true);
 });
 document.addEventListener("keydown",function(ev){
- if(demoIndex<0)return;
- if(ev.key==="Escape"){closeDemo(false);return;}
+ if(!guidePhase)return;
+ if(ev.key==="Escape"){guideEnd("skip");return;}
  if(ev.target&&ev.target.closest&&ev.target.closest("input,textarea,select"))return;
- if(ev.key==="ArrowRight"){ev.preventDefault();$("demoNext").click();}
- else if(ev.key==="ArrowLeft"&&demoIndex>0){demoIndex--;updateDemo(true);}
+ if(ev.key==="ArrowRight"){ev.preventDefault();guideNext();}
+ else if(ev.key==="ArrowLeft"){ev.preventDefault();guideBack();}
 });
 
 /* ---- Buddy mascot: guide, tour, expressions (principles after nilbuild/page-mascot: cursor-tracking eyes, expression states, click reaction, reduced-motion respected; drawn in inline SVG, no external scripts/assets) ---- */
 var BUDDY_KEY="bijli-buddy-buddy-v1:";
-var buddyTourIndex=-1,buddyRevertTimer=null,buddyLastMsg="",buddyLastMsgAt=0,buddyClickCount=0,buddySuppressTipsUntil=0;
+var buddyRevertTimer=null,buddyLastMsg="",buddyLastMsgAt=0,buddyClickCount=0,buddySuppressTipsUntil=0;
 var buddyReduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var BUDDY_PAGE_TIPS={
  "dashboard":"Dashboard: check the Slab Danger Alert first — it warns you before crossing gets expensive.",
@@ -2192,13 +2471,6 @@ var BUDDY_PAGE_TIPS={
  "target":"Set a monthly saving target in Rs, then tick off the actions. Move the What-If sliders to see the bill fall.",
  "urdu":"Here is your bill in 3 Urdu points. Press Listen in Urdu to hear it, or send it on WhatsApp."
 };
-var BUDDY_TOUR=[
- {page:"dashboard",text:"Welcome! I'm Buddy. I'll guide you step by step. First, the dashboard — the Slab Danger Alert warns you before you cross your slab limit."},
- {page:"add-bill",text:"Step 2: add a bill here. A bill photo can be read by Gemini, and the guard flags any number that does not match the photo."},
- {page:"compare",text:"Step 3: Compare shows every building and month side by side, ranked fairly by units per room."},
- {page:"cause",text:"Step 4: Cause Finder shows what each appliance costs per hour, per day, and per month — so you see who is eating the money."},
- {page:"target",text:"Step 5: set a savings target, tick off actions, then open Urdu Summary to listen to your bill in Urdu. You are ready!"}
-];
 var BUDDY_FIELD_TIPS={
  signInEmail:"Enter the email you signed up with — or tap Use demo account below.",
  signInPassword:"Your password stays in this browser. The demo password is demo1234.",
@@ -2239,6 +2511,13 @@ function buddyOpen(open){
 }
 function buddySay(text,mood,opts){
  opts=opts||{};
+ if(guidePhase){
+  /* Mid-guide, reactions change Buddy's face only — the step text and buttons stay. */
+  buddySetMood(mood||"happy");
+  clearTimeout(buddyRevertTimer);
+  buddyRevertTimer=setTimeout(function(){if(guidePhase)buddySetMood("happy");},4500);
+  return;
+ }
  var prefs=buddyPrefs();
  if(prefs.dismissed&&!opts.force){
   /* Stay minimized, but still show the expression so mistakes/success register. */
@@ -2250,19 +2529,20 @@ function buddySay(text,mood,opts){
  buddyOpen(true);
  buddySetMood(mood||"guide");
  $("buddyText").textContent=text;
- if(buddyTourIndex<0){$("buddyActions").hidden=true;$("buddyStep").textContent="";}
+ $("buddyTitle").hidden=true;$("buddyProgress").hidden=true;
+ $("buddyActions").hidden=true;$("buddyStep").textContent="";buddyExtraAction=null;
  clearTimeout(buddyRevertTimer);
  if(mood==="angry"||mood==="worried"||mood==="happy")buddySuppressTipsUntil=Date.now()+6500;
  if((mood==="angry"||mood==="worried"||mood==="happy")&&!opts.sticky){
   buddyRevertTimer=setTimeout(function(){
-   if(buddyTourIndex>=0)return;
+   if(guidePhase)return;
    buddySetMood("guide");
    $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.";
   },7000);
  }
 }
 function buddyOnPage(id){
- if(buddyTourIndex>=0||!currentUser)return;
+ if(guidePhase||!currentUser)return;
  if(buddyPrefs().dismissed)return;
  buddySay(BUDDY_PAGE_TIPS[id]||BUDDY_PAGE_TIPS.dashboard,"guide");
 }
@@ -2287,65 +2567,48 @@ function buddyOnMsg(el,text,kind){
   buddySay(text.length>140?"Done — nicely handled.":text,"happy");
  }
 }
-function buddyTourShow(){
- var step=BUDDY_TOUR[buddyTourIndex];
- if(!step){buddyTourEnd(true);return;}
- buddyOpen(true);buddySetMood("guide");
- $("buddyText").textContent=step.text;
- $("buddyStep").textContent="Tour · Step "+(buddyTourIndex+1)+" of "+BUDDY_TOUR.length;
- $("buddyActions").hidden=false;
- $("buddyBack").disabled=buddyTourIndex===0;
- $("buddyNext").textContent=buddyTourIndex===BUDDY_TOUR.length-1?"Finish ✓":"Next →";
- if(currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
-}
-function buddyTourEnd(finished){
- buddyTourIndex=-1;
- $("buddyActions").hidden=true;$("buddyStep").textContent="";
- buddySavePrefs({tourDone:true});
- if(finished)buddySay("Tour complete. Start by adding your first bill — I will be right here if a number looks wrong.","happy");
-}
 function buddyOnSignIn(user){
  var prefs=buddyPrefs();
  if(prefs.dismissed){buddyOpen(false);buddySetMood("guide");return;}
- if(!prefs.tourDone){buddyTourIndex=0;buddyTourShow();return;}
+ if(!prefs.tourDone){startGuide(0);return;}
  buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm Buddy — I'll guide you step by step.","happy");
 }
 function buddyOnSignOut(){
- buddyTourIndex=-1;$("buddyActions").hidden=true;$("buddyStep").textContent="";
+ guideEnd("silent");
  if(buddyPrefs().dismissed){buddyOpen(false);return;}
  buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","guide");
 }
 $("buddyClose").addEventListener("click",function(){
- if(buddyTourIndex>=0)buddyTourEnd(false);
+ if(guidePhase){guideEnd("silent");buddySavePrefs({tourDone:true});}
  buddySavePrefs({dismissed:true});
  buddyOpen(false);buddySetMood("guide");
  toast("Buddy minimized — tap Buddy any time for guidance.");
 });
 $("buddyBtn").addEventListener("click",function(){
+ if(guidePhase){
+  buddyOpen(true);buddySetMood("happy");
+  var el=document.querySelector(".guide-highlight");
+  if(el)guideScrollTo(el);
+  return;
+ }
  var open=$("buddyBubble").hidden;
  if(open){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
   buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","happy",{force:true});
+  if(currentUser){
+   buddyExtraAction="tour";
+   $("buddyActions").hidden=false;
+   $("buddyBack").hidden=true;$("buddyNext").hidden=true;$("buddySkip").hidden=true;
+   $("buddyExtra").hidden=false;$("buddyExtra").textContent="▶ Guided tour";
+  }
  }else{
   buddySavePrefs({dismissed:true});
   buddyOpen(false);buddySetMood("guide");
  }
 });
-$("buddyNext").addEventListener("click",function(){
- if(buddyTourIndex<0)return;
- if(buddyTourIndex>=BUDDY_TOUR.length-1){buddyTourEnd(true);return;}
- buddyTourIndex++;buddyTourShow();
-});
-$("buddyBack").addEventListener("click",function(){
- if(buddyTourIndex>0){buddyTourIndex--;buddyTourShow();}
-});
-$("buddySkip").addEventListener("click",function(){
- buddyTourEnd(false);
- buddySay("Tour skipped. Tap me any time and I will explain the page you are on.","guide");
-});
 document.addEventListener("focusin",function(ev){
- if(buddyTourIndex>=0||buddyPrefs().dismissed||Date.now()<buddySuppressTipsUntil)return;
+ if(guidePhase||buddyPrefs().dismissed||Date.now()<buddySuppressTipsUntil)return;
  var id=ev.target&&ev.target.id;
  if(id&&BUDDY_FIELD_TIPS[id])buddySay(BUDDY_FIELD_TIPS[id],"guide");
 });
@@ -2385,6 +2648,8 @@ function setAuthTab(signUp){
  $("tabSignIn").setAttribute("aria-selected",String(!signUp));
  $("tabSignUp").setAttribute("aria-selected",String(signUp));
  $("signInForm").hidden=signUp;$("signUpForm").hidden=!signUp;
+ $("authHeading").textContent=signUp?"Create your account":"Welcome back";
+ $("authSub").textContent=signUp?"Your own workspace, your own bills — Buddy will guide you.":"Sign in to your workspace.";
 }
 $("tabSignIn").addEventListener("click",function(){setAuthTab(false);$("signInEmail").focus();});
 $("tabSignUp").addEventListener("click",function(){setAuthTab(true);$("signUpName").focus();});
@@ -2414,7 +2679,7 @@ function signOutUser(){
  storageRemove(SESSION_KEY);
  state=emptyState();simHours={};touchedFields={};
  try{clearPhoto();}catch(e){}
- closeDemo(false);
+ if(typeof guideEnd==="function")guideEnd("silent");
  renderBuildingSelect(false);
  renderAppliances();
  renderAll();
@@ -2427,7 +2692,6 @@ function signOutUser(){
  toast("Signed out. Your data stays saved in your account in this browser.");
 }
 $("signOutBtn").addEventListener("click",signOutUser);
-$("signOutBtnMobile").addEventListener("click",signOutUser);
 $("signInForm").addEventListener("submit",function(ev){
  ev.preventDefault();
  var email=$("signInEmail").value.trim().toLowerCase(),password=$("signInPassword").value,msg=$("signInMsg");
