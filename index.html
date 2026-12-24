@@ -4,13 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#14532D">
-<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, Buddy superhero guide, mismatch guard, bill summary with audio, solar payback.">
+<meta name="theme-color" content="#092F23">
+<meta name="description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
+<meta name="keywords" content="electricity bill calculator Pakistan, bijli bill saver, K-Electric bill, units calculator, electricity units calculator, bill jump alert, appliance electricity cost">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://abdulmoiz0portfolio.github.io/bijli-buddy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bijli Buddy">
+<meta property="og:title" content="Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan">
+<meta property="og:description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
+<meta property="og:url" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/">
+<meta property="og:image" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/assets/logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan">
+<meta name="twitter:description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
+<meta name="twitter:image" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/assets/logo.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bijli Buddy","url":"https://abdulmoiz0portfolio.github.io/bijli-buddy/","description":"Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"featureList":["Electricity bill units and cost tracking","Unusual bill jump alerts","Slab danger alert","Appliance cost finder (cost per hour, day and month)","Building and month comparison by units per room","Monthly saving target plan","Bill summary with voice playback"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Bijli Buddy?","acceptedAnswer":{"@type":"Answer","text":"Bijli Buddy is a free electricity bill calculator and bijli bill saver for homes in Pakistan. You enter the units and total cost from your own electricity bill, and it shows jump alerts, slab risk, appliance costs and a saving plan based only on your numbers."}},
+{"@type":"Question","name":"How does the units calculator estimate appliance cost?","acceptedAnswer":{"@type":"Answer","text":"For each appliance, estimated monthly units = watts x hours used per day x 30 / 1000. The wattage assumptions are shown on the Cause Finder page, and the rupee estimate uses the effective Rs per unit rate from your own bill, or a rate you type in yourself."}},
+{"@type":"Question","name":"Does Bijli Buddy work with K-Electric bills?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bijli Buddy works with any Pakistani electricity bill, including K-Electric, because it uses the units and total cost printed on your bill rather than a fixed tariff table."}},
+{"@type":"Question","name":"Is my bill data stored or shared?","acceptedAnswer":{"@type":"Answer","text":"Your bills are saved per account in your own browser (localStorage). Bill photos are never stored; a photo is only read to check the numbers you entered."}},
+{"@type":"Question","name":"Is Bijli Buddy free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Bijli Buddy is free to use in the browser. There is no sample or fake data: every number on the dashboard comes from bills you add yourself."}}
+]}
+</script>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<title>Bijli Buddy — Understand your bill, save electricity</title>
+<title>Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
  --green:#14532D;--green2:#0E3D20;--greenbg:#EDF3E9;--ink:#1C1917;--muted:#6B6560;
@@ -737,6 +762,145 @@ body.buddy-auth .buddy-gear{right:80px}
 .studio-save{width:100%;margin-top:18px;background:#22C55E;border:0;color:#fff;font-weight:800;font-size:15px;padding:13px;min-height:48px;border-radius:14px}
 .studio-save:hover{background:#1FA855}
 .studio-status{min-height:18px;font-size:12.5px;font-weight:700;color:#A7E8B8;margin-top:9px;text-align:center}
+
+/* ===== Figma design system (Bijli Buddy — CodeStorm UI) ===== */
+:root{
+ --green:#067647;--green2:#092F23;--greenbg:#E8F5EB;--ink:#13251D;--muted:#5F7268;
+ --bg:#F7F7F0;--card:#fff;--line:#E3E8E0;--red:#C0392B;--redbg:#FFF0ED;
+ --amber:#B54708;--amberbg:#FFFAEB;--sage:#CDE8D5;--coral:#F98866;--yellow:#F98866;
+ --shadow:none;
+}
+body{background:#F7F7F0;background-image:none;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:1.55;color:#13251D}
+.page-wrap{max-width:1180px;padding:28px 32px 150px}
+.page-head{background:none!important;box-shadow:none!important;color:#13251D;padding:0!important;margin:0 0 20px;border-radius:0;overflow:visible;align-items:flex-end}
+.page-head::before{content:attr(data-eyebrow);position:static;display:block;width:100%;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#067647;margin-bottom:6px;background:none}
+.page-head::after{display:none}
+.page-head h1,.page-head h2{color:#13251D;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+.page-head p{color:#5F7268;font-size:14px;line-height:1.6;max-width:640px;margin-top:6px}
+.head-chips{margin-top:12px}
+.head-chips span{font-size:11.5px;font-weight:700;color:#067647;background:#E8F5EB;border:1px solid #CDE8D5;border-radius:999px;padding:5px 11px}
+.head-chips span.coral{color:#C0392B;background:#FFF0ED;border-color:#FADBD4}
+.page-head .btn{background:#067647;color:#fff;box-shadow:none}
+.page-head .btn:hover{background:#055C38;color:#fff}
+.card,.qc,.bcard,.kpi,.urdu-card{background:#fff;border:1px solid #E3E8E0;border-radius:16px;box-shadow:none!important;padding:20px}
+.card>h3,.qc h3{font-size:16px;font-weight:700;display:block}
+.card>h3::before{display:none}
+.card+.card,.page section+section{margin-top:16px}
+.hint,.help{font-size:13px;color:#5F7268}
+.btn{background:#067647;border-radius:11px;min-height:46px;padding:11px 18px;font-weight:700;font-size:14.5px;box-shadow:none}
+.btn:hover{background:#055C38;transform:none}
+.btn.secondary{background:#fff;color:#13251D;border:1px solid #E3E8E0}
+.btn.secondary:hover{border-color:#067647;color:#067647}
+.btn.wa{background:#128C4A}.btn.wa:hover{background:#0F7A3F}
+.btn.urdu-listen{background:#067647;color:#fff;box-shadow:none}
+.btn.urdu-listen:hover{background:#055C38;color:#fff}
+.btn.urdu-listen .play-ico{background:rgba(255,255,255,.18);border-radius:50%}
+.urdu-hero .btn.urdu-listen{background:#fff;color:#092F23}
+.urdu-hero .btn.urdu-listen:hover{background:#E8F5EB}
+input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{background:#fff;border:1px solid #E3E8E0;border-radius:10px;padding:11px 13px;font-size:15px}
+input:focus,select:focus{border-color:#067647;box-shadow:0 0 0 3px rgba(6,118,71,.16)}
+.field label,label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5F7268}
+label .opt{text-transform:none;letter-spacing:0}
+.pill,.preset{border-radius:999px;border:1px solid #E3E8E0;background:#fff;font-size:13.5px;padding:8px 15px}
+.pill[aria-pressed="true"]{background:#067647;border-color:#067647;color:#fff}
+.kpis{gap:14px;margin-bottom:14px}
+.kpi .label,.wkpi .label,.budget-stat .label,.cost-stat .label,.bcard dt{font-size:10.5px;letter-spacing:.08em;color:#5F7268}
+.kpi .value{font-size:clamp(26px,3vw,34px);font-weight:800}
+.kpi.main{background:#092F23;border-color:#092F23;color:#fff}
+.kpi.main .label{color:#9FD8B4}.kpi.main .note{color:#D7EBDD}.kpi.main .value small{color:#9FD8B4}
+.alert{border-radius:14px;font-size:14px}
+.alert.red{background:#FFF0ED;border:1px solid #FADBD4}
+.alert.green{background:#E8F5EB;border:1px solid #CDE8D5}
+.alert.amber{background:#FFFAEB;border:1px solid #FDEBC8}
+.rank-no{border-radius:50%;background:#E8F5EB;border:1px solid #CDE8D5;color:#067647}
+.rank-item:first-child .rank-no{background:#067647;color:#fff;border-color:#067647}
+.culprit .rank-item:first-child .rank-no,.cost-item.money-eater .rank-no{background:#C0392B;border-color:#C0392B}
+.rank-bar,.cost-bar,.progress,.qc-track{height:6px;background:#E8F5EB;border-radius:999px}
+.rank-bar i,.cost-bar i,.progress i,.qc-track i{background:#067647;border-radius:999px}
+.culprit .rank-bar i,.cost-item .cost-bar i{background:#CDE8D5}
+.culprit .rank-item:first-child .rank-bar i,.cost-item.money-eater .cost-bar i,.qc-bar-row.top .qc-track i{background:#C0392B}
+.qc-track{height:10px}
+.bcard.selected{border:1.5px solid #067647;background:#F2FAF4}
+.league,.flag,.unique-tag,.estimate-tag,.eater-badge,.mujrim,.verify-badge,.status-pill,.nav-pill{border-radius:999px}
+.photo-box{border:1.5px dashed #9FD8B4;background:#E8F5EB;border-radius:16px;padding:18px}
+.empty{border:1.5px dashed #CDE8D5;background:#fff;border-radius:16px}
+.flow-steps span{border-radius:999px;background:#E8F5EB;border-color:#CDE8D5}
+.flow-steps b{color:#067647}
+.formula,.cost-basis,.cost-totals,.qc-summary,.diagnosis.rate{background:#E8F5EB;border:1px solid #CDE8D5;border-radius:14px}
+.diagnosis{background:#FFFAEB;border-color:#FDEBC8}
+.cost-stat,.wkpi,.budget-stat{background:#F7F7F0;border:1px solid #E3E8E0;border-radius:12px}
+.cost-item.money-eater{background:#FFF0ED;border:1.5px solid #F3B8AC;border-radius:14px}
+.urdu-hero{background:#092F23;border-radius:16px;box-shadow:none;padding:22px 24px}
+.urdu-hero h2{font-size:clamp(20px,2.6vw,26px)}
+.urdu-hero p{color:#D7EBDD}
+.urdu-card{padding:0;overflow:hidden}
+.urdu-letter-head{background:#092F23;color:#fff}
+.urdu-letter-head p{color:#9FD8B4}
+.urdu-text{background:#fff;padding:22px 24px 8px}
+.urdu-audio{background:#fff;border-top:1px solid #E3E8E0;padding:18px 24px 22px}
+.slab-card{border:1px solid #E3E8E0}
+.slab-alert{border-radius:14px}
+.slab-alert.safe{background:#E8F5EB;border-color:#CDE8D5}
+.slab-alert.danger{background:#FFF0ED;border:1.5px solid #F3B8AC}
+.slab-bar{height:14px;border-radius:999px;background:#E8F5EB;border:0}
+.slab-fill.safe{background:#067647}.slab-fill.warning{background:#F98866}.slab-fill.danger{background:#C0392B}
+.sample-bar{border:1.5px dashed #CDE8D5;border-radius:14px;background:#fff;box-shadow:none}
+table{font-size:14px}
+th{font-size:10.5px;letter-spacing:.08em;color:#5F7268;border-bottom:1px solid #E3E8E0}
+td{border-bottom:1px solid #EDF1EA}
+.check-item input[type=checkbox]{accent-color:#067647}
+.big-save,.rank-amt .rs,.check-amt,.sim-val{color:#067647}
+.auth-hero{background:#092F23}
+.auth-panel{background:#F7F7F0}
+.auth-card{border:1px solid #E3E8E0;border-radius:16px;box-shadow:none}
+.auth-headline .accent{color:#9FD8B4}
+.auth-feature .fico{background:rgba(159,216,180,.16);border-color:rgba(159,216,180,.45);border-radius:12px}
+.auth-feature p{color:#B9D8C2}
+.auth-brand small{color:#9FD8B4}
+.demo-box{background:#E8F5EB;border-color:#CDE8D5;border-radius:14px}
+.seo-about{margin-top:28px}
+.seo-about h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
+.seo-about h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+.seo-about p,.seo-about li{font-size:14px;line-height:1.65;color:#33473C}
+.seo-about ol{padding-left:20px;display:grid;gap:7px}
+.seo-about details{border-top:1px solid #E3E8E0;padding:11px 0}
+.seo-about summary{font-weight:700;font-size:14.5px;cursor:pointer;color:#13251D}
+.seo-about details p{margin:8px 0 2px}
+footer{color:#5F7268}
+/* Desktop: dark sidebar like Figma */
+@media(min-width:1024px){
+ .topnav{position:fixed;left:0;top:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;padding:24px 16px;background:#092F23;background-image:none;box-shadow:none;z-index:60}
+ .brand{padding:0 8px}
+ .brand small{display:block;color:#9FD8B4}
+ .topnav nav{flex-direction:column;align-items:stretch;gap:4px;margin:26px 0 0}
+ .nav-item{padding:11px 13px;border-radius:12px;font-size:14.5px;color:rgba(255,255,255,.82)}
+ .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+ .nav-item.active{background:#1A503C;color:#fff;box-shadow:none}
+ .nav-pill{background:#E8F5EB;color:#067647}
+ .top-actions{margin-top:auto;flex-direction:column;align-items:stretch;gap:8px}
+ .top-user{display:block;text-align:left;padding:0 8px}
+ .top-user small{display:block;color:#9FD8B4}
+ .top-actions .btn{width:100%}
+ .content{margin-left:250px}
+ footer{margin-left:250px}
+ .page-wrap{padding:32px 32px 150px}
+ body.buddy-auth .topnav{display:none!important}
+}
+/* Mobile: white top bar, bottom tab bar */
+@media(max-width:860px){
+ .topnav{background:#fff;background-image:none;color:#13251D;box-shadow:none;border-bottom:1px solid #E3E8E0;padding:10px 16px}
+ .brand{color:#13251D}
+ .brand .mark{background:#E8F5EB;border-color:#CDE8D5}
+ .top-actions .btn.secondary{background:#fff;color:#13251D;border:1px solid #E3E8E0}
+ .page-wrap{padding:20px 20px 170px}
+ .page-head h1,.page-head h2{font-size:26px}
+ .card,.qc{padding:18px}
+ .btn{min-height:48px}
+ .bottom-nav{background:#fff;border-top:1px solid #E3E8E0}
+ .bottom-nav a{color:#5F7268;border-radius:12px}
+ .bottom-nav a.active{color:#067647;background:#E8F5EB}
+ .auth-hero{background:#092F23}
+}
 </style>
 </head>
 <body class="buddy-auth">
@@ -793,7 +957,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- DASHBOARD -->
  <section class="page" id="page-dashboard">
-  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen to summary</span></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Dashboard"><div><h2>Dashboard</h2><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen to summary</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div class="urdu-hero">
    <div><h2>Listen to your bill summary</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple points — no reading needed.</p></div>
@@ -825,7 +989,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- ADD BILL -->
  <section class="page" id="page-add-bill">
-  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p><div class="head-chips"><span>Step 1 of 6</span><span class="coral">Photo mismatch guard</span><span>Gemini reads the bill</span></div></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Add Bill"><div><h2>Add Bill</h2><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p><div class="head-chips"><span>Step 1 of 6</span><span class="coral">Photo mismatch guard</span><span>Gemini reads the bill</span></div></div></div>
   <form id="billForm" novalidate>
   <div class="two-col">
    <div class="card">
@@ -847,7 +1011,7 @@ body.buddy-auth .buddy-gear{right:80px}
     <h3>Bill photo — read it with Gemini</h3>
     <p class="hint" style="margin-bottom:14px">Bonus feature with a fraud guard: Gemini reads the month, units, amount, and — if printed — tax and fuel adjustment from the photo, then checks them against the values you entered. If they differ, a red <strong>Mismatch</strong> badge lists every difference. Your entered values are never overwritten silently. The photo is never stored.</p>
     <div class="photo-box" id="billPhotoBox">
-     <img id="photoPreview" alt="Bill photo preview" hidden>
+     <img id="photoPreview" alt="Preview of the electricity bill photo you selected" loading="lazy" decoding="async" hidden>
      <input type="file" id="billPhoto" accept="image/*" aria-label="Choose a bill photo">
      <button class="btn secondary small remove-photo" type="button" id="removePhotoBtn" hidden>Remove photo</button>
      <p class="help" style="margin:8px 0 0">No name, account number, or other personal details are requested — only the month, units, amount, tax, and fuel adjustment.</p>
@@ -861,7 +1025,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- COMPARE -->
  <section class="page" id="page-compare">
-  <div class="page-head"><div><h1>Compare</h1><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p><div class="head-chips"><span>Units-per-room league</span><span class="coral">Jump flags</span><span>Pilot CSV export</span></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Compare"><div><h2>Compare</h2><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p><div class="head-chips"><span>Units-per-room league</span><span class="coral">Jump flags</span><span>Pilot CSV export</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div id="compareEmpty"></div>
   <div id="compareBody" hidden>
@@ -873,7 +1037,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- CAUSE FINDER -->
  <section class="page" id="page-cause">
-  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Cause Finder"><div><h2>Jump Cause Finder</h2><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
   <div class="qc" id="quickCause">
    <h3>Quick check — what is costing you the most?</h3>
    <p class="hint">Enter how many hours a day each appliance runs. The inputs start empty — no sample numbers are pre-filled. Estimates use the wattage assumptions shown below, over a 30-day month: units = watts × hours × 30 ÷ 1000.</p>
@@ -899,7 +1063,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- TARGET -->
  <section class="page" id="page-target">
-  <div class="page-head"><div><h1>Rs Target Plan</h1><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p><div class="head-chips"><span>Savings checklist</span><span class="coral">What-If sliders</span><span>Progress tracker</span></div></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Target Plan"><div><h2>Rs Target Plan</h2><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p><div class="head-chips"><span>Savings checklist</span><span class="coral">What-If sliders</span><span>Progress tracker</span></div></div></div>
   <div id="targetEmpty"></div>
   <div id="targetBody" hidden>
    <div class="formula">Formula: <code>units saved = watts × quantity × hours reduced × 30 ÷ 1000</code> · <code>Rs saved = units × the Rs/unit rate from your bill</code><br><span id="rateNote"></span> This is an estimate, not an official tariff.</div>
@@ -925,7 +1089,7 @@ body.buddy-auth .buddy-gear{right:80px}
 
  <!-- URDU -->
  <section class="page" id="page-urdu">
-  <div class="page-head"><div><h1>Summary</h1><p>A plain summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 simple points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
+  <div class="page-head" data-eyebrow="Bijli Buddy · Summary"><div><h2>Summary</h2><p>A plain summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 simple points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
   <div id="urduEmpty"></div>
   <div id="urduBody" hidden>
    <div class="two-col">
@@ -948,6 +1112,28 @@ body.buddy-auth .buddy-gear{right:80px}
      <div class="msg" id="urduMsg" role="status"></div>
     </div>
    </div>
+  </div>
+ </section>
+
+ <section class="seo-about" aria-labelledby="aboutHeading">
+  <div class="card">
+   <h2 id="aboutHeading">About Bijli Buddy — electricity bill calculator for Pakistan</h2>
+   <p>Bijli Buddy is a free bijli bill saver that helps Pakistani households understand their electricity bill. Add the units and total cost from your K-Electric or other utility bill, and the dashboard shows your latest bill, unusual jump alerts compared with previous months, and a slab danger warning before crossing into a more expensive slab.</p>
+   <h3>How it works</h3>
+   <ol>
+    <li><strong>Add a bill:</strong> enter your building, the bill month, total units and total cost exactly as printed, or let Gemini read a bill photo and flag any mismatch with your entered values.</li>
+    <li><strong>Spot the jump:</strong> compare buildings and months fairly by units per room, so a bigger building never looks worse just because of its size.</li>
+    <li><strong>Find the cause:</strong> the Cause Finder ranks appliances such as AC, fridge, fans and water motor by estimated units and cost per hour, per day and per month. Estimated monthly units = watts × hours per day × 30 ÷ 1000, with wattage assumptions shown on the page.</li>
+    <li><strong>Set a target:</strong> choose a monthly saving target in rupees and tick off ranked actions, with What-If sliders to preview the effect.</li>
+    <li><strong>Listen to the summary:</strong> hear your bill explained in 3 simple points, or send the summary on WhatsApp.</li>
+   </ol>
+   <p>There is no fake or sample data in your workspace: every number comes from bills you add. Your data is saved per account in your own browser, and bill photos are never stored.</p>
+   <h3>Frequently asked questions</h3>
+   <details><summary>What is Bijli Buddy?</summary><p>Bijli Buddy is a free electricity bill calculator and bijli bill saver for homes in Pakistan. You enter the units and total cost from your own electricity bill, and it shows jump alerts, slab risk, appliance costs and a saving plan based only on your numbers.</p></details>
+   <details><summary>How does the units calculator estimate appliance cost?</summary><p>For each appliance, estimated monthly units = watts × hours used per day × 30 ÷ 1000. The wattage assumptions are shown on the Cause Finder page, and the rupee estimate uses the effective Rs per unit rate from your own bill, or a rate you type in yourself.</p></details>
+   <details><summary>Does Bijli Buddy work with K-Electric bills?</summary><p>Yes. Bijli Buddy works with any Pakistani electricity bill, including K-Electric, because it uses the units and total cost printed on your bill rather than a fixed tariff table.</p></details>
+   <details><summary>Is my bill data stored or shared?</summary><p>Your bills are saved per account in your own browser (localStorage). Bill photos are never stored; a photo is only read to check the numbers you entered.</p></details>
+   <details><summary>Is Bijli Buddy free?</summary><p>Yes, Bijli Buddy is free to use in the browser. There is no sample or fake data: every number on the dashboard comes from bills you add yourself.</p></details>
   </div>
  </section>
 
@@ -1431,6 +1617,19 @@ function showPage(id){
  if(!PAGES.some(function(p){return p.id===id;}))id="dashboard";
  if(id!=="urdu"&&typeof stopUrduSpeech==="function")stopUrduSpeech();
  currentPage=id;
+ var SEO_PAGES={
+  "dashboard":["Dashboard — Bijli Buddy Electricity Bill Calculator","See your latest electricity bill units and cost, unusual jump alerts and slab danger warning. Free bijli bill saver for Pakistan."],
+  "add-bill":["Add Bill — Bijli Buddy Units Calculator","Add your electricity bill units and cost, or let Gemini read a K-Electric bill photo with a mismatch guard."],
+  "compare":["Compare Buildings — Bijli Buddy","Compare buildings and months by units per room and spot which electricity bill jumped and why."],
+  "cause":["Jump Cause Finder — Bijli Buddy Appliance Cost Calculator","Find which appliance eats the most money: AC, fridge, fans and more, ranked by cost per hour, day and month."],
+  "target":["Saving Target Plan — Bijli Buddy","Set a monthly electricity saving target in rupees and tick off ranked actions to cut your bijli bill."],
+  "urdu":["Bill Summary — Bijli Buddy","Your electricity bill explained in 3 simple points, with voice playback and WhatsApp sharing."]
+ };
+ if(SEO_PAGES[id]){
+  document.title=SEO_PAGES[id][0];
+  var md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute("content",SEO_PAGES[id][1]);
+ }
  PAGES.forEach(function(p){$("page-"+p.id).classList.toggle("active",p.id===id);});
  document.querySelectorAll("[data-page-link]").forEach(function(a){
   var on=a.getAttribute("data-page-link")===id;

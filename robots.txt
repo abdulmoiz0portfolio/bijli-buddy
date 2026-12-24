@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulmoiz0portfolio.github.io/bijli-buddy/sitemap.xml

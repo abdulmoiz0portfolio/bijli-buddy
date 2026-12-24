@@ -1,0 +1,24 @@
+# Bijli Buddy
+
+> Bijli Buddy is a free electricity bill calculator and bijli bill saver for households in Pakistan. Users enter the units and total cost from their own electricity bill (including K-Electric bills) and get jump alerts, slab risk warnings, appliance cost estimates, building comparisons and a monthly saving target plan. All numbers come from the user's own bills; there is no fake or sample data in a user's workspace.
+
+## What it does
+
+- Dashboard: latest bill units and cost, unusual jump alerts versus previous months, slab danger alert before crossing into a more expensive slab, daily units budget.
+- Add Bill: enter building, month, total units and total cost as printed on the bill, or let Gemini read a bill photo; a mismatch guard flags differences between the photo and entered values. Bill photos are never stored.
+- Compare: buildings and months compared fairly by units per room, with jump flags and a pilot CSV export.
+- Jump Cause Finder: appliances (AC, fridge, water motor, lights, fans, washing machine and more) ranked by estimated units and cost per hour, per day and per month. Estimated monthly units = watts x hours per day x 30 / 1000, with wattage assumptions shown on the page. Rupee estimates use the effective Rs per unit rate from the user's own bill.
+- Target Plan: monthly saving target in rupees with ranked, tickable actions and What-If sliders.
+- Summary: the bill explained in 3 simple points, with voice playback and WhatsApp sharing.
+- Extras: ghost load detector, solar payback estimate from user-entered panel numbers, and Buddy, a mascot guide with voice guidance on every page.
+
+## Data and privacy
+
+- Bills are saved per account in the user's own browser (localStorage).
+- Bill photos are never stored; a photo is only read to check entered numbers.
+- Savings estimates use the effective Rs/unit rate from the user's own bill, not a fixed tariff table, so it works with any Pakistani electricity provider.
+
+## Links
+
+- Website: https://abdulmoiz0portfolio.github.io/bijli-buddy/
+- Source code: https://github.com/abdulmoiz0portfolio/bijli-buddy
