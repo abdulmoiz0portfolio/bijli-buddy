@@ -57,9 +57,12 @@ function buildParts(body) {
         {
           text:
             'Read this electricity bill photo. Return ONLY a JSON object, no markdown, no explanation, ' +
-            'with exactly these fields: {"month": "YYYY-MM", "units": number, "amount": number}. ' +
+            'with exactly these fields: {"month": "YYYY-MM", "units": number, "amount": number, ' +
+            '"tax": number or null, "fuelAdjustment": number or null}. ' +
             "month is the billing month, units is total units consumed (kWh), amount is the total payable " +
-            "amount in PKR. Do not include any name, account number, address or other personal details.",
+            "amount in PKR, tax is the total tax amount if shown separately (else null), fuelAdjustment " +
+            "is the fuel adjustment charge if shown separately (else null). " +
+            "Do not include any name, account number, address or other personal details.",
         },
         { inline_data: { mime_type: image.mime, data: image.base64 } },
       ],
