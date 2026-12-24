@@ -663,6 +663,23 @@ th,td{border-bottom:1px solid #EEF0E8}
 .guest-row .or::before,.guest-row .or::after{content:"";flex:1;height:1px;background:var(--line)}
 .guest-row .btn{width:100%;padding:13px 20px;font-size:16px}
 .guest-note{color:var(--muted);font-size:13px;font-weight:500;margin:10px 0 0;line-height:1.55}
+
+/* ---- Compact Buddy: small mascot, small bubble, skills menu ---- */
+.buddy-btn{width:62px!important;height:62px!important;min-height:62px!important}
+body.buddy-auth .buddy-btn{width:76px!important;height:76px!important;min-height:76px!important}
+.buddy-bubble{width:min(272px,calc(100vw - 24px))!important;padding:24px 28px 20px!important}
+.buddy-text{font-size:13.5px!important}
+.buddy-title{font-size:15px!important}
+@media(max-width:860px){
+ .buddy-btn{width:54px!important;height:54px!important;min-height:54px!important}
+ body.buddy-auth .buddy-btn{width:56px!important;height:56px!important;min-height:56px!important}
+ .buddy-bubble{width:min(248px,calc(100vw - 20px))!important;padding:20px 24px 16px!important}
+}
+.buddy-skills{display:grid;gap:5px;margin-top:9px}
+.buddy-skills[hidden]{display:none}
+.buddy-skills .sk-head{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.buddy-skills button{text-align:left;border:0;background:#F1F3EC;color:var(--ink);font-weight:700;font-size:12.5px;padding:7px 10px;min-height:34px;border-radius:8px!important}
+.buddy-skills button:hover{background:var(--greenbg);color:var(--green2)}
 </style>
 </head>
 <body class="buddy-auth">
@@ -905,6 +922,13 @@ th,td{border-bottom:1px solid #EEF0E8}
    <p class="buddy-title" id="buddyTitle" hidden></p>
    <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step. Tap me and I will read this guide aloud.</p>
    <div class="buddy-voice"><button id="buddyListen" type="button" aria-pressed="false">🔊 Listen</button><button id="buddyMute" type="button" aria-pressed="false">Voice: On</button></div>
+   <div class="buddy-skills" id="buddySkills" hidden>
+    <span class="sk-head">Buddy can</span>
+    <button type="button" data-skill="tour">🧭 Guide me step by step</button>
+    <button type="button" data-skill="hear">🔊 Read this page guide aloud</button>
+    <button type="button" data-skill="options">👉 Explain every option</button>
+    <button type="button" data-skill="watch">👀 Watch for wrong numbers</button>
+   </div>
    <div class="buddy-progress" id="buddyProgress" hidden></div>
    <div class="buddy-actions" id="buddyActions" hidden>
     <button class="btn secondary" id="buddyBack" type="button">← Back</button>
@@ -2440,7 +2464,7 @@ function guideProgress(nowIndex){
  }).join("");
 }
 function guideChrome(title,html,stepLabel){
- buddyOpen(true);
+ buddyOpen(true);buddyShowSkills(false);
  $("buddyWrap").classList.add("guiding");
  $("buddyTitle").hidden=false;$("buddyTitle").textContent=title;
  $("buddyText").innerHTML=html;
@@ -2739,14 +2763,14 @@ $("buddyBtn").addEventListener("click",function(){
   return;
  }
  var open=$("buddyBubble").hidden;
- if(!open){buddySpeakGuide();return;}
+ if(!open){buddyShowSkills($("buddySkills").hidden);return;}
  if(open){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
   buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or login as guest in one tap.","happy",{force:true});
-  if(!currentUser)buddySpeakGuide();
+  buddyShowSkills(true);
   if(currentUser){
-   buddySpeakGuide();
+   buddyShowSkills(true);
    buddyExtraAction="tour";
    $("buddyActions").hidden=false;
    $("buddyBack").hidden=true;$("buddyNext").hidden=true;$("buddySkip").hidden=true;
@@ -2777,6 +2801,22 @@ document.addEventListener("focusin",function(ev){
  var a=ev.target&&ev.target.closest?ev.target.closest("[data-page-link]"):null;
  if(a&&BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")])
   buddySay(BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")],"guide");
+});
+
+/* Buddy skills menu */
+function buddyShowSkills(show){var el=$("buddySkills");if(el)el.hidden=!show||!!guidePhase;}
+$("buddySkills").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-skill]");if(!b)return;
+ var k=b.getAttribute("data-skill");
+ if(k==="tour"){buddyShowSkills(false);startGuide(0);}
+ else if(k==="hear"){buddySpeakGuide();}
+ else if(k==="options"){
+  buddySay("Tap or focus any tab or option and I will explain it. This page: "+(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard),"guide",{force:true});
+  buddyShowSkills(true);buddySpeakGuide();
+ }else if(k==="watch"){
+  buddySay("I watch your numbers as you type. If a value does not match your bill photo, or a field looks wrong, I will warn you right away.","happy",{force:true});
+  buddyShowSkills(true);buddySpeakGuide();
+ }
 });
 /* Eyes + head follow the cursor (fine pointers only); blink periodically. */
 (function(){
