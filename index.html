@@ -4,38 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#092F23">
-<meta name="description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
-<meta name="keywords" content="electricity bill calculator Pakistan, bijli bill saver, K-Electric bill, units calculator, electricity units calculator, bill jump alert, appliance electricity cost">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://abdulmoiz0portfolio.github.io/bijli-buddy/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bijli Buddy">
-<meta property="og:title" content="Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan">
-<meta property="og:description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
-<meta property="og:url" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/">
-<meta property="og:image" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/assets/logo.webp">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan">
-<meta name="twitter:description" content="Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.">
-<meta name="twitter:image" content="https://abdulmoiz0portfolio.github.io/bijli-buddy/assets/logo.webp">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Bijli Buddy","url":"https://abdulmoiz0portfolio.github.io/bijli-buddy/","description":"Bijli Buddy is a free electricity bill calculator and bijli bill saver for Pakistan. Enter your K-Electric or other utility bill units and cost to spot unusual jumps, find which appliance costs the most, compare buildings, and set a monthly saving target.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"featureList":["Electricity bill units and cost tracking","Unusual bill jump alerts","Slab danger alert","Appliance cost finder (cost per hour, day and month)","Building and month comparison by units per room","Monthly saving target plan","Bill summary with voice playback"]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is Bijli Buddy?","acceptedAnswer":{"@type":"Answer","text":"Bijli Buddy is a free electricity bill calculator and bijli bill saver for homes in Pakistan. You enter the units and total cost from your own electricity bill, and it shows jump alerts, slab risk, appliance costs and a saving plan based only on your numbers."}},
-{"@type":"Question","name":"How does the units calculator estimate appliance cost?","acceptedAnswer":{"@type":"Answer","text":"For each appliance, estimated monthly units = watts x hours used per day x 30 / 1000. The wattage assumptions are shown on the Cause Finder page, and the rupee estimate uses the effective Rs per unit rate from your own bill, or a rate you type in yourself."}},
-{"@type":"Question","name":"Does Bijli Buddy work with K-Electric bills?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bijli Buddy works with any Pakistani electricity bill, including K-Electric, because it uses the units and total cost printed on your bill rather than a fixed tariff table."}},
-{"@type":"Question","name":"Is my bill data stored or shared?","acceptedAnswer":{"@type":"Answer","text":"Your bills are saved per account in your own browser (localStorage). Bill photos are never stored; a photo is only read to check the numbers you entered."}},
-{"@type":"Question","name":"Is Bijli Buddy free?","acceptedAnswer":{"@type":"Answer","text":"Yes, Bijli Buddy is free to use in the browser. There is no sample or fake data: every number on the dashboard comes from bills you add yourself."}}
-]}
-</script>
+<meta name="theme-color" content="#14532D">
+<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, Buddy superhero guide, mismatch guard, Urdu summary with audio, solar payback.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-<title>Bijli Buddy — Electricity Bill Calculator &amp; Bijli Bill Saver for Pakistan</title>
+<title>Bijli Buddy — Understand your bill, save electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
  --green:#14532D;--green2:#0E3D20;--greenbg:#EDF3E9;--ink:#1C1917;--muted:#6B6560;
@@ -44,13 +19,13 @@
  --shadow:0 1px 2px rgba(28,25,23,.05),0 8px 24px -12px rgba(28,25,23,.12);
  --ease:cubic-bezier(.23,1,.32,1);--bottom-padding:0px;
 }
-*,*::before,*::after{box-sizing:border-box}
-input[type=range]::-webkit-slider-thumb{border-radius:50%}input[type=range]::-moz-range-thumb{border-radius:50%}input[type=range]::-webkit-slider-runnable-track{border-radius:6px}input[type=range]::-moz-range-track{border-radius:6px}[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+input[type=range]::-webkit-slider-thumb{border-radius:0!important}input[type=range]::-moz-range-thumb{border-radius:0!important}input[type=range]::-webkit-slider-runnable-track{border-radius:0!important}input[type=range]::-moz-range-track{border-radius:0!important}[hidden]{display:none!important}
 .btn.loading::before{border-radius:50%!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
-:focus-visible{outline:3px solid rgba(20,83,45,.35);outline-offset:2px;border-radius:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--green);color:#fff;transition:background .16s var(--ease),transform .16s var(--ease)}
+:focus-visible{outline:3px solid rgba(20,83,45,.35);outline-offset:2px;border-radius:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;padding:12px 20px;font-weight:700;font-size:15px;background:var(--green);color:#fff;transition:background .16s var(--ease),transform .16s var(--ease);max-width:100%;text-align:center;overflow-wrap:break-word}
 .btn:hover{background:var(--green2)}.btn:active{transform:scale(.98)}
 .btn svg{width:19px;height:19px;flex:0 0 auto}
 .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
@@ -63,21 +38,35 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Top navigation bar — deep forest, sticky, full width */
-.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:9px 16px;color:#fff;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(90deg,#14532D 0%,#0E3D20 70%,#0A2E18 100%);box-shadow:0 14px 30px -18px rgba(10,46,24,.75)}
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;color:#fff;background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(90deg,#14532D 0%,#0E3D20 70%,#0A2E18 100%);box-shadow:0 14px 30px -18px rgba(10,46,24,.75)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:18.5px;letter-spacing:-.02em;flex:0 0 auto}
 .brand .mark{width:37px;height:37px;background:rgba(255,255,255,.08);border:1.5px solid rgba(161,190,149,.65);display:grid;place-items:center;flex:0 0 auto}
 .brand .mark svg{width:22px;height:22px}
 .brand small{display:block;font-size:11.5px;color:#B9D2AC;font-weight:600;letter-spacing:0;margin-top:1px}
 .topnav :focus-visible{outline-color:rgba(249,136,102,.85)}
-.topnav nav{display:flex;align-items:center;gap:2px;margin:0 auto;flex-wrap:nowrap}
-.nav-item{display:flex;align-items:center;gap:7px;padding:9px 9px;border-radius:12px;color:rgba(255,255,255,.86);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;white-space:nowrap;transition:background .15s,color .15s}
+.topnav nav{display:flex;align-items:center;gap:2px;margin:0 auto;flex-wrap:wrap;justify-content:center;min-width:0}
+.nav-item{display:flex;align-items:center;gap:7px;padding:9px 9px;border-radius:0;color:rgba(255,255,255,.86);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;white-space:nowrap;transition:background .15s,color .15s}
 .nav-item svg{width:18px;height:18px;flex:0 0 auto;opacity:.92}
 .nav-item:hover{background:rgba(255,255,255,.09);color:#fff}
 .nav-item.active{background:linear-gradient(180deg,rgba(161,190,149,.30),rgba(161,190,149,.14));color:#fff;box-shadow:inset 0 -3px 0 var(--coral)}
-.nav-pill{background:var(--sage);color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:12px;padding:3px 7px;white-space:nowrap}
+.nav-pill{background:var(--sage);color:var(--green2);font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:0;padding:3px 7px;white-space:nowrap}
 .bottom-nav .nav-pill{display:none}
-.top-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.top-actions{display:flex;align-items:center;gap:7px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;margin-left:auto}
 .top-actions .btn.small{padding:7px 10px;font-size:13px;white-space:nowrap}
+/* Armed clear-confirm text is long: it wraps inside its button, never clips or pushes the bar off-screen */
+#clearBtn.clear-armed,#clearBtnMobile.clear-armed{white-space:normal;text-align:center;line-height:1.35;overflow-wrap:break-word}
+#clearBtn.clear-armed{max-width:min(232px,calc(100vw - 32px))}
+#clearBtnMobile{white-space:normal;max-width:100%;text-align:center;line-height:1.4}
+#clearBtnMobile.clear-armed{max-width:min(340px,100%)}
+#clearBtn,#clearBtnMobile{background:#FFF1E8;color:var(--red);border:1px solid #F6C4B2;box-shadow:none}
+#clearBtn:hover,#clearBtnMobile:hover{background:#FFE3D3;color:var(--red)}
+/* While the long clear-confirm text is armed, page links drop to a centred second row so user + confirm text stay fully visible. */
+.topnav.clear-armed-bar nav{order:3;flex-basis:100%;justify-content:center}
+/* Tablet: still one top navbar — logo + actions on row 1, page links centred on row 2. No sidebar at any width. */
+@media(min-width:861px) and (max-width:1180px){
+ .topnav nav{order:3;flex-basis:100%;justify-content:center}
+ .top-actions{margin-left:auto}
+}
 .top-user{color:#fff;font-weight:800;font-size:13.5px;line-height:1.3;text-align:right;max-width:150px}
 .top-user small{display:block;color:#B9D2AC;font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions .btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
@@ -91,27 +80,27 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .page-head h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;line-height:1.1}
 .page-head p{margin:6px 0 0;color:var(--muted);font-weight:500;font-size:15.5px;max-width:640px;line-height:1.55}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);padding:24px}
 .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
 .hint{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.55}
 
-/* Empty state — original design */
-.empty{border:1.5px dashed #B9C4AE;background:#fff;border-radius:16px;padding:44px 28px;text-align:center}
-.empty .ico{width:56px;height:56px;border-radius:12px;background:var(--greenbg);display:grid;place-items:center;margin:0 auto 16px}
-.empty .ico svg{width:56px;height:56px}
+/* Empty state */
+.empty{border:1.5px dashed #B9C4AE;background:#fff;border-radius:0;padding:44px 28px;text-align:center}
+.empty .ico{width:56px;height:56px;border-radius:0;background:var(--greenbg);display:grid;place-items:center;margin:0 auto 16px}
+.empty .ico svg{width:28px;height:28px}
 .empty h2{margin:0;font-size:24px;letter-spacing:-.02em}
 .empty p{margin:10px auto 20px;color:var(--muted);font-weight:500;line-height:1.6;max-width:480px}
 .flow-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.flow-steps span{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;color:#44403C}
+.flow-steps span{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:8px 14px;font-size:13px;font-weight:700;color:#44403C}
 .flow-steps b{color:var(--green)}
 
 /* Dashboard */
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 17px;font-weight:700;font-size:14.5px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:0;padding:9px 17px;font-weight:700;font-size:14.5px}
 .pill:hover{border-color:var(--green);color:var(--green)}
 .pill[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:0;padding:20px;box-shadow:var(--shadow)}
 .kpi .label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .kpi .value{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
 .kpi .value small{font-size:14px;color:var(--muted);font-weight:600}
@@ -120,7 +109,7 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 .kpi.main .label{color:#B9D2AC}.kpi.main .note{color:#E3EEDD}.kpi.main .value small{color:#B9D2AC}
 .up{color:var(--red)}.down{color:var(--green)}
 .dash-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
-.alert{display:flex;gap:12px;border-radius:12px;padding:18px;font-size:15px;line-height:1.65;font-weight:500}
+.alert{display:flex;gap:12px;border-radius:0;padding:18px;font-size:15px;line-height:1.65;font-weight:500}
 .alert svg{width:25px;height:25px;flex:0 0 auto;margin-top:2px}
 .alert.red{background:var(--redbg);border:1px solid #F6C4B2}.alert.red strong{color:var(--red)}
 .alert.amber{background:var(--amberbg);border:1px solid #F2C49B}.alert.amber strong{color:var(--amber)}
@@ -134,13 +123,13 @@ svg.chart rect.bar{transform-box:fill-box;transform-origin:50% 100%;animation:gr
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
 label{font-weight:700;font-size:14.5px}label .opt{color:var(--muted);font-weight:500}
-input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;width:100%}
+input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{border:1px solid var(--line);border-radius:0;padding:11px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:16px;width:100%}
 input:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(20,83,45,.15)}
 .help{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55}
-.photo-box{border:1.5px dashed #B9C4AE;border-radius:12px;padding:16px;background:var(--bg)}
-.photo-box img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-bottom:12px;background:#fff}
+.photo-box{border:1.5px dashed #B9C4AE;border-radius:0;padding:16px;background:var(--bg)}
+.photo-box img{width:100%;max-height:220px;object-fit:contain;border-radius:0;margin-bottom:12px;background:#fff}
 .photo-box input[type=file]{font-size:14px;max-width:100%}
-.msg{border-radius:12px;padding:13px 15px;font-weight:600;font-size:14.5px;line-height:1.55;margin-top:16px;display:none}
+.msg{border-radius:0;padding:13px 15px;font-weight:600;font-size:14.5px;line-height:1.55;margin-top:16px;display:none}
 .msg.show{display:block}
 .msg.ok{background:var(--greenbg);color:var(--green2);border:1px solid #B9D2AC}
 .msg.err{background:var(--redbg);color:var(--red);border:1px solid #F6C4B2}
@@ -148,17 +137,17 @@ input:focus,select:focus{border-color:var(--green);outline:none;box-shadow:0 0 0
 
 /* Compare */
 .compare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:14px}
-.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:0;padding:22px;box-shadow:var(--shadow)}
 .bcard.selected{border:2px solid var(--green)}
 .bcard h3{margin:0;font-size:19px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bcard .month{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:4px}
 .bcard dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}
 .bcard dt{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .bcard dd{margin:3px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.flag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;border-radius:12px;padding:7px 11px}
+.flag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;border-radius:0;padding:7px 11px}
 .flag.red{background:var(--red);color:#fff}.flag.amber{background:var(--amberbg);color:var(--amber);border:1px solid #F2C49B}
 .flag.green{background:var(--greenbg);color:var(--green2)}
-.league{font-size:12px;font-weight:700;border-radius:12px;padding:5px 9px;background:var(--bg);border:1px solid var(--line);color:#44403C}
+.league{font-size:12px;font-weight:700;border-radius:0;padding:5px 9px;background:var(--bg);border:1px solid var(--line);color:#44403C}
 .league.best{background:var(--greenbg);color:var(--green2);border-color:#B9D2AC}
 .league.worst{background:var(--redbg);color:var(--red);border-color:#F6C4B2}
 .table-wrap{overflow-x:auto}
@@ -166,42 +155,42 @@ table{width:100%;min-width:860px;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px;border-bottom:2px solid var(--line);white-space:nowrap}
 td{padding:12px 10px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
 td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
-.del-btn{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;padding:8px 6px;border-radius:12px}
+.del-btn{background:none;border:0;color:var(--red);font-weight:700;font-size:14px;padding:8px 6px;border-radius:0}
 .del-btn:hover{background:var(--redbg)}
 
 /* Ranking / cause finder / target */
 .rank-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .rank-item:last-child{border-bottom:0}
-.rank-no{width:34px;height:34px;flex:0 0 auto;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:800;display:grid;place-items:center}
+.rank-no{width:34px;height:34px;flex:0 0 auto;border-radius:0;background:var(--bg);border:1px solid var(--line);font-weight:800;display:grid;place-items:center}
 .rank-item:first-child .rank-no{background:var(--green);color:#fff;border-color:var(--green)}
 .culprit .rank-item:first-child .rank-no{background:var(--red);border-color:var(--red)}
 .rank-body{flex:1;min-width:0}.rank-title{font-weight:700;font-size:16px}
 .rank-detail{color:var(--muted);font-weight:500;font-size:13.5px;margin-top:3px;line-height:1.55}
-.rank-bar{height:8px;border-radius:12px;background:#E7E4DA;margin-top:9px;overflow:hidden}
-.rank-bar i{display:block;height:100%;background:var(--green);border-radius:12px;transition:width .4s var(--ease)}
+.rank-bar{height:8px;border-radius:0;background:#E7E4DA;margin-top:9px;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:var(--green);border-radius:0;transition:width .4s var(--ease)}
 .culprit .rank-bar i{background:#C9C4B8}.culprit .rank-item:first-child .rank-bar i{background:var(--red)}
 .rank-amt{text-align:right;flex:0 0 auto}.rank-amt .rs{font-size:20px;font-weight:800;color:var(--green);letter-spacing:-.02em}
 .rank-amt .per{font-size:12px;color:var(--muted);font-weight:600}
 .cause-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-.wkpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.wkpi{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:16px}
 .wkpi .label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .wkpi .value{font-size:32px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
 .wkpi .note{font-size:13px;color:var(--muted);font-weight:500}
-.diagnosis{background:var(--amberbg);border:1px solid #F2C49B;border-radius:12px;padding:17px 18px;font-size:15px;line-height:1.7;font-weight:500}
+.diagnosis{background:var(--amberbg);border:1px solid #F2C49B;border-radius:0;padding:17px 18px;font-size:15px;line-height:1.7;font-weight:500}
 .diagnosis strong{color:var(--amber)}
 .diagnosis.rate{background:var(--bg);border-color:var(--line)}.diagnosis.rate strong{color:var(--ink)}
-.estimate-tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:12px;padding:3px 8px;text-transform:uppercase}
+.estimate-tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:0;padding:3px 8px;text-transform:uppercase}
 .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .presets span{font-weight:700;font-size:14px;color:var(--muted)}
-.preset{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;font-size:13.5px}
+.preset{border:1px solid var(--line);background:#fff;border-radius:0;padding:8px 14px;font-weight:700;font-size:13.5px}
 .preset:hover{border-color:var(--green);color:var(--green);background:var(--greenbg)}
 .app-row{display:grid;grid-template-columns:1.4fr .7fr .55fr .75fr .85fr auto;gap:10px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
 .app-row .field label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .app-row input{padding:9px 10px;font-size:15px}
-.formula{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:12px;padding:15px 17px;font-size:14px;line-height:1.7;font-weight:500;margin-bottom:16px}
+.formula{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:15px 17px;font-size:14px;line-height:1.7;font-weight:500;margin-bottom:16px}
 .formula code{color:var(--green2);font-weight:700;font-size:13px}
-.progress{height:14px;border-radius:12px;background:#E7E4DA;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--sage);border-radius:12px;transition:width .4s var(--ease)}
+.progress{height:14px;border-radius:0;background:#E7E4DA;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--sage);border-radius:0;transition:width .4s var(--ease)}
 .check-item{display:flex;gap:13px;align-items:flex-start;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .check-item:last-child{border-bottom:0}
 .check-item input[type=checkbox]{width:25px;height:25px;flex:0 0 auto;accent-color:var(--green);margin-top:2px;cursor:pointer}
@@ -213,7 +202,7 @@ td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
 .big-save{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:1.1}
 
 /* Appliance cost breakdown — cost per hour / day / month */
-.cost-basis{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.65;font-weight:500;margin:12px 0 4px}
+.cost-basis{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:13px 15px;font-size:14px;line-height:1.65;font-weight:500;margin:12px 0 4px}
 .cost-basis.warn{background:var(--amberbg);border-color:#F2C49B}
 .cost-basis a{color:var(--green);font-weight:800}
 .cost-item{padding:18px 0;border-bottom:1px solid var(--line)}
@@ -223,56 +212,33 @@ td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
 .cost-head .rank-no{margin-top:1px}
 .cost-item.money-eater .rank-no{background:var(--red);border-color:var(--red);color:#fff}
 .cost-title{flex:1;min-width:160px;font-weight:800;font-size:17px;line-height:1.4}
-.eater-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:12px;padding:4px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.eater-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:0;padding:4px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .cost-monthly{text-align:right}
 .cost-monthly .amt{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .cost-item.money-eater .cost-monthly .amt{color:var(--red)}
 .cost-monthly .per{font-size:12px;color:var(--muted);font-weight:700}
 .cost-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.cost-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.cost-stat{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px 12px;min-width:0}
 .cost-item.money-eater .cost-stat{background:#fff}
 .cost-stat .label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .cost-stat .value{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-top:3px;white-space:nowrap}
 .cost-stat .note{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45}
 .cost-share{display:flex;gap:12px;align-items:center;margin-top:13px}
-.cost-bar{flex:1;height:12px;border-radius:12px;background:#E7E4DA;overflow:hidden}
-.cost-bar i{display:block;height:100%;background:var(--sage);border-radius:12px;transition:width .4s var(--ease)}
+.cost-bar{flex:1;height:12px;border-radius:0;background:#E7E4DA;overflow:hidden}
+.cost-bar i{display:block;height:100%;background:var(--sage);border-radius:0;transition:width .4s var(--ease)}
 .cost-item.money-eater .cost-bar i{background:var(--red)}
 .cost-share-label{font-size:13px;font-weight:800;white-space:nowrap}
 .cost-note{color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:12px 0 0}
-.cost-totals{margin-top:16px;background:var(--greenbg);border:1px solid #B9D2AC;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.7;font-weight:500}
+.cost-totals{margin-top:16px;background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:16px 18px;font-size:15px;line-height:1.7;font-weight:500}
 .cost-totals strong{color:var(--green2)}
 .cost-totals .totals-amt{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .cost-totals.over{background:var(--redbg);border-color:#F6C4B2}
 .cost-totals.over strong{color:var(--red)}
 @media(max-width:640px){.cost-stats{grid-template-columns:1fr 1fr}.cost-monthly .amt{font-size:20px}.cost-stat .value{font-size:16px}}
 
-
-/* Quick Jump Cause Finder — hours in, units bar chart out */
-.qc{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:14px}
-.qc h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
-.qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:18px}
-.qc-row{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EFEDE4}
-.qc-row label{font-weight:700;font-size:15px}
-.qc-row .watt{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:2px}
-.qc-row input{border-radius:10px;text-align:center;padding:10px 8px}
-.qc-rate{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.qc-rate input{width:130px;border-radius:10px;text-align:center}
-.qc-chart{margin-top:22px;display:grid;gap:12px}
-.qc-bar-row{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;font-size:14px;font-weight:700}
-.qc-track{height:20px;background:#EFEDE4;border-radius:6px;overflow:hidden}
-.qc-track i{display:block;height:100%;background:var(--sage);border-radius:6px;transition:width .45s var(--ease)}
-.qc-bar-row.top .qc-track i{background:#C0392B}
-.qc-bar-row .units{text-align:right;font-variant-numeric:tabular-nums}
-.mujrim{display:inline-block;background:#C0392B;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.qc-summary{margin-top:20px;background:var(--greenbg);border-radius:10px;padding:16px 18px;font-size:15.5px;line-height:1.65;font-weight:600}
-.qc-summary strong{color:var(--green2)}
-.qc-empty{margin-top:20px;color:var(--muted);font-weight:500;line-height:1.6}
-@media(max-width:760px){.qc{padding:20px}.qc-grid{grid-template-columns:1fr}.qc-bar-row{grid-template-columns:104px 1fr 78px;font-size:13px}}
-
 /* Urdu */
-.urdu-card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:30px}
-.urdu-text{text-align:left;font-size:clamp(17px,2.6vw,20px);line-height:1.75;font-weight:600}
+.urdu-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);padding:30px}
+.urdu-text{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(18px,3vw,22px);line-height:2.4;font-weight:600}
 .urdu-text p{margin:0 0 6px}.urdu-text .num{color:var(--green);font-weight:700}
 .urdu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .urdu-audio{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
@@ -286,24 +252,24 @@ td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
 .btn.urdu-stop{flex:1 1 130px;min-height:62px;padding:14px 20px;font-size:17px;font-weight:800;background:var(--red)}
 .btn.urdu-stop:hover{background:#93330F}
 footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.65}
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:80;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:0;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:80;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .bottom-nav{display:none}.mobile-only{display:none!important}
 /* Unique features */
-.unique-tag{display:inline-block;background:var(--yellow);color:#1C1917;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:12px;padding:3px 8px;text-transform:uppercase;vertical-align:2px;margin-left:8px}
+.unique-tag{display:inline-block;background:var(--yellow);color:#1C1917;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:0;padding:3px 8px;text-transform:uppercase;vertical-align:2px;margin-left:8px}
 .budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.budget-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.budget-stat{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:16px}
 .budget-stat .label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .budget-stat .value{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
 .budget-form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:6px}
 .budget-form .field{flex:1;min-width:200px}
-.status-pill{display:inline-block;font-weight:800;font-size:14px;border-radius:12px;padding:8px 14px;margin-top:14px}
+.status-pill{display:inline-block;font-weight:800;font-size:14px;border-radius:0;padding:8px 14px;margin-top:14px}
 .status-pill.ok{background:var(--greenbg);color:var(--green2);border:1px solid #B9D2AC}
 .status-pill.over{background:var(--redbg);color:var(--red);border:1px solid #F6C4B2}
 .ghost-steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:ghost;display:grid;gap:10px}
 .ghost-steps li{counter-increment:ghost;display:flex;gap:12px;align-items:flex-start;font-weight:500;line-height:1.6;font-size:15px}
-.ghost-steps li::before{content:counter(ghost);width:28px;height:28px;flex:0 0 auto;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
-.safety-note{background:var(--redbg);border:1px solid #F6C4B2;color:var(--red);border-radius:12px;padding:13px 15px;font-weight:700;line-height:1.6;margin-top:16px;font-size:14.5px}
+.ghost-steps li::before{content:counter(ghost);width:28px;height:28px;flex:0 0 auto;border-radius:0;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.safety-note{background:var(--redbg);border:1px solid #F6C4B2;color:var(--red);border-radius:0;padding:13px 15px;font-weight:700;line-height:1.6;margin-top:16px;font-size:14.5px}
 .sim-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
 .sim-row:last-of-type{border-bottom:0}
 .sim-row label{font-size:15.5px}
@@ -315,22 +281,22 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 @media(max-width:640px){.budget-grid,.sim-out{grid-template-columns:1fr}}
 
 /* Bill-photo verification guard */
-.verify-badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;border-radius:12px;padding:7px 11px;line-height:1.35;text-align:left}
+.verify-badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;border-radius:0;padding:7px 11px;line-height:1.35;text-align:left}
 .verify-badge svg{width:16px;height:16px;flex:0 0 auto}
 .verify-badge.mismatch{background:var(--red);color:#fff;border:1px solid var(--red)}
 .verify-badge.verified{background:var(--greenbg);color:var(--green2);border:1px solid #B9D2AC}
 .verify-badge.manual{background:var(--bg);color:#44403C;border:1px solid var(--line)}
-.verify-panel{border-radius:12px;padding:16px 18px;margin-top:16px;font-size:14.5px;line-height:1.6;font-weight:500}
+.verify-panel{border-radius:0;padding:16px 18px;margin-top:16px;font-size:14.5px;line-height:1.6;font-weight:500}
 .verify-panel.mismatch{background:var(--redbg);border:2px solid var(--red)}
 .verify-panel.verified{background:var(--greenbg);border:1px solid #B9D2AC}
 .verify-panel.manual{background:var(--bg);border:1px solid var(--line)}
 .verify-panel h4{margin:0 0 8px;font-size:15.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .verify-panel.mismatch h4{color:var(--red)}.verify-panel.verified h4{color:var(--green2)}
 .diff-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-.diff-list li{background:#fff;border:1px solid #F6C4B2;border-radius:12px;padding:9px 12px;font-weight:600}
+.diff-list li{background:#fff;border:1px solid #F6C4B2;border-radius:0;padding:9px 12px;font-weight:600}
 .diff-list li strong{color:var(--red)}
 .verify-breakdown{margin-top:10px;font-weight:700}
-.confirm-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--red);border-radius:12px;padding:14px 16px;margin-top:14px;cursor:pointer;font-weight:700;line-height:1.55}
+.confirm-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--red);border-radius:0;padding:14px 16px;margin-top:14px;cursor:pointer;font-weight:700;line-height:1.55}
 .confirm-row input[type=checkbox]{width:25px;height:25px;flex:0 0 auto;accent-color:var(--red);margin-top:1px;cursor:pointer}
 .dash-verify{margin-bottom:14px}
 .dash-verify .verify-panel{margin-top:0}
@@ -377,7 +343,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 .auth-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;grid-template-columns:55% 45%;overflow-y:auto}
 .auth-hero{background:linear-gradient(160deg,#14532D 0%,#0E3D20 55%,#0A2E18 100%);color:#fff;padding:44px 52px 28px;display:flex;flex-direction:column;min-height:100%}
 .auth-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:-.02em;color:#fff}
-.auth-brand .mark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);border:1.5px solid rgba(161,190,149,.65);display:grid;place-items:center;flex:0 0 auto}
+.auth-brand .mark{width:44px;height:44px;background:rgba(255,255,255,.08);border:1.5px solid rgba(161,190,149,.65);display:grid;place-items:center;flex:0 0 auto}
 .auth-brand .mark svg{width:24px;height:24px}
 .auth-brand small{display:block;font-size:12.5px;color:#B9D2AC;font-weight:600;letter-spacing:0;margin-top:2px}
 .auth-headline{margin:30px 0 0;font-size:clamp(38px,4.2vw,56px);line-height:1.12;letter-spacing:-.03em;font-weight:800;max-width:600px}
@@ -385,32 +351,42 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 .auth-sub{margin:16px 0 0;font-size:16.5px;line-height:1.65;color:#DCE8D2;font-weight:500;max-width:520px}
 .auth-features{margin-top:26px;display:grid;gap:16px;max-width:540px}
 .auth-feature{display:flex;gap:15px;align-items:flex-start}
-.auth-feature .fico{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;background:rgba(161,190,149,.22);border:1.5px solid rgba(161,190,149,.55)}
+.auth-feature .fico{width:46px;height:46px;flex:0 0 auto;display:grid;place-items:center;background:rgba(161,190,149,.22);border:1.5px solid rgba(161,190,149,.55)}
 .auth-feature .fico.coral{background:rgba(249,136,102,.20);border-color:rgba(249,136,102,.65)}
 .auth-feature .fico svg{width:24px;height:24px}
 .auth-feature h3{margin:1px 0 3px;font-size:16.5px;letter-spacing:-.01em}
 .auth-feature p{margin:0;font-size:14px;line-height:1.6;color:#C4D8B8;font-weight:500}
 .auth-hero-spacer{flex:1;min-height:24px}
-.auth-buddy-space{min-height:302px}
+.auth-buddy-space{min-height:218px}
 .auth-panel{display:grid;place-items:center;padding:36px 32px;background:var(--bg)}
-.auth-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 4px rgba(28,25,23,.05),0 24px 48px -20px rgba(20,83,45,.22);width:min(460px,100%);padding:34px 32px 28px}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);width:min(460px,100%);padding:32px 30px 26px}
 .auth-welcome{margin:0;font-size:28px;letter-spacing:-.025em;line-height:1.15}
 .auth-welcome-sub{margin:7px 0 0;color:var(--muted);font-weight:500;font-size:14.5px;line-height:1.55}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:22px 0 18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
-.auth-tab{background:transparent;border:0;border-radius:10px;padding:11px;font-weight:800;font-size:15px;color:var(--muted);transition:background .16s var(--ease),color .16s var(--ease)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 18px;border:1px solid var(--line)}
+.auth-tab{background:#fff;border:0;border-radius:0;padding:12px;font-weight:800;font-size:15px;color:var(--muted)}
 .auth-tab[aria-selected="true"]{background:var(--green);color:#fff}
 .auth-form{display:grid;gap:14px}
 .auth-form .btn{width:100%;padding:13px 20px;font-size:16px}
-.demo-box{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:12px;padding:15px 16px;margin-top:18px;line-height:1.65}
+.demo-box{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:15px 16px;margin-top:18px;line-height:1.65}
 .demo-box strong{color:var(--green2)}
 .demo-box code{font-weight:800;color:var(--green2);font-size:14px}
 .demo-box .btn{width:100%;margin-top:11px}
 .auth-note{color:var(--muted);font-size:13px;font-weight:600;line-height:1.6;margin:16px 0 0;text-align:center}
 .auth-msg{margin-top:0}
 @media(min-width:861px){
- /* Buddy lives on the forest panel while signing in */
- body.buddy-auth .buddy-wrap{right:auto;left:44px;bottom:24px}
+ /* Buddy lives on the forest panel while signing in: bubble beside him, so the big mascot never covers the hero text */
+ body.buddy-auth .buddy-wrap{right:auto;left:40px;bottom:22px;flex-direction:row;align-items:flex-end;gap:12px}
+ body.buddy-auth .buddy-bubble{width:min(320px,calc(100vw - 28px))}
 }
+@media(min-width:861px) and (max-width:1100px){
+ body.buddy-auth .buddy-wrap{left:22px;gap:8px}
+ body.buddy-auth .buddy-bubble{width:min(272px,calc(100vw - 28px));padding:28px 33px 24px}
+ body.buddy-auth .buddy-btn{width:138px;height:138px;min-height:138px}
+}
+/* On the sign-in screen the cloud tail points sideways, toward Buddy's head */
+body.buddy-auth .tail-1{right:-15px;bottom:66px}
+body.buddy-auth .tail-2{right:-27px;bottom:53px}
+body.buddy-auth .tail-3{right:-36px;bottom:44px}
 @media(max-width:860px){
  .auth-screen{display:block}
  .auth-hero{min-height:0;padding:10px 20px 10px}
@@ -420,7 +396,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  .auth-brand small{display:none}
  .auth-headline{margin-top:7px;font-size:19px;line-height:1.28;max-width:none}
  .auth-sub,.auth-features,.auth-hero-spacer,.auth-buddy-space{display:none}
- .auth-panel{padding:12px 14px 190px}
+ .auth-panel{padding:12px 14px 222px}
  .auth-card{padding:16px 18px 14px;margin:0 auto}
  .auth-welcome{font-size:21px}
  .auth-welcome-sub{display:none}
@@ -428,15 +404,15 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  .auth-form{gap:9px}
  .demo-box{margin-top:11px;padding:10px 13px;font-size:14px;line-height:1.55}
  .auth-note{margin-top:8px;font-size:12px}
- body.buddy-auth .buddy-bubble{width:min(240px,calc(100vw - 20px));padding:21px 25px 19px}
- body.buddy-auth .buddy-btn{width:62px;height:62px;min-height:62px}
+ body.buddy-auth .buddy-bubble{width:min(232px,calc(100vw - 122px));max-width:calc(100vw - 122px);padding:21px 25px 19px;overflow:visible;max-height:none}
+ body.buddy-auth .buddy-btn{width:84px;height:84px;min-height:84px}
 }
 
 /* Guided tour highlight — Buddy points at the real thing on the page */
 .guide-highlight{outline:3px solid var(--coral)!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(249,136,102,.28)!important;animation:guidePulse 1.15s ease-in-out infinite}
 @keyframes guidePulse{0%,100%{outline-color:#F98866;box-shadow:0 0 0 4px rgba(249,136,102,.38)}50%{outline-color:#B3401E;box-shadow:0 0 0 10px rgba(249,136,102,.14)}}
 
-@media(max-width:1560px){.brand small{display:none}.top-user small{display:none}}
+@media(max-width:1560px){.brand small{display:none}.top-user small{display:none}.top-user{max-width:112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:1240px){.top-user{display:none}.nav-item{padding:9px 7px;font-size:13.5px}}
 @media(max-width:1020px){.kpis{grid-template-columns:1fr 1fr}.dash-grid,.two-col{grid-template-columns:1fr}}
 @media(max-width:860px){
@@ -450,7 +426,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  .page-wrap{padding:22px 16px 110px}footer{padding:0 16px 110px}
  .mobile-only{display:inline-flex!important}
  .bottom-nav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:6px 4px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
- .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#6B6560;font-size:10.5px;font-weight:700;padding:7px 2px;border-radius:12px;min-height:52px;justify-content:center}
+ .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#6B6560;font-size:10.5px;font-weight:700;padding:7px 2px;border-radius:0;min-height:52px;justify-content:center}
  .bottom-nav a svg{width:21px;height:21px}
  .bottom-nav a.active{color:var(--green);background:var(--greenbg)}
  .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -458,20 +434,16 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 @media(max-width:640px){
  .form-grid{grid-template-columns:1fr}.cause-kpis{grid-template-columns:1fr}
  .app-row{grid-template-columns:1fr 1fr 1fr}.app-row .field:first-child{grid-column:1/-1}
- .card{padding:18px}.urdu-card{padding:20px}
+ .card{padding:18px}.urdu-card{padding:20px}.empty{padding:32px 18px}
  table{min-width:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
- tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+ tr{border:1px solid var(--line);border-radius:0;padding:10px 14px;margin-bottom:10px}
  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px;text-align:right;white-space:normal}
  td::before{content:attr(data-label);font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);text-align:left;padding-top:3px}
  .rank-amt .rs{font-size:16px}
 }
 
 
-/* Sample data / Urdu hero / solar */
-.sample-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px dashed #B9C4AE;background:#fff;padding:12px 16px;margin-bottom:12px;font-weight:600;line-height:1.55}
-.sample-bar.active{border:2px solid var(--amber);background:var(--amberbg)}
-.sample-bar .spacer{flex:1}
-.sample-tag{display:inline-block;background:var(--amber);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;vertical-align:2px}
+/* Urdu hero / solar */
 .urdu-hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--green);color:#fff;padding:16px 20px;margin-bottom:12px}
 .urdu-hero h2{margin:0;font-size:clamp(21px,3vw,27px);letter-spacing:-.02em}
 .urdu-hero p{margin:5px 0 0;color:#E3EEDD;font-weight:500;line-height:1.55;max-width:560px}
@@ -484,7 +456,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 .solar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
 .solar-out{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:1020px){.solar-grid,.solar-out{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.solar-grid,.solar-out{grid-template-columns:1fr}.urdu-hero{padding:14px 16px}.urdu-hero h2{font-size:20px}.urdu-hero p{font-size:14px}.urdu-hero .hero-actions{margin-left:0;width:100%}.urdu-hero .hero-actions .btn{flex:1;padding:10px 12px;font-size:15px}.urdu-hero .btn.urdu-listen{flex:1.5;min-height:54px}.sample-bar .btn{width:100%}}
+@media(max-width:640px){.solar-grid,.solar-out{grid-template-columns:1fr}.urdu-hero{padding:14px 16px}.urdu-hero h2{font-size:20px}.urdu-hero p{font-size:14px}.urdu-hero .hero-actions{margin-left:0;width:100%}.urdu-hero .hero-actions .btn{flex:1;padding:10px 12px;font-size:15px}.urdu-hero .btn.urdu-listen{flex:1.5;min-height:54px}}
 
 
 /* ---- Visual polish: designed, not boxy (square corners; cloud bubble is the exception) ---- */
@@ -530,10 +502,8 @@ body{background-color:#F3F1E9;background-image:radial-gradient(rgba(20,83,45,.05
 .urdu-hero{background:linear-gradient(120deg,#14532D,#0A2E18);box-shadow:0 18px 36px -20px rgba(14,61,32,.6)}
 input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{background:#FCFBF7;border-color:#D8D3C2}
 input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 0 0 4px rgba(161,190,149,.45),inset 4px 0 0 var(--coral)}
-.empty .ico{width:84px;height:84px;background:transparent}
-.empty .ico svg{width:84px;height:84px}
-.sample-bar{box-shadow:inset 5px 0 0 #D9A441}
-.sample-bar.active{box-shadow:inset 5px 0 0 var(--amber)}
+.empty{border:1.5px solid #B9C4AE;background:linear-gradient(160deg,#FFFFFF,#EDF3E9);box-shadow:inset 0 5px 0 var(--sage),0 16px 34px -22px rgba(14,61,32,.45)}
+.flow-steps span{background:#fff;border-color:#B9C4AE;box-shadow:0 6px 14px -10px rgba(14,61,32,.5)}
 /* Urdu letter card */
 .urdu-card{padding:0;overflow:hidden;border-color:#DDD9C9;box-shadow:inset 0 5px 0 var(--coral),0 20px 40px -24px rgba(28,25,23,.45)}
 .urdu-letter-head{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#14532D,#0A2E18);color:#F6F7F4;padding:16px 22px}
@@ -541,7 +511,7 @@ input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 
 .urdu-letter-head h3{margin:0;font-size:17px;letter-spacing:-.01em}
 .urdu-letter-head p{margin:2px 0 0;color:#C4D8B8;font-size:13px;font-weight:600}
 .urdu-letter-head .letter-chip{margin-left:auto;background:rgba(249,136,102,.25);border:1px solid rgba(249,136,102,.7);color:#FFE3D3;font-size:11.5px;font-weight:800;padding:6px 10px;white-space:nowrap}
-.urdu-text{padding:26px 30px 10px;background-color:#FFFBF1;font-size:clamp(17px,2.6vw,20px)}
+.urdu-text{padding:26px 30px 10px;background-color:#FFFBF1;background-image:repeating-linear-gradient(180deg,transparent 0 52px,rgba(161,190,149,.20) 52px 53px);font-size:clamp(20px,3vw,24px)}
 .urdu-audio{margin-top:0;border-top:1px solid #E7DFC8;padding:20px 24px 24px;background:#FFFBF1}
 .urdu-side{box-shadow:inset 5px 0 0 var(--coral),0 14px 30px -20px rgba(28,25,23,.35)}
 .urdu-actions .btn svg{width:20px;height:20px;flex:0 0 auto}
@@ -555,41 +525,38 @@ input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 
 }
 
 /* ---- Buddy mascot (inline SVG, no external assets) ---- */
-.buddy-wrap{position:fixed;right:18px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
-/* Cloud speech bubble — the one rounded exception; every other UI corner stays square */
-.buddy-bubble{pointer-events:auto;width:min(344px,calc(100vw - 28px));background:transparent;border:0;box-shadow:none;padding:34px 40px 30px;position:relative;z-index:2}
+.buddy-wrap{position:fixed;right:18px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:110;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none;max-width:calc(100vw - 20px)}
+/* Cloud speech bubble — the one rounded exception; every other UI corner stays square.
+   Width is capped to the viewport and text wraps inside the cloud padding, so no line ever clips left or right. */
+.buddy-bubble{pointer-events:auto;width:min(344px,calc(100vw - 28px));max-width:calc(100vw - 28px);background:transparent;border:0;box-shadow:none;padding:34px 40px 30px;position:relative;z-index:2}
 .buddy-cloud-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 16px 24px rgba(14,61,32,.30));pointer-events:none}
 .buddy-cloud-shape{fill:#fff;stroke:var(--green);stroke-width:3.5}
 .buddy-wrap[data-mood="angry"] .buddy-cloud-shape{stroke:var(--red)}
 .buddy-cloud-tail{position:absolute;z-index:1;background:#fff;border:2.5px solid var(--green);border-radius:50%!important;pointer-events:none}
 .buddy-wrap[data-mood="angry"] .buddy-cloud-tail{border-color:var(--red)}
-.tail-1{width:20px;height:20px;right:56px;bottom:-13px}
-.tail-2{width:13px;height:13px;right:42px;bottom:-27px}
-.tail-3{width:8px;height:8px;right:33px;bottom:-37px}
-.buddy-bubble-inner{position:relative;z-index:2}
-.buddy-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tail-1{width:22px;height:22px;right:74px;bottom:-14px}
+.tail-2{width:15px;height:15px;right:63px;bottom:-30px}
+.tail-3{width:9px;height:9px;right:55px;bottom:-41px}
+.buddy-bubble-inner{position:relative;z-index:2;min-width:0;max-width:100%}
+.buddy-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;min-width:0}
 .buddy-name{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .buddy-wrap[data-mood="angry"] .buddy-name{color:var(--red)}
-.buddy-step{font-size:11.5px;font-weight:700;color:var(--muted)}
+.buddy-step{font-size:11.5px;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:break-word}
 .buddy-close{margin-left:auto;background:none;border:0;color:var(--muted);font-weight:800;font-size:15px;line-height:1;padding:4px 2px;min-height:28px;min-width:28px}
 .buddy-close:hover{color:var(--red)}
-.buddy-voice{display:flex;gap:6px;margin-top:10px}
-.buddy-voice button{border:1.5px solid var(--sage);background:var(--greenbg);color:var(--green2);font-weight:800;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:10px}
-.buddy-voice button[aria-pressed="true"]{background:var(--green);color:#fff}
-.buddy-wrap.speaking .buddy-btn{filter:drop-shadow(0 0 16px rgba(249,136,102,.8))}
-.buddy-title{margin:2px 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--green2);line-height:1.3}
-.buddy-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+.buddy-title{margin:2px 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--green2);line-height:1.3;max-width:100%;overflow-wrap:break-word}
+.buddy-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink);max-width:100%;overflow-wrap:break-word}
 .buddy-progress{display:flex;gap:5px;margin-top:11px}
 .guide-square{width:24px;height:24px;min-height:24px;padding:0;border:1.5px solid #B9C4AE;background:#fff;color:var(--muted);font-size:11.5px;font-weight:800}
 .guide-square.done{background:var(--sage);border-color:var(--sage);color:var(--green2)}
 .guide-square.now{background:var(--coral);border-color:var(--coral);color:#fff}
 .guide-square:hover{border-color:var(--green);color:var(--green2)}
 .guide-square.now:hover{color:#fff}
-.buddy-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
-.buddy-actions .btn{min-height:38px;padding:8px 13px;font-size:13.5px}
+.buddy-actions{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap;min-width:0}
+.buddy-actions .btn{min-height:38px;padding:8px 13px;font-size:13.5px;max-width:100%;white-space:normal;text-align:center;line-height:1.35}
 .buddy-actions .btn[disabled]{opacity:.4;cursor:default}
-.buddy-btn{pointer-events:auto;background:none;border:0;padding:0;width:104px;height:104px;min-height:104px;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(14,61,32,.35))}
-body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
+.buddy-btn{pointer-events:auto;background:none;border:0;padding:0;width:140px;height:140px;min-height:140px;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(14,61,32,.35))}
+body.buddy-auth .buddy-btn{width:164px;height:164px;min-height:164px}
 .buddy-glow{fill:#FFD23F;opacity:.30;transition:opacity .2s}
 .buddy-wrap[data-mood="happy"] .buddy-glow,.buddy-wrap.celebrating .buddy-glow{opacity:.55}
 .buddy-wrap[data-mood="worried"] .buddy-glow{opacity:.12}
@@ -640,267 +607,24 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
 @keyframes buddySparkle{from{transform:scale(.65) rotate(0deg)}to{transform:scale(1.15) rotate(18deg)}}
 @media(max-width:860px){
  body.buddy-auth .bottom-nav,body.buddy-auth .topnav{display:none!important}
- body.buddy-auth .buddy-wrap{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.buddy-auth .buddy-wrap{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex-direction:row;align-items:flex-end;gap:8px}
  .buddy-wrap{right:10px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
- .buddy-btn{width:76px;height:76px;min-height:76px}
- .buddy-wrap.guiding .buddy-btn{width:68px;height:68px;min-height:68px}
- .buddy-bubble{width:min(296px,calc(100vw - 20px));padding:29px 33px 25px;max-height:calc(100dvh - 190px);overflow-y:auto}
+ .buddy-btn{width:96px;height:96px;min-height:96px}
+ .buddy-wrap.guiding .buddy-btn{width:88px;height:88px;min-height:88px}
+ .buddy-bubble{width:min(296px,calc(100vw - 20px));max-width:calc(100vw - 20px);padding:29px 33px 25px;max-height:calc(100dvh - 190px);overflow-y:auto}
  .buddy-title{font-size:15.5px}
  .buddy-text{font-size:13.5px;line-height:1.5}
  .buddy-actions{gap:6px;margin-top:9px}
  .buddy-actions .btn{min-height:36px;padding:7px 10px;font-size:13px}
  .buddy-progress{margin-top:9px}
  .guide-square{width:21px;height:21px;min-height:21px}
- .tail-1{width:17px;height:17px;right:44px;bottom:-11px}
- .tail-2{width:11px;height:11px;right:33px;bottom:-23px}
- .tail-3{width:7px;height:7px;right:26px;bottom:-32px}
+ .tail-1{width:19px;height:19px;right:56px;bottom:-12px}
+ .tail-2{width:13px;height:13px;right:47px;bottom:-26px}
+ .tail-3{width:8px;height:8px;right:41px;bottom:-36px}
 }
 @media(prefers-reduced-motion:reduce){.buddy-bob,.buddy-cape,.buddy-fist,.buddy-wrap[data-mood="angry"] .buddy-btn,.buddy-wrap[data-mood="happy"] .buddy-btn,.buddy-wrap.guiding .buddy-arm,.buddy-wrap.celebrating .buddy-sparkle{animation:none!important}.buddy-wrap.guiding .buddy-arm{transform:rotate(0)}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-.guest-row{margin-top:18px;text-align:center}
-.guest-row .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
-.guest-row .or::before,.guest-row .or::after{content:"";flex:1;height:1px;background:var(--line)}
-.guest-row .btn{width:100%;padding:13px 20px;font-size:16px}
-.guest-note{color:var(--muted);font-size:13px;font-weight:500;margin:10px 0 0;line-height:1.55}
-
-/* ---- Compact Buddy: small mascot, small bubble, skills menu ---- */
-.buddy-btn{width:62px!important;height:62px!important;min-height:62px!important}
-body.buddy-auth .buddy-btn{width:76px!important;height:76px!important;min-height:76px!important}
-.buddy-bubble{width:min(272px,calc(100vw - 24px))!important;padding:24px 28px 20px!important}
-.buddy-text{font-size:13.5px!important}
-.buddy-title{font-size:15px!important}
-@media(max-width:860px){
- .buddy-btn{width:54px!important;height:54px!important;min-height:54px!important}
- body.buddy-auth .buddy-btn{width:56px!important;height:56px!important;min-height:56px!important}
- .buddy-bubble{width:min(248px,calc(100vw - 20px))!important;padding:20px 24px 16px!important}
-}
-.buddy-skills{display:grid;gap:5px;margin-top:9px}
-.buddy-skills[hidden]{display:none}
-.buddy-skills .sk-head{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.buddy-skills button{text-align:left;border:0;background:#F1F3EC;color:var(--ink);font-weight:700;font-size:12.5px;padding:7px 10px;min-height:34px;border-radius:10px}
-.buddy-skills button:hover{background:var(--greenbg);color:var(--green2)}
-
-/* ---- declutter pass: breathing room, bigger type, bubble off content ---- */
-.page-wrap{max-width:1180px;padding:36px 36px 150px}
-.page-head{padding:34px 36px 30px;margin-bottom:28px;border-radius:20px}
-.page-head h1{font-size:clamp(34px,4.5vw,46px)}
-.page-head p{font-size:16.5px;line-height:1.65;margin-top:10px}
-.card{padding:30px;border-radius:18px}
-.dash-grid{gap:24px}
-.kpis{gap:18px}
-.urdu-hero{padding:24px 28px;margin-bottom:24px;border-radius:18px;gap:18px}
-.urdu-hero h2{font-size:clamp(24px,3vw,30px)}
-.urdu-hero p{font-size:15.5px;line-height:1.65}
-.page .card+.card,.page section+section{margin-top:24px}
-body{font-size:16px;line-height:1.6}
-.buddy-bubble{width:min(272px,calc(100vw - 24px));padding:24px 28px 20px}
-.buddy-text{font-size:13.5px;line-height:1.55}
-.buddy-title{font-size:15.5px}
-@media(max-width:640px){
- .page-wrap{padding:22px 18px 170px}
- .page-head{padding:26px 22px 22px;margin-bottom:22px}
- .card{padding:22px}
- .dash-grid{gap:18px}
- .urdu-hero{padding:20px}
-}
-
-/* ---- Mascot v2: round blue robot, white bubble, Mascot Studio ---- */
-:root{--buddy-skin:#35B6E9;--buddy-skin2:#1B8FC7;--buddy-accent:#14532D}
-.buddy-bubble{background:#fff!important;border:2.5px solid #1FA855!important;border-radius:18px!important;box-shadow:0 14px 30px -10px rgba(14,61,32,.35)!important;padding:14px 16px 13px!important;width:min(288px,calc(100vw - 24px))!important}
-.buddy-wrap[data-mood="angry"] .buddy-bubble{border-color:var(--red)!important}
-.buddy-bubble::after{content:"";position:absolute;right:34px;bottom:-9px;width:15px;height:15px;background:#fff;border-right:2.5px solid #1FA855;border-bottom:2.5px solid #1FA855;transform:rotate(45deg);border-bottom-right-radius:4px}
-.buddy-wrap[data-mood="angry"] .buddy-bubble::after{border-color:var(--red)}
-.buddy-cloud-bg,.buddy-cloud-tail{display:none!important}
-.buddy-btn{width:66px!important;height:66px!important;min-height:66px!important;filter:drop-shadow(0 8px 14px rgba(14,61,32,.30))}
-body.buddy-auth .buddy-btn{width:72px!important;height:72px!important;min-height:72px!important}
-.buddy-skin-stop1{stop-color:var(--buddy-skin)}
-.buddy-skin-stop2{stop-color:var(--buddy-skin2)}
-.buddy-face{stroke:rgba(10,40,60,.18);stroke-width:2}
-.buddy-wrap[data-mood="angry"] .buddy-face{stroke:var(--red);stroke-width:3}
-.acc{display:none}
-.buddy-wrap[data-accessory="headset"] .acc-headset,.buddy-wrap[data-accessory="auto"] .acc-headset{display:block}
-.buddy-wrap[data-accessory="auto"] .acc-badge{display:block}
-.buddy-wrap[data-accessory="glasses"] .acc-glasses{display:block}
-.buddy-wrap[data-accessory="star"] .acc-star{display:block}
-.buddy-wrap[data-accessory="crown"] .acc-crown{display:block}
-.buddy-wrap[data-accessory="tophat"] .acc-tophat{display:block}
-.buddy-visor{display:none}
-.buddy-wrap[data-reaction="privacy"] .buddy-visor{display:block}
-.buddy-wrap[data-reaction="wink"] .eye-r{transform:scaleY(.08)}
-.buddy-wave-arm{opacity:0;transform:rotate(24deg);transform-box:fill-box;transform-origin:88% 92%;transition:opacity .2s var(--ease),transform .25s var(--ease)}
-.buddy-wrap[data-reaction="hi"] .buddy-wave-arm,.buddy-wrap.guiding .buddy-wave-arm{opacity:1;animation:buddyWave 1s ease-in-out infinite}
-.buddy-confetti{opacity:0}
-.buddy-wrap[data-reaction="confetti"] .buddy-confetti,.buddy-wrap.celebrating .buddy-confetti{opacity:1}
-.buddy-confetti .cf{transform-box:fill-box;transform-origin:center;animation:buddyConfetti .9s ease-in infinite alternate}
-.buddy-confetti .cf2{animation-delay:.15s}.buddy-confetti .cf3{animation-delay:.3s}.buddy-confetti .cf4{animation-delay:.45s}.buddy-confetti .cf5{animation-delay:.6s}
-@keyframes buddyConfetti{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-7px) rotate(40deg)}}
-.buddy-wrap[data-reaction="hi"] .buddy-btn,.buddy-wrap[data-reaction="confetti"] .buddy-btn{animation:buddyHop .5s var(--ease) 3}
-.buddy-wrap[data-reaction="angry"] .buddy-btn{animation:buddyShake .45s ease-in-out 3}
-.buddy-gear{pointer-events:auto;position:absolute;right:74px;bottom:2px;width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #fff;background:var(--green);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(14,61,32,.35);z-index:3}
-.buddy-gear:hover{background:var(--green2)}
-body.buddy-auth .buddy-gear{right:80px}
-@media(max-width:860px){.buddy-btn{width:58px!important;height:58px!important;min-height:58px!important}body.buddy-auth .buddy-btn{width:60px!important;height:60px!important;min-height:60px!important}.buddy-gear{right:64px}body.buddy-auth .buddy-gear{right:66px}.buddy-bubble{width:min(264px,calc(100vw - 20px))!important}}
-/* Mascot Studio panel */
-.buddy-studio{pointer-events:auto;width:min(308px,calc(100vw - 20px));max-height:calc(100dvh - 150px);overflow-y:auto;background:#0B3D24;color:#EAF5EC;border-radius:22px;padding:18px 18px 16px;box-shadow:0 22px 44px -12px rgba(6,40,22,.55);position:relative;z-index:4}
-.buddy-studio[hidden]{display:none}
-.studio-head{display:flex;align-items:flex-start;gap:10px}
-.studio-title{font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
-.studio-sub{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7BD88F;margin-top:2px}
-.studio-close{margin-left:auto;background:rgba(255,255,255,.10);border:0;color:#fff;width:32px;height:32px;min-height:32px;border-radius:50%;font-weight:800;font-size:14px}
-.studio-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#BFE3C8;margin:16px 0 8px}
-.studio-name{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;color:#fff;padding:10px 12px;font:inherit;font-weight:700;min-height:44px}
-.studio-name:focus{outline:2px solid #2ECC71;outline-offset:1px}
-.studio-swatches{display:flex;gap:9px;flex-wrap:wrap}
-.studio-swatch{width:40px;height:40px;min-height:40px;border-radius:12px;border:2.5px solid transparent;padding:0;position:relative}
-.studio-swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px #0B3D24,0 0 0 4px #2ECC71}
-.studio-swatch[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.studio-chips{display:flex;flex-wrap:wrap;gap:7px}
-.studio-chip{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.30);color:#EAF5EC;font-weight:700;font-size:13px;padding:8px 12px;min-height:38px;border-radius:12px}
-.studio-chip[aria-pressed="true"]{background:#14532D;border-color:#2ECC71;color:#fff}
-.studio-save{width:100%;margin-top:18px;background:#22C55E;border:0;color:#fff;font-weight:800;font-size:15px;padding:13px;min-height:48px;border-radius:14px}
-.studio-save:hover{background:#1FA855}
-.studio-status{min-height:18px;font-size:12.5px;font-weight:700;color:#A7E8B8;margin-top:9px;text-align:center}
-
-/* ===== Figma design system (Bijli Buddy — CodeStorm UI) ===== */
-:root{
- --green:#067647;--green2:#092F23;--greenbg:#E8F5EB;--ink:#13251D;--muted:#5F7268;
- --bg:#F7F7F0;--card:#fff;--line:#E3E8E0;--red:#C0392B;--redbg:#FFF0ED;
- --amber:#B54708;--amberbg:#FFFAEB;--sage:#CDE8D5;--coral:#F98866;--yellow:#F98866;
- --shadow:none;
-}
-body{background:#F7F7F0;background-image:none;font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:1.55;color:#13251D}
-.page-wrap{max-width:1180px;padding:28px 32px 150px}
-.page-head{background:none!important;box-shadow:none!important;color:#13251D;padding:0!important;margin:0 0 20px;border-radius:0;overflow:visible;align-items:flex-end}
-.page-head::before{content:attr(data-eyebrow);position:static;display:block;width:100%;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#067647;margin-bottom:6px;background:none}
-.page-head::after{display:none}
-.page-head h1,.page-head h2{color:#13251D;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
-.page-head p{color:#5F7268;font-size:14px;line-height:1.6;max-width:640px;margin-top:6px}
-.head-chips{margin-top:12px}
-.head-chips span{font-size:11.5px;font-weight:700;color:#067647;background:#E8F5EB;border:1px solid #CDE8D5;border-radius:999px;padding:5px 11px}
-.head-chips span.coral{color:#C0392B;background:#FFF0ED;border-color:#FADBD4}
-.page-head .btn{background:#067647;color:#fff;box-shadow:none}
-.page-head .btn:hover{background:#055C38;color:#fff}
-.card,.qc,.bcard,.kpi,.urdu-card{background:#fff;border:1px solid #E3E8E0;border-radius:16px;box-shadow:none!important;padding:20px}
-.card>h3,.qc h3{font-size:16px;font-weight:700;display:block}
-.card>h3::before{display:none}
-.card+.card,.page section+section{margin-top:16px}
-.hint,.help{font-size:13px;color:#5F7268}
-.btn{background:#067647;border-radius:11px;min-height:46px;padding:11px 18px;font-weight:700;font-size:14.5px;box-shadow:none}
-.btn:hover{background:#055C38;transform:none}
-.btn.secondary{background:#fff;color:#13251D;border:1px solid #E3E8E0}
-.btn.secondary:hover{border-color:#067647;color:#067647}
-.btn.wa{background:#128C4A}.btn.wa:hover{background:#0F7A3F}
-.btn.urdu-listen{background:#067647;color:#fff;box-shadow:none}
-.btn.urdu-listen:hover{background:#055C38;color:#fff}
-.btn.urdu-listen .play-ico{background:rgba(255,255,255,.18);border-radius:50%}
-.urdu-hero .btn.urdu-listen{background:#fff;color:#092F23}
-.urdu-hero .btn.urdu-listen:hover{background:#E8F5EB}
-input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{background:#fff;border:1px solid #E3E8E0;border-radius:10px;padding:11px 13px;font-size:15px}
-input:focus,select:focus{border-color:#067647;box-shadow:0 0 0 3px rgba(6,118,71,.16)}
-.field label,label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5F7268}
-label .opt{text-transform:none;letter-spacing:0}
-.pill,.preset{border-radius:999px;border:1px solid #E3E8E0;background:#fff;font-size:13.5px;padding:8px 15px}
-.pill[aria-pressed="true"]{background:#067647;border-color:#067647;color:#fff}
-.kpis{gap:14px;margin-bottom:14px}
-.kpi .label,.wkpi .label,.budget-stat .label,.cost-stat .label,.bcard dt{font-size:10.5px;letter-spacing:.08em;color:#5F7268}
-.kpi .value{font-size:clamp(26px,3vw,34px);font-weight:800}
-.kpi.main{background:#092F23;border-color:#092F23;color:#fff}
-.kpi.main .label{color:#9FD8B4}.kpi.main .note{color:#D7EBDD}.kpi.main .value small{color:#9FD8B4}
-.alert{border-radius:14px;font-size:14px}
-.alert.red{background:#FFF0ED;border:1px solid #FADBD4}
-.alert.green{background:#E8F5EB;border:1px solid #CDE8D5}
-.alert.amber{background:#FFFAEB;border:1px solid #FDEBC8}
-.rank-no{border-radius:50%;background:#E8F5EB;border:1px solid #CDE8D5;color:#067647}
-.rank-item:first-child .rank-no{background:#067647;color:#fff;border-color:#067647}
-.culprit .rank-item:first-child .rank-no,.cost-item.money-eater .rank-no{background:#C0392B;border-color:#C0392B}
-.rank-bar,.cost-bar,.progress,.qc-track{height:6px;background:#E8F5EB;border-radius:999px}
-.rank-bar i,.cost-bar i,.progress i,.qc-track i{background:#067647;border-radius:999px}
-.culprit .rank-bar i,.cost-item .cost-bar i{background:#CDE8D5}
-.culprit .rank-item:first-child .rank-bar i,.cost-item.money-eater .cost-bar i,.qc-bar-row.top .qc-track i{background:#C0392B}
-.qc-track{height:10px}
-.bcard.selected{border:1.5px solid #067647;background:#F2FAF4}
-.league,.flag,.unique-tag,.estimate-tag,.eater-badge,.mujrim,.verify-badge,.status-pill,.nav-pill{border-radius:999px}
-.photo-box{border:1.5px dashed #9FD8B4;background:#E8F5EB;border-radius:16px;padding:18px}
-.empty{border:1.5px dashed #CDE8D5;background:#fff;border-radius:16px}
-.flow-steps span{border-radius:999px;background:#E8F5EB;border-color:#CDE8D5}
-.flow-steps b{color:#067647}
-.formula,.cost-basis,.cost-totals,.qc-summary,.diagnosis.rate{background:#E8F5EB;border:1px solid #CDE8D5;border-radius:14px}
-.diagnosis{background:#FFFAEB;border-color:#FDEBC8}
-.cost-stat,.wkpi,.budget-stat{background:#F7F7F0;border:1px solid #E3E8E0;border-radius:12px}
-.cost-item.money-eater{background:#FFF0ED;border:1.5px solid #F3B8AC;border-radius:14px}
-.urdu-hero{background:#092F23;border-radius:16px;box-shadow:none;padding:22px 24px}
-.urdu-hero h2{font-size:clamp(20px,2.6vw,26px)}
-.urdu-hero p{color:#D7EBDD}
-.urdu-card{padding:0;overflow:hidden}
-.urdu-letter-head{background:#092F23;color:#fff}
-.urdu-letter-head p{color:#9FD8B4}
-.urdu-text{background:#fff;padding:22px 24px 8px}
-.urdu-audio{background:#fff;border-top:1px solid #E3E8E0;padding:18px 24px 22px}
-.slab-card{border:1px solid #E3E8E0}
-.slab-alert{border-radius:14px}
-.slab-alert.safe{background:#E8F5EB;border-color:#CDE8D5}
-.slab-alert.danger{background:#FFF0ED;border:1.5px solid #F3B8AC}
-.slab-bar{height:14px;border-radius:999px;background:#E8F5EB;border:0}
-.slab-fill.safe{background:#067647}.slab-fill.warning{background:#F98866}.slab-fill.danger{background:#C0392B}
-.sample-bar{border:1.5px dashed #CDE8D5;border-radius:14px;background:#fff;box-shadow:none}
-table{font-size:14px}
-th{font-size:10.5px;letter-spacing:.08em;color:#5F7268;border-bottom:1px solid #E3E8E0}
-td{border-bottom:1px solid #EDF1EA}
-.check-item input[type=checkbox]{accent-color:#067647}
-.big-save,.rank-amt .rs,.check-amt,.sim-val{color:#067647}
-.auth-hero{background:#092F23}
-.auth-panel{background:#F7F7F0}
-.auth-card{border:1px solid #E3E8E0;border-radius:16px;box-shadow:none}
-.auth-headline .accent{color:#9FD8B4}
-.auth-feature .fico{background:rgba(159,216,180,.16);border-color:rgba(159,216,180,.45);border-radius:12px}
-.auth-feature p{color:#B9D8C2}
-.auth-brand small{color:#9FD8B4}
-.demo-box{background:#E8F5EB;border-color:#CDE8D5;border-radius:14px}
-.seo-about{margin-top:28px}
-.seo-about h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px}
-.seo-about h3{font-size:15px;font-weight:700;margin:18px 0 8px}
-.seo-about p,.seo-about li{font-size:14px;line-height:1.65;color:#33473C}
-.seo-about ol{padding-left:20px;display:grid;gap:7px}
-.seo-about details{border-top:1px solid #E3E8E0;padding:11px 0}
-.seo-about summary{font-weight:700;font-size:14.5px;cursor:pointer;color:#13251D}
-.seo-about details p{margin:8px 0 2px}
-footer{color:#5F7268}
-/* Desktop: dark sidebar like Figma */
-@media(min-width:1024px){
- .topnav{position:fixed;left:0;top:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;padding:24px 16px;background:#092F23;background-image:none;box-shadow:none;z-index:60}
- .brand{padding:0 8px}
- .brand small{display:block;color:#9FD8B4}
- .topnav nav{flex-direction:column;align-items:stretch;gap:4px;margin:26px 0 0}
- .nav-item{padding:11px 13px;border-radius:12px;font-size:14.5px;color:rgba(255,255,255,.82)}
- .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
- .nav-item.active{background:#1A503C;color:#fff;box-shadow:none}
- .nav-pill{background:#E8F5EB;color:#067647}
- .top-actions{margin-top:auto;flex-direction:column;align-items:stretch;gap:8px}
- .top-user{display:block;text-align:left;padding:0 8px}
- .top-user small{display:block;color:#9FD8B4}
- .top-actions .btn{width:100%}
- .content{margin-left:250px}
- footer{margin-left:250px}
- .page-wrap{padding:32px 32px 150px}
- body.buddy-auth .topnav{display:none!important}
-}
-/* Mobile: white top bar, bottom tab bar */
-@media(max-width:860px){
- .topnav{background:#fff;background-image:none;color:#13251D;box-shadow:none;border-bottom:1px solid #E3E8E0;padding:10px 16px}
- .brand{color:#13251D}
- .brand .mark{background:#E8F5EB;border-color:#CDE8D5}
- .top-actions .btn.secondary{background:#fff;color:#13251D;border:1px solid #E3E8E0}
- .page-wrap{padding:20px 20px 170px}
- .page-head h1,.page-head h2{font-size:26px}
- .card,.qc{padding:18px}
- .btn{min-height:48px}
- .bottom-nav{background:#fff;border-top:1px solid #E3E8E0}
- .bottom-nav a{color:#5F7268;border-radius:12px}
- .bottom-nav a.active{color:#067647;background:#E8F5EB}
- .auth-hero{background:#092F23}
-}
 </style>
 </head>
 <body class="buddy-auth">
@@ -908,35 +632,45 @@ footer{color:#5F7268}
  <section class="auth-hero">
   <div class="auth-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Your electricity bill companion</small></span></div>
   <h1 class="auth-headline">Understand your bill, <span class="accent">save electricity.</span></h1>
-  <p class="auth-sub">Add a bill, spot the jump, and hear the whole summary read aloud — Buddy guides you at every step.</p>
+  <p class="auth-sub">Add a bill, spot the jump, and hear the whole thing in Urdu — Buddy guides you at every step.</p>
   <div class="auth-features">
    <div class="auth-feature"><span class="fico coral"><svg viewBox="0 0 24 24" fill="none" stroke="#F98866" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="miter"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="#F98866"/></svg></span>
     <div><h3>Slab Danger Alert</h3><p>Warns you before crossing your slab limit makes the whole bill much more expensive.</p></div></div>
    <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>
     <div><h3>Bill-photo mismatch guard</h3><p>Gemini reads your bill photo and flags any entered number that does not match it.</p></div></div>
    <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#A1BE95" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg></span>
-    <div><h3>Listen to summary</h3><p>Hear your bill explained in 3 simple points, or send it on WhatsApp.</p></div></div>
+    <div><h3>Listen in Urdu</h3><p>Hear your bill explained in 3 simple Urdu points, or send it on WhatsApp.</p></div></div>
   </div>
   <div class="auth-hero-spacer"></div>
   <div class="auth-buddy-space" aria-hidden="true"></div>
  </section>
  <section class="auth-panel">
- <div class="auth-card" role="dialog" aria-label="Create your Bijli Buddy account">
-  <h2 class="auth-welcome" id="authHeading">Create your account</h2>
-  <p class="auth-welcome-sub" id="authSub">Your own workspace, your own bills — Buddy will guide you.</p>
-  <form class="auth-form" id="signUpForm" novalidate>
+ <div class="auth-card" role="dialog" aria-label="Sign in to Bijli Buddy">
+  <h2 class="auth-welcome" id="authHeading">Welcome back</h2>
+  <p class="auth-welcome-sub" id="authSub">Sign in to your workspace.</p>
+  <div class="auth-tabs" role="tablist" aria-label="Sign in or sign up">
+   <button class="auth-tab" type="button" id="tabSignIn" role="tab" aria-selected="true">Sign in</button>
+   <button class="auth-tab" type="button" id="tabSignUp" role="tab" aria-selected="false">Sign up</button>
+  </div>
+  <form class="auth-form" id="signInForm" novalidate>
+   <div class="field"><label for="signInEmail">Email</label><input type="email" id="signInEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
+   <div class="field"><label for="signInPassword">Password</label><input type="password" id="signInPassword" placeholder="Enter your password" autocomplete="current-password"></div>
+   <div class="msg auth-msg" id="signInMsg" role="alert"></div>
+   <button class="btn" type="submit">Sign in</button>
+  </form>
+  <form class="auth-form" id="signUpForm" novalidate hidden>
    <div class="field"><label for="signUpName">Name</label><input type="text" id="signUpName" placeholder="Enter your name" autocomplete="name"></div>
    <div class="field"><label for="signUpEmail">Email</label><input type="email" id="signUpEmail" placeholder="Enter your email" autocomplete="email" inputmode="email"></div>
    <div class="field"><label for="signUpPassword">Password</label><input type="password" id="signUpPassword" placeholder="At least 6 characters" autocomplete="new-password"><span class="help">At least 6 characters.</span></div>
    <div class="msg auth-msg" id="signUpMsg" role="alert"></div>
    <button class="btn" type="submit">Create account</button>
   </form>
-  <div class="guest-row">
-   <div class="or">or</div>
-   <button class="btn secondary" type="button" id="guestLoginBtn">Login as guest</button>
-   <p class="guest-note">No account needed. Your guest workspace stays in this browser.</p>
+  <div class="demo-box">
+   <strong>Demo account — one tap</strong><br>
+   Email: <code>demo@bijlibuddy.pk</code><br>Password: <code>demo1234</code>
+   <button class="btn" type="button" id="demoLoginBtn">Use demo account</button>
   </div>
-  <p class="auth-note">Accounts stay in this browser, each with its own workspace.</p>
+  <p class="auth-note">Demo auth — accounts stay in this browser, each with its own workspace.</p>
  </div>
  </section>
 </div>
@@ -957,18 +691,17 @@ footer{color:#5F7268}
 
  <!-- DASHBOARD -->
  <section class="page" id="page-dashboard">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Dashboard"><div><h2>Dashboard</h2><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen to summary</span></div></div>
+  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen in Urdu</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div class="urdu-hero">
-   <div><h2>Listen to your bill summary</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple points — no reading needed.</p></div>
+   <div><h2>Listen to your bill in Urdu</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple Urdu points — no reading needed.</p></div>
    <div class="hero-actions">
-    <button class="btn urdu-listen" id="dashUrduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="dashSpeakLabel">Listen to summary</span></button>
+    <button class="btn urdu-listen" id="dashUrduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="dashSpeakLabel">Listen in Urdu</span></button>
     <button class="btn urdu-stop" id="dashUrduStopBtn" type="button" hidden>Stop</button>
-    <a class="btn secondary" href="#urdu">Open Summary</a>
+    <a class="btn secondary" href="#urdu">Open Urdu Summary</a>
    </div>
    <div class="msg" id="dashUrduMsg" role="status" aria-live="polite"></div>
   </div>
-  <div id="sampleBar"></div>
   <div class="card slab-card" id="slabCard"></div>
   <div class="card" style="margin-bottom:14px" id="solarCard"></div>
   <div id="dashEmpty"></div>
@@ -980,7 +713,7 @@ footer{color:#5F7268}
     <div class="card"><h3 id="chartTitle">Units by month</h3><p class="hint">A red bar marks an unusual jump (20% or more above the previous month).</p><div id="chartBox"></div></div>
     <div><div id="alertBox"></div>
      <div class="card" style="margin-top:14px"><h3>Next step</h3><p class="hint" id="dashNext"></p>
-     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#cause">Cause Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Summary</a></div></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#cause">Cause Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Urdu Summary</a></div></div>
     </div>
    </div>
    <div class="card" style="margin-top:14px" id="budgetCard"></div>
@@ -989,7 +722,7 @@ footer{color:#5F7268}
 
  <!-- ADD BILL -->
  <section class="page" id="page-add-bill">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Add Bill"><div><h2>Add Bill</h2><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p><div class="head-chips"><span>Step 1 of 6</span><span class="coral">Photo mismatch guard</span><span>Gemini reads the bill</span></div></div></div>
+  <div class="page-head"><div><h1>Add Bill</h1><p>Step 1 — enter your building and the units and cost from your bill, or let Gemini read them from a bill photo. The photo guard flags any difference between the photo and your entered values.</p><div class="head-chips"><span>Step 1 of 6</span><span class="coral">Photo mismatch guard</span><span>Gemini reads the bill</span></div></div></div>
   <form id="billForm" novalidate>
   <div class="two-col">
    <div class="card">
@@ -1007,11 +740,12 @@ footer{color:#5F7268}
     <div class="msg" id="billMsg" role="status"></div>
     <div style="margin-top:20px"><button class="btn" type="submit" style="font-size:16px;padding:13px 26px">Save Bill</button></div>
    </div>
+   <div>
    <div class="card">
     <h3>Bill photo — read it with Gemini</h3>
     <p class="hint" style="margin-bottom:14px">Bonus feature with a fraud guard: Gemini reads the month, units, amount, and — if printed — tax and fuel adjustment from the photo, then checks them against the values you entered. If they differ, a red <strong>Mismatch</strong> badge lists every difference. Your entered values are never overwritten silently. The photo is never stored.</p>
     <div class="photo-box" id="billPhotoBox">
-     <img id="photoPreview" alt="Preview of the electricity bill photo you selected" loading="lazy" decoding="async" hidden>
+     <img id="photoPreview" alt="Bill photo preview" hidden>
      <input type="file" id="billPhoto" accept="image/*" aria-label="Choose a bill photo">
      <button class="btn secondary small remove-photo" type="button" id="removePhotoBtn" hidden>Remove photo</button>
      <p class="help" style="margin:8px 0 0">No name, account number, or other personal details are requested — only the month, units, amount, tax, and fuel adjustment.</p>
@@ -1019,13 +753,21 @@ footer{color:#5F7268}
     <button class="btn secondary" id="readPhotoBtn" type="button" style="margin-top:16px;width:100%"><span id="readPhotoLabel">Read bill from photo (Gemini)</span></button>
     <p class="help" style="margin-top:12px">Nothing to set up — photo reading runs through the app backend. If it is unavailable, enter the values manually and save; every other feature will still work.</p>
    </div>
+   <div class="card" id="sampleBillCard" style="margin-top:14px">
+    <h3>Download sample bill</h3>
+    <p class="hint" style="margin-bottom:14px">Testing the photo upload? Download a clearly-marked <strong>DEMO</strong> bill image, then upload it above. It is only a test file — nothing is added to your data.</p>
+    <button class="btn secondary" type="button" id="sampleBillNov" style="width:100%">Download November demo bill — 265 units, Rs 14,200</button>
+    <button class="btn secondary" type="button" id="sampleBillDec" style="width:100%;margin-top:10px">Download December demo bill — 410 units, Rs 24,600</button>
+    <p class="help" style="margin-top:12px">Each file is marked DEMO / SAMPLE on the bill itself, so it can never be mistaken for a real bill.</p>
+   </div>
+   </div>
   </div>
   </form>
  </section>
 
  <!-- COMPARE -->
  <section class="page" id="page-compare">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Compare"><div><h2>Compare</h2><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p><div class="head-chips"><span>Units-per-room league</span><span class="coral">Jump flags</span><span>Pilot CSV export</span></div></div>
+  <div class="page-head"><div><h1>Compare</h1><p>Buildings and months side by side. The fair league is based on units per room, so a larger building never looks worse just because of its size.</p><div class="head-chips"><span>Units-per-room league</span><span class="coral">Jump flags</span><span>Pilot CSV export</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div id="compareEmpty"></div>
   <div id="compareBody" hidden>
@@ -1037,14 +779,7 @@ footer{color:#5F7268}
 
  <!-- CAUSE FINDER -->
  <section class="page" id="page-cause">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Cause Finder"><div><h2>Jump Cause Finder</h2><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
-  <div class="qc" id="quickCause">
-   <h3>Quick check — what is costing you the most?</h3>
-   <p class="hint">Enter how many hours a day each appliance runs. The inputs start empty — no sample numbers are pre-filled. Estimates use the wattage assumptions shown below, over a 30-day month: units = watts × hours × 30 ÷ 1000.</p>
-   <div class="qc-grid" id="qcGrid"></div>
-   <div class="qc-rate"><label for="qcRate">Estimated rate (Rs/unit)</label><input type="number" id="qcRate" min="0" step="any" inputmode="decimal" placeholder="from your bill"><span class="hint">Enter the rate from your bill (total Rs ÷ units). Leave it empty to see units only — no tariff is guessed.</span></div>
-   <div id="qcOut"><p class="qc-empty">Nothing entered yet. Type the hours for any appliance above and a chart of estimated monthly units will appear here.</p></div>
-  </div>
+  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
   <div id="causeEmpty"></div>
   <div id="causeBody" hidden>
    <div class="two-col">
@@ -1063,7 +798,7 @@ footer{color:#5F7268}
 
  <!-- TARGET -->
  <section class="page" id="page-target">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Target Plan"><div><h2>Rs Target Plan</h2><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p><div class="head-chips"><span>Savings checklist</span><span class="coral">What-If sliders</span><span>Progress tracker</span></div></div></div>
+  <div class="page-head"><div><h1>Rs Target Plan</h1><p>Enter a savings target — the app will choose the best actions from your appliances and build a checklist you can tick off.</p><div class="head-chips"><span>Savings checklist</span><span class="coral">What-If sliders</span><span>Progress tracker</span></div></div></div>
   <div id="targetEmpty"></div>
   <div id="targetBody" hidden>
    <div class="formula">Formula: <code>units saved = watts × quantity × hours reduced × 30 ÷ 1000</code> · <code>Rs saved = units × the Rs/unit rate from your bill</code><br><span id="rateNote"></span> This is an estimate, not an official tariff.</div>
@@ -1089,51 +824,29 @@ footer{color:#5F7268}
 
  <!-- URDU -->
  <section class="page" id="page-urdu">
-  <div class="page-head" data-eyebrow="Bijli Buddy · Summary"><div><h2>Summary</h2><p>A plain summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 simple points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
+  <div class="page-head"><div><h1>Urdu Summary</h1><p>A plain Urdu summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 Urdu points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
   <div id="urduEmpty"></div>
   <div id="urduBody" hidden>
    <div class="two-col">
-    <div class="urdu-card"><div class="urdu-letter-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F98866"/><path d="M17.5 3l.7 1.8L20 5.5l-1.8.7L17.5 8l-.7-1.8L15 5.5l1.8-.7L17.5 3z" fill="#A1BE95"/></svg><div><h3>Your bill, in plain words</h3><p>Read it like a letter — or press play and listen.</p></div><span class="letter-chip">3 points</span></div><div class="urdu-text" id="urduText" lang="en"></div>
+    <div class="urdu-card"><div class="urdu-letter-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F98866"/><path d="M17.5 3l.7 1.8L20 5.5l-1.8.7L17.5 8l-.7-1.8L15 5.5l1.8-.7L17.5 3z" fill="#A1BE95"/></svg><div><h3>Your bill, in Urdu</h3><p>Read it like a letter — or press play and listen.</p></div><span class="letter-chip">3 points</span></div><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div>
      <div class="urdu-audio">
       <div class="urdu-audio-row">
-       <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen to summary</span></button>
+       <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen in Urdu</span></button>
        <button class="btn urdu-stop" id="urduStopBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>Stop</span></button>
       </div>
-      <p class="hint" style="margin:10px 0 0">Audio reads the summary shown above aloud — the built-in version or the Gemini version, whichever is on screen.</p>
+      <p class="hint" style="margin:10px 0 0">Audio plays the Urdu summary shown above aloud — the local version or the Gemini version, whichever is on screen.</p>
       <div class="msg" id="urduAudioMsg" role="status" aria-live="polite"></div>
      </div>
     </div>
     <div class="card urdu-side"><h3>What would you like to do with this summary?</h3>
-     <p class="hint">Press <strong>Listen to summary</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
+     <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
       <button class="btn wa" id="whatsappBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M8.5 9.5c.5 2.5 3.5 5.5 6 6l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10 17 7 14 6.5 8.5 6.5 7 7.5 5.8 9 5.5l1 2.5L8.5 9.5z" fill="currentColor" stroke="none"/></svg>Send summary on WhatsApp</button>
-      <button class="btn secondary" id="urduGeminiBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#F98866"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#14532D"/></svg><span>Generate summary with Gemini</span></button>
+      <button class="btn secondary" id="urduGeminiBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#F98866"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#14532D"/></svg><span>Generate Urdu summary with Gemini</span></button>
      </div>
      <div class="msg" id="urduMsg" role="status"></div>
     </div>
    </div>
-  </div>
- </section>
-
- <section class="seo-about" aria-labelledby="aboutHeading">
-  <div class="card">
-   <h2 id="aboutHeading">About Bijli Buddy — electricity bill calculator for Pakistan</h2>
-   <p>Bijli Buddy is a free bijli bill saver that helps Pakistani households understand their electricity bill. Add the units and total cost from your K-Electric or other utility bill, and the dashboard shows your latest bill, unusual jump alerts compared with previous months, and a slab danger warning before crossing into a more expensive slab.</p>
-   <h3>How it works</h3>
-   <ol>
-    <li><strong>Add a bill:</strong> enter your building, the bill month, total units and total cost exactly as printed, or let Gemini read a bill photo and flag any mismatch with your entered values.</li>
-    <li><strong>Spot the jump:</strong> compare buildings and months fairly by units per room, so a bigger building never looks worse just because of its size.</li>
-    <li><strong>Find the cause:</strong> the Cause Finder ranks appliances such as AC, fridge, fans and water motor by estimated units and cost per hour, per day and per month. Estimated monthly units = watts × hours per day × 30 ÷ 1000, with wattage assumptions shown on the page.</li>
-    <li><strong>Set a target:</strong> choose a monthly saving target in rupees and tick off ranked actions, with What-If sliders to preview the effect.</li>
-    <li><strong>Listen to the summary:</strong> hear your bill explained in 3 simple points, or send the summary on WhatsApp.</li>
-   </ol>
-   <p>There is no fake or sample data in your workspace: every number comes from bills you add. Your data is saved per account in your own browser, and bill photos are never stored.</p>
-   <h3>Frequently asked questions</h3>
-   <details><summary>What is Bijli Buddy?</summary><p>Bijli Buddy is a free electricity bill calculator and bijli bill saver for homes in Pakistan. You enter the units and total cost from your own electricity bill, and it shows jump alerts, slab risk, appliance costs and a saving plan based only on your numbers.</p></details>
-   <details><summary>How does the units calculator estimate appliance cost?</summary><p>For each appliance, estimated monthly units = watts × hours used per day × 30 ÷ 1000. The wattage assumptions are shown on the Cause Finder page, and the rupee estimate uses the effective Rs per unit rate from your own bill, or a rate you type in yourself.</p></details>
-   <details><summary>Does Bijli Buddy work with K-Electric bills?</summary><p>Yes. Bijli Buddy works with any Pakistani electricity bill, including K-Electric, because it uses the units and total cost printed on your bill rather than a fixed tariff table.</p></details>
-   <details><summary>Is my bill data stored or shared?</summary><p>Your bills are saved per account in your own browser (localStorage). Bill photos are never stored; a photo is only read to check the numbers you entered.</p></details>
-   <details><summary>Is Bijli Buddy free?</summary><p>Yes, Bijli Buddy is free to use in the browser. There is no sample or fake data: every number on the dashboard comes from bills you add yourself.</p></details>
   </div>
  </section>
 
@@ -1143,146 +856,78 @@ footer{color:#5F7268}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Pages"></nav>
 
-<div class="buddy-wrap" id="buddyWrap" data-mood="guide" data-accessory="headset">
+<div class="buddy-wrap" id="buddyWrap" data-mood="guide">
  <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
+  <svg class="buddy-cloud-bg" viewBox="0 0 340 220" preserveAspectRatio="none" aria-hidden="true"><path class="buddy-cloud-shape" vector-effect="non-scaling-stroke" d="M50 22 Q66 5 89 15 Q106 3 129 13 Q149 3 171 13 Q193 3 215 13 Q237 3 255 15 Q277 5 293 22 Q323 30 319 54 Q337 70 327 92 Q341 110 329 130 Q339 152 321 166 Q327 192 299 200 Q283 216 259 206 Q241 220 217 208 Q197 220 175 209 Q153 220 131 208 Q109 220 89 206 Q65 216 49 200 Q21 192 25 166 Q7 152 16 130 Q3 110 15 92 Q5 70 23 54 Q19 30 50 22 Z"/></svg>
+  <span class="buddy-cloud-tail tail-1" aria-hidden="true"></span>
+  <span class="buddy-cloud-tail tail-2" aria-hidden="true"></span>
+  <span class="buddy-cloud-tail tail-3" aria-hidden="true"></span>
   <div class="buddy-bubble-inner">
-   <div class="buddy-head"><span class="buddy-name" id="buddyName">Buddy</span><span class="buddy-step" id="buddyStep"></span>
+   <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
    <button class="buddy-close" id="buddyClose" type="button" aria-label="Close Buddy">✕</button></div>
    <p class="buddy-title" id="buddyTitle" hidden></p>
-   <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step. Tap me and I will read this guide aloud.</p>
-   <div class="buddy-voice"><button id="buddyListen" type="button" aria-pressed="false">🔊 Listen</button><button id="buddyMute" type="button" aria-pressed="false">Voice: On</button></div>
-   <div class="buddy-skills" id="buddySkills" hidden>
-    <span class="sk-head" id="buddySkillsHead">Buddy can</span>
-    <button type="button" data-skill="tour">🧭 Guide me step by step</button>
-    <button type="button" data-skill="hear">🔊 Read this page guide aloud</button>
-    <button type="button" data-skill="options">👉 Explain every option</button>
-    <button type="button" data-skill="watch">👀 Watch for wrong numbers</button>
-   </div>
+   <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step.</p>
    <div class="buddy-progress" id="buddyProgress" hidden></div>
    <div class="buddy-actions" id="buddyActions" hidden>
     <button class="btn secondary" id="buddyBack" type="button">← Back</button>
-    <button class="btn" id="buddyExtra" type="button" hidden>View demo data</button>
     <button class="btn" id="buddyNext" type="button">Next →</button>
-    <button class="btn secondary" id="buddySkip" type="button">Skip</button>
    </div>
   </div>
  </div>
- <div class="buddy-studio" id="buddyStudio" hidden role="dialog" aria-label="Mascot Studio">
-  <div class="studio-head"><span aria-hidden="true" style="font-size:20px">👑</span>
-   <div><div class="studio-title">Mascot Studio</div><div class="studio-sub">Customize your guide</div></div>
-   <button class="studio-close" id="studioClose" type="button" aria-label="Close Mascot Studio">✕</button></div>
-  <div class="studio-label">Mascot persona name</div>
-  <input class="studio-name" id="studioName" type="text" maxlength="20" value="Buddy" aria-label="Mascot persona name">
-  <div class="studio-label">Color skin theme</div>
-  <div class="studio-swatches" id="studioSkins">
-   <button type="button" class="studio-swatch" data-skin="green" aria-label="Green" aria-pressed="false" style="background:linear-gradient(135deg,#2ECC71,#15965A)"></button>
-   <button type="button" class="studio-swatch" data-skin="purple" aria-label="Purple" aria-pressed="false" style="background:linear-gradient(135deg,#B388FF,#7C4DFF)"></button>
-   <button type="button" class="studio-swatch" data-skin="blue" aria-label="Blue" aria-pressed="true" style="background:linear-gradient(135deg,#35B6E9,#1B8FC7)"></button>
-   <button type="button" class="studio-swatch" data-skin="gold" aria-label="Gold" aria-pressed="false" style="background:linear-gradient(135deg,#FFD23F,#E8A90C)"></button>
-   <button type="button" class="studio-swatch" data-skin="slate" aria-label="Slate" aria-pressed="false" style="background:linear-gradient(135deg,#7C8DA6,#475569)"></button>
-   <button type="button" class="studio-swatch" data-skin="pink" aria-label="Pink" aria-pressed="false" style="background:linear-gradient(135deg,#F78FB3,#E75480)"></button>
-  </div>
-  <div class="studio-label">Outfit / accessory</div>
-  <div class="studio-chips" id="studioOutfits">
-   <button type="button" class="studio-chip" data-outfit="auto" aria-pressed="false">🤖 Auto (Smart)</button>
-   <button type="button" class="studio-chip" data-outfit="headset" aria-pressed="true">🎧 Headset</button>
-   <button type="button" class="studio-chip" data-outfit="glasses" aria-pressed="false">👓 Glasses</button>
-   <button type="button" class="studio-chip" data-outfit="star" aria-pressed="false">⭐ VIP Star</button>
-   <button type="button" class="studio-chip" data-outfit="crown" aria-pressed="false">👑 Crown</button>
-   <button type="button" class="studio-chip" data-outfit="tophat" aria-pressed="false">🎩 Top Hat</button>
-  </div>
-  <div class="studio-label">Guiding style</div>
-  <div class="studio-chips" id="studioStyles">
-   <button type="button" class="studio-chip" data-style="full" aria-pressed="true">🚀 Full Guide</button>
-   <button type="button" class="studio-chip" data-style="error" aria-pressed="false">🎯 Error Alert</button>
-   <button type="button" class="studio-chip" data-style="silent" aria-pressed="false">🤫 Silent</button>
-  </div>
-  <div class="studio-label">Test reactions</div>
-  <div class="studio-chips" id="studioReactions">
-   <button type="button" class="studio-chip" data-reaction="hi">👋 Hi</button>
-   <button type="button" class="studio-chip" data-reaction="privacy">🙈 Privacy</button>
-   <button type="button" class="studio-chip" data-reaction="angry">😡 Angry</button>
-   <button type="button" class="studio-chip" data-reaction="confetti">🥳 Confetti</button>
-   <button type="button" class="studio-chip" data-reaction="wink">😉 Wink</button>
-  </div>
-  <button class="studio-save" id="studioSave" type="button">💾 Save &amp; Apply Site-Wide</button>
-  <div class="studio-status" id="studioStatus" role="status"></div>
- </div>
- <button class="buddy-gear" id="buddyGear" type="button" aria-label="Open Mascot Studio" aria-expanded="false">⚙️</button>
- <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Tap to hear the guide for this page." aria-expanded="true">
+ <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Activate to show or hide guidance." aria-expanded="true">
   <svg viewBox="0 0 140 140" aria-hidden="true">
-   <defs><radialGradient id="buddySkinGrad" cx="38%" cy="30%" r="80%">
-    <stop offset="0%" class="buddy-skin-stop1"/><stop offset="100%" class="buddy-skin-stop2"/>
-   </radialGradient></defs>
    <g class="buddy-bob">
-    <ellipse cx="70" cy="126" rx="30" ry="6" fill="rgba(14,61,32,.18)"/>
+    <circle class="buddy-glow" cx="70" cy="58" r="52"/>
+    <g class="buddy-cape" aria-hidden="true">
+     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>
+     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#1B6B3A"/>
+     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>
+    </g>
     <path class="buddy-sparkle sparkle-1" d="M12 18 l2.5 7 7 2.5 -7 2.5 L12 37 l-2.5-7 -7-2.5 7-2.5z" fill="#F98866"/>
     <path class="buddy-sparkle sparkle-2" d="M126 6 l2.5 7 7 2.5 -7 2.5 L126 25 l-2.5-7 -7-2.5 7-2.5z" fill="#A1BE95"/>
     <path class="buddy-sparkle sparkle-3" d="M132 52 l2 5.5 5.5 2 -5.5 2 L132 67 l-2-5.5 -5.5-2 5.5-2z" fill="#F98866"/>
-    <g class="buddy-confetti" aria-hidden="true">
-     <rect class="cf cf1" x="16" y="34" width="7" height="4" rx="1" fill="#F98866" transform="rotate(24 19 36)"/>
-     <circle class="cf cf2" cx="28" cy="18" r="3.4" fill="#22C55E"/>
-     <rect class="cf cf3" x="104" y="14" width="7" height="4" rx="1" fill="#FFD23F" transform="rotate(-20 107 16)"/>
-     <circle class="cf cf4" cx="122" cy="34" r="3.4" fill="#B388FF"/>
-     <rect class="cf cf5" x="64" y="6" width="7" height="4" rx="1" fill="#35B6E9" transform="rotate(14 67 8)"/>
-    </g>
-    <g class="buddy-wave-arm" aria-hidden="true">
-     <path d="M30 92 Q10 84 6 62" fill="none" stroke="var(--buddy-skin2)" stroke-width="11" stroke-linecap="round"/>
-     <circle cx="6" cy="58" r="8" fill="var(--buddy-skin)" stroke="rgba(10,40,60,.18)" stroke-width="2"/>
-    </g>
+    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>
+    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>
+    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>
+    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>
     <g class="buddy-head-group" id="buddyHead">
-     <circle class="buddy-face" cx="70" cy="70" r="47" fill="url(#buddySkinGrad)"/>
-     <ellipse cx="50" cy="44" rx="15" ry="9" fill="#fff" opacity=".35" transform="rotate(-24 50 44)"/>
-     <path class="buddy-brow brow-l" d="M42 54q9-5 17-1" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
-     <path class="buddy-brow brow-r" d="M81 53q8-4 17 1" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
+     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>
+     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>
+     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>
+     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>
+     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>
+     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>
+     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>
+     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>
+     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>
+     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
+     <path class="buddy-brow brow-l" d="M42 52q9-5 17-1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>
+     <path class="buddy-brow brow-r" d="M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>
      <g id="buddyPupils">
-      <g class="buddy-eye eye-l"><circle cx="51" cy="70" r="9" fill="#10222E"/><circle cx="54.2" cy="66.6" r="3" fill="#fff"/></g>
-      <g class="buddy-eye eye-r"><circle cx="89" cy="70" r="9" fill="#10222E"/><circle cx="92.2" cy="66.6" r="3" fill="#fff"/></g>
+      <g class="buddy-eye"><circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/></g>
+      <g class="buddy-eye"><circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/></g>
      </g>
-     <circle class="buddy-cheek" cx="38" cy="86" r="7" fill="#F98866"/>
-     <circle class="buddy-cheek" cx="102" cy="86" r="7" fill="#F98866"/>
-     <path class="buddy-mouth mouth-smile" d="M58 90q12 9 24 0" fill="none" stroke="#10222E" stroke-width="4.5" stroke-linecap="round"/>
-     <path class="buddy-mouth mouth-open" d="M57 88q13 15 26 0q-3 14-13 14t-13-14z" fill="#10222E"/>
-     <path class="buddy-mouth mouth-frown" d="M58 98q12-9 24 0" fill="none" stroke="#B3401E" stroke-width="5" stroke-linecap="round"/>
-     <path class="buddy-mouth mouth-wobble" d="M58 94q6-4.5 12 0t12 0" fill="none" stroke="#10222E" stroke-width="4.5" stroke-linecap="round"/>
-     <g class="buddy-visor" aria-hidden="true">
-      <rect x="30" y="56" width="80" height="30" rx="15" fill="#10222E"/>
-      <rect x="63" y="64" width="14" height="11" rx="2.5" fill="#FFD23F"/>
-      <path d="M66 64v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#FFD23F" stroke-width="3"/>
-     </g>
-     <g class="acc acc-glasses" aria-hidden="true">
-      <circle cx="51" cy="70" r="15" fill="rgba(255,255,255,.14)" stroke="#10222E" stroke-width="4"/>
-      <circle cx="89" cy="70" r="15" fill="rgba(255,255,255,.14)" stroke="#10222E" stroke-width="4"/>
-      <path d="M66 68q4-3 8 0M36 66l-11-5M104 66l11-5" fill="none" stroke="#10222E" stroke-width="4" stroke-linecap="round"/>
-     </g>
-     <g class="acc acc-star" aria-hidden="true">
-      <path d="M51 52l4.6 10.4L67 64l-8.6 7.4L61 83l-10-6-10 6 2.6-11.6L35 64l11.4-1.6z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M89 52l4.6 10.4L105 64l-8.6 7.4L99 83l-10-6-10 6 2.6-11.6L73 64l11.4-1.6z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M67 66h6" stroke="#B3401E" stroke-width="4" stroke-linecap="round"/>
-     </g>
-     <g class="acc acc-headset" aria-hidden="true">
-      <path d="M27 74a45 45 0 0 1 86 0" fill="none" stroke="#0B3D24" stroke-width="7" stroke-linecap="round"/>
-      <rect x="16" y="64" width="15" height="27" rx="7" fill="#0B3D24"/>
-      <rect x="109" y="64" width="15" height="27" rx="7" fill="#0B3D24"/>
-      <rect x="20.5" y="71" width="6" height="13" rx="3" fill="#2ECC71"/>
-      <rect x="113.5" y="71" width="6" height="13" rx="3" fill="#2ECC71"/>
-      <path d="M116 91q-2 17-25 19" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
-      <circle cx="88" cy="110" r="5.5" fill="#2ECC71" stroke="#0B3D24" stroke-width="2.5"/>
-     </g>
-     <g class="acc acc-badge" aria-hidden="true">
-      <circle cx="104" cy="106" r="11" fill="#14532D" stroke="#fff" stroke-width="2.5"/>
-      <path d="M107 98l-6 9h4l-2 7 7-10h-4z" fill="#FFD23F"/>
-     </g>
-     <g class="acc acc-crown" aria-hidden="true">
-      <path d="M44 34l-4-20 14 10 16-16 16 16 14-10-4 20z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="40" cy="12" r="4" fill="#F98866"/><circle cx="70" cy="6" r="4.6" fill="#35B6E9"/><circle cx="100" cy="12" r="4" fill="#B388FF"/>
-      <rect x="44" y="30" width="52" height="7" rx="3" fill="#F5B301"/>
-     </g>
-     <g class="acc acc-tophat" aria-hidden="true">
-      <ellipse cx="70" cy="34" rx="40" ry="7" fill="#10222E"/>
-      <path d="M46 34l3-30h42l3 30z" fill="#1B2A38"/>
-      <rect x="47.5" y="24" width="45" height="8" fill="#B3401E"/>
-     </g>
+     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>
+     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>
+     <path class="buddy-mouth mouth-smile" d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>
+     <path class="buddy-mouth mouth-open" d="M57 80q13 15 26 0q-3 14-13 14t-13-14z" fill="#1C1917"/>
+     <path class="buddy-mouth mouth-frown" d="M58 90q12-9 24 0" fill="none" stroke="#B3401E" stroke-width="5" stroke-linecap="square"/>
+     <path class="buddy-mouth mouth-wobble" d="M58 86q6-4.5 12 0t12 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>
+     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>
+     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>
+     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>
+     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
+     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>
+    </g>
+    <g class="buddy-arm" aria-hidden="true">
+     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>
+     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>
+    </g>
+    <g class="buddy-fist" aria-hidden="true">
+     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>
+     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>
+     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>
+     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>
     </g>
    </g>
   </svg>
@@ -1302,7 +947,7 @@ var PAGES=[
  {id:"compare",label:"Compare",icon:'<path d="M5 20V10M12 20V4M19 20v-7"/>'},
  {id:"cause",label:"Cause Finder",icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>'},
  {id:"target",label:"Target Plan",icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'},
- {id:"urdu",label:"Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
+ {id:"urdu",label:"Urdu Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
 ];
 var PRESETS=[{name:"AC",watts:1500},{name:"Fridge",watts:150},{name:"Water Motor",watts:750},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
 
@@ -1317,7 +962,9 @@ function normalizeState(s){
  s.slab.day=(Number(s.slab.day)>=1&&Number(s.slab.day)<=31)?Math.round(Number(s.slab.day)):null;
  if(!/^\d{4}-\d{2}$/.test(String(s.slab.month||"")))s.slab.month=null;
  if(!s.solar||typeof s.solar!=="object")s.solar={offset:0,watts:550,cost:0,install:0};
- s.buildings=s.buildings.filter(function(b){return b&&Array.isArray(b.bills);});
+ s.buildings=s.buildings.filter(function(b){return b&&!b.sample&&Array.isArray(b.bills);});
+ s.appliances=s.appliances.filter(function(a){return a&&!a.sample;});
+ if(!s.buildings.some(function(b){return b.id===s.selectedId;}))s.selectedId=s.buildings.length?s.buildings[0].id:null;
  return s;
 }
 function storageGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
@@ -1617,19 +1264,6 @@ function showPage(id){
  if(!PAGES.some(function(p){return p.id===id;}))id="dashboard";
  if(id!=="urdu"&&typeof stopUrduSpeech==="function")stopUrduSpeech();
  currentPage=id;
- var SEO_PAGES={
-  "dashboard":["Dashboard — Bijli Buddy Electricity Bill Calculator","See your latest electricity bill units and cost, unusual jump alerts and slab danger warning. Free bijli bill saver for Pakistan."],
-  "add-bill":["Add Bill — Bijli Buddy Units Calculator","Add your electricity bill units and cost, or let Gemini read a K-Electric bill photo with a mismatch guard."],
-  "compare":["Compare Buildings — Bijli Buddy","Compare buildings and months by units per room and spot which electricity bill jumped and why."],
-  "cause":["Jump Cause Finder — Bijli Buddy Appliance Cost Calculator","Find which appliance eats the most money: AC, fridge, fans and more, ranked by cost per hour, day and month."],
-  "target":["Saving Target Plan — Bijli Buddy","Set a monthly electricity saving target in rupees and tick off ranked actions to cut your bijli bill."],
-  "urdu":["Bill Summary — Bijli Buddy","Your electricity bill explained in 3 simple points, with voice playback and WhatsApp sharing."]
- };
- if(SEO_PAGES[id]){
-  document.title=SEO_PAGES[id][0];
-  var md=document.querySelector('meta[name="description"]');
-  if(md)md.setAttribute("content",SEO_PAGES[id][1]);
- }
  PAGES.forEach(function(p){$("page-"+p.id).classList.toggle("active",p.id===id);});
  document.querySelectorAll("[data-page-link]").forEach(function(a){
   var on=a.getAttribute("data-page-link")===id;
@@ -1644,8 +1278,9 @@ function pageFromHash(){return (location.hash||"").replace("#","");}
 window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
 
 function emptyHtml(title,text,cta){
- return '<div class="empty"><div class="ico"><svg viewBox="0 0 140 140" aria-hidden="true">   <g class="buddy-bob">    <circle class="buddy-glow" cx="70" cy="58" r="52"/>    <g class="buddy-cape" aria-hidden="true">     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#0E3D20"/>     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>    </g>    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>    <g>     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M42 52q9-5 17-1M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>     <g>      <circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/>      <circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/>     </g>     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>     <path d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>    </g>    <g class="buddy-arm" aria-hidden="true">     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>    </g>    <g class="buddy-fist" aria-hidden="true">     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>    </g>   </g>  </svg></div>'+
- '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+'<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Summary</span></div></div>';
+ return '<div class="empty">'+
+ '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+
+ '<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Urdu summary</span></div></div>';
 }
 
 /* ---- slab danger alert ---- */
@@ -1753,70 +1388,14 @@ function slabBudgetHtml(){
 }
 
 
-/* ---- sample demo data: clearly labelled, tagged, removable, never silent ---- */
-function hasSampleData(){return state.buildings.some(function(b){return b.sample;});}
-function loadSampleData(){
- if(hasSampleData())return;
- var now=new Date(),months=[],i;
- for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);
-  months.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"));}
- var campuses=[
-  {name:"Sample Campus A (demo)",rooms:40,units:[1180,1240,1310,1290,1420,1860],rate:61},
-  {name:"Sample Campus B (demo)",rooms:28,units:[760,790,815,800,845,880],rate:57},
-  {name:"Sample Campus C (demo)",rooms:55,units:[1620,1580,1660,1710,1690,1745],rate:64}
- ];
- campuses.forEach(function(c,ci){
-  state.buildings.push({id:"sample-"+(ci+1),name:c.name,rooms:c.rooms,sample:true,
-   bills:months.map(function(m,mi){
-    var units=c.units[mi],cost=Math.round(units*(c.rate+mi*1.4));
-    return{month:m,units:units,cost:cost,sample:true,
-     verification:{status:"manual-only",diffs:[],ocr:null}};
-   })});
- });
- state.selectedId="sample-1";
- if(!state.appliances.length){
-  state.appliances=[
-   {name:"Air Conditioner (sample)",watts:1500,qty:3,hours:5,reduce:1,sample:true},
-   {name:"Ceiling Fan (sample)",watts:75,qty:30,hours:6,reduce:2,sample:true},
-   {name:"Fridge (sample)",watts:150,qty:4,hours:12,reduce:0,sample:true},
-   {name:"Water Motor (sample)",watts:750,qty:2,hours:2,reduce:1,sample:true}
-  ];
- }
- save();renderAll();renderBuildingSelect(false);renderAppliances();
- toast("Sample demo data loaded — 3 sample campuses × 6 months + sample appliances. It is labelled SAMPLE everywhere.");
- if(typeof buddySay==="function")buddySay("Sample demo data loaded — 3 campuses, 6 months, plus sample appliances, all labelled SAMPLE. Campus A jumped in the latest month; check the red alert.","happy");
-}
-function removeSampleData(){
- state.buildings=state.buildings.filter(function(b){return !b.sample;});
- state.appliances=state.appliances.filter(function(a){return !a.sample;});
- simHours={};
- if(!state.buildings.some(function(b){return b.id===state.selectedId;}))
-  state.selectedId=state.buildings.length?state.buildings[0].id:null;
- save();renderAll();renderBuildingSelect(false);renderAppliances();
- toast("Sample data removed — back to your own data only.");
- if(typeof buddySay==="function")buddySay("Sample data removed. Only your own bills remain — add one whenever you are ready.","guide");
-}
-function renderSampleBar(){
- var box=$("sampleBar");if(!box)return;
- if(hasSampleData()){
-  box.innerHTML='<div class="sample-bar active"><span class="sample-tag">Sample demo data</span><span>Showing <strong>sample</strong> bills for 3 demo campuses × 6 months, plus sample appliances — not your real data. Your own bills, if any, stay separate and unlabelled.</span><span class="spacer"></span><button class="btn secondary small" type="button" id="removeSampleBtn">Remove sample data</button></div>';
- }else{
-  box.innerHTML='<div class="sample-bar"><span><strong>New here?</strong> Try clearly-labelled sample bills — 3 campuses × 6 months, with sample appliances.</span><span class="spacer"></span><button class="btn" type="button" id="loadSampleBtn">View demo data</button></div>';
- }
-}
-document.addEventListener("click",function(ev){
- if(ev.target.closest&&ev.target.closest("#loadSampleBtn"))loadSampleData();
- if(ev.target.closest&&ev.target.closest("#removeSampleBtn"))removeSampleData();
-});
-
 /* ---- dashboard ---- */
 function renderDashboard(){
- renderSampleBar();renderSolar();
+ renderSolar();
  var empty=!hasData();
  var heroText=$("urduHeroText");
  if(heroText)heroText.textContent=empty
-  ?"Add a bill first — then hear it explained in 3 simple points, no reading needed."
-  :"Hear the latest bill explained in 3 simple points — no reading needed.";
+  ?"Add a bill first — then hear it explained in 3 simple Urdu points, no reading needed."
+  :"Hear the latest bill explained in 3 simple Urdu points — no reading needed.";
  $("dashEmpty").innerHTML=empty?emptyHtml("Add your first bill","There is no data here yet — and no fake or sample data either. Add your building and your bill, and the dashboard will show your actual numbers."):"";
  $("dashBody").hidden=empty;
  renderSlab();
@@ -1937,7 +1516,7 @@ function renderPilot(){
  mismatches.sort(function(x,y){return x.bill.month<y.bill.month?1:x.bill.month>y.bill.month?-1:0;});
  var totalBills=state.buildings.reduce(function(t,b){return t+b.bills.length;},0);
  box.innerHTML='<h3>Saylani Pilot Export<span class="unique-tag">Unique</span></h3>'+
-  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, jump %, photo verification, and a sample column marking any demo rows.</p>'+
+  '<p class="hint">For managers: a CSV of every bill entered ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit, jump %, and photo verification.</p>'+
   '<div style="margin:14px 0"><button class="btn" type="button" id="csvBtn">Download pilot CSV</button></div>'+
   '<h3 style="margin-top:18px">Bill-photo mismatches — manager list</h3>'+
   (mismatches.length?mismatches.map(function(x){
@@ -1951,11 +1530,11 @@ function renderPilot(){
 }
 function downloadCsv(){
  function cell(v){var t=String(v==null?"":v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
- var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month","verification","sample"].join(",")];
+ var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month" ,"verification"].join(",")];
  state.buildings.forEach(function(b){
   sortedBills(b).forEach(function(bill,i,arr){
    var prev=arr[i-1],ch=prev?pctChange(bill.units,prev.units):null;
-   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10,billVerification(bill).status,(b.sample||bill.sample)?"sample":""].join(","));
+   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10,billVerification(bill).status].join(","));
   });
  });
  var blob=new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"});
@@ -2028,7 +1607,7 @@ function renderCompare(){
    else if(rank===league.length)badge='<span class="league worst">League #'+rank+' · Highest units/room</span>';
    else badge='<span class="league">League #'+rank+' · units/room</span>';
   }
-  return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+(b.sample?'<span class="sample-tag">Sample</span> ':'')+badge+'</h3>'+
+  return '<div class="bcard'+(selected()&&b.id===selected().id?' selected':'')+'"><h3>'+esc(b.name)+' '+badge+'</h3>'+
    '<div class="month">Latest: '+monthLabel(cur.month)+' · '+esc(b.rooms)+' rooms</div><dl>'+
    '<div><dt>Units</dt><dd>'+fmt(cur.units)+'</dd></div><div><dt>Bill</dt><dd>'+rs(cur.cost)+'</dd></div>'+
    '<div><dt>Rs / Unit</dt><dd>Rs '+fmt1(cpu(cur))+'</dd></div><div><dt>Units / Room</dt><dd>'+fmt1(cur.units/Math.max(1,b.rooms))+'</dd></div></dl>'+flag+
@@ -2209,20 +1788,20 @@ function urduLocalHtml(){
  var b=selected(),a=analyze(b),cur=a.cur;
  if(!cur)return "";
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
- var p1="This month ("+monthLabel(cur.month)+") you used <span class=\"num\">"+fmt(cur.units)+" units</span> and the bill is <span class=\"num\">"+rs(cur.cost)+"</span> — about <span class=\"num\">Rs "+fmt1(cpu(cur))+" per unit</span>.";
+ var p1="اس مہینے ("+monthLabel(cur.month)+") آپ کے <span class=\"num\">"+fmt(cur.units)+" یونٹ</span> آئے ہیں اور بل <span class=\"num\">"+rs(cur.cost)+"</span> ہے، یعنی تقریباً <span class=\"num\">Rs "+fmt1(cpu(cur))+" فی یونٹ</span>۔";
  var p2;
- if(a.jump)p2="That is <span class=\"num\">"+fmt1(a.jump.pct)+"% more</span> than last month's "+fmt(a.prev.units)+" units — an unusual jump. Check the AC, geyser, and meter reading.";
- else if(a.cpuRise)p2="Units are about the same ("+fmt(a.prev.units)+" to "+fmt(cur.units)+"), but the cost per unit rose by <span class=\"num\">"+fmt1(a.cpuRise.pct)+"%</span>. Check the bill charges and taxes.";
- else if(a.prev)p2="Last month was "+fmt(a.prev.units)+" units and this month is "+fmt(cur.units)+" — no unusual jump; usage looks normal.";
- else p2="This is the first bill; month-to-month comparison starts next month.";
- var p3=top?"The biggest saving: run <span class=\"num\">"+esc(top.a.name)+"</span> "+fmt1(top.a.reduce)+" hour(s) less per day — about <span class=\"num\">"+rs(top.rs)+" per month</span>."
-  :"To find savings, add your appliances and their hours in Cause Finder.";
- return "<p>1. "+p1+"</p><p>2. "+p2+"</p><p>3. "+p3+"</p>";
+ if(a.jump)p2="یہ پچھلے مہینے کے "+fmt(a.prev.units)+" یونٹ سے <span class=\"num\">"+fmt1(a.jump.pct)+" فیصد زیادہ</span> ہے — یہ معمول سے بڑا اضافہ ہے۔ اے سی، گیزر اور میٹر ریڈنگ ضرور چیک کریں۔";
+ else if(a.cpuRise)p2="یونٹ تقریباً اتنے ہی ہیں ("+fmt(a.prev.units)+" سے "+fmt(cur.units)+") لیکن فی یونٹ قیمت <span class=\"num\">"+fmt1(a.cpuRise.pct)+" فیصد بڑھ گئی</span> ہے۔ بل کے چارجز اور ٹیکس چیک کریں۔";
+ else if(a.prev)p2="پچھلے مہینے "+fmt(a.prev.units)+" یونٹ تھے، اس مہینے "+fmt(cur.units)+" ہیں — کوئی غیر معمولی اضافہ نہیں، استعمال تقریباً معمول کے مطابق ہے۔";
+ else p2="یہ پہلا بل ہے، اگلے مہینے سے موازنہ شروع ہو جائے گا۔";
+ var p3=top?"سب سے زیادہ بچت <span class=\"num\">"+esc(top.a.name)+"</span> روزانہ "+fmt1(top.a.reduce)+" گھنٹہ کم چلانے سے ہوگی — تقریباً <span class=\"num\">"+rs(top.rs)+" ماہانہ</span>۔"
+  :"بچت کے لیے Cause Finder میں اپنے آلات اور ان کے گھنٹے شامل کریں۔";
+ return "<p>۱۔ "+p1+"</p><p>۲۔ "+p2+"</p><p>۳۔ "+p3+"</p>";
 }
 function renderUrdu(){
  stopUrduSpeech();
  var empty=!hasData();
- $("urduEmpty").innerHTML=empty?emptyHtml("Add a bill for the summary","Add your bill, and its summary will appear here in 3 points, with voice playback and WhatsApp sharing."):"";
+ $("urduEmpty").innerHTML=empty?emptyHtml("Add a bill for the Urdu summary","Add your bill, and its Urdu summary will appear here in 3 points, with voice playback and WhatsApp sharing."):"";
  $("urduBody").hidden=empty;
  if(!empty)$("urduText").innerHTML=urduLocalHtml();
  updateUrduAudioAvailability();
@@ -2240,7 +1819,7 @@ function setUrduSpeechUI(playing){
   btn.disabled=playing;
   btn.classList.toggle("playing",playing);
   btn.setAttribute("aria-pressed",String(playing));
-  $("speakLabel").textContent=playing?"Playing…":"Listen to summary";
+  $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
   stop.hidden=!playing;
  }
  var dash=$("dashUrduSpeakBtn"),dashStop=$("dashUrduStopBtn");
@@ -2248,7 +1827,7 @@ function setUrduSpeechUI(playing){
   dash.disabled=playing;
   dash.classList.toggle("playing",playing);
   dash.setAttribute("aria-pressed",String(playing));
-  $("dashSpeakLabel").textContent=playing?"Playing…":"Listen to summary";
+  $("dashSpeakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
   dashStop.hidden=!playing;
  }
 }
@@ -2275,8 +1854,8 @@ function pickUrduVoice(){
  var voices=[];
  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
  var i,lang;
- for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en-us"||lang==="en-gb")return voices[i];}
- for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en"||lang.indexOf("en-")===0)return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur-pk")return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur"||lang.indexOf("ur-")===0)return voices[i];}
  return null;
 }
 function urduSpeechChunks(){
@@ -2318,34 +1897,35 @@ function speakUrduSummary(){
   return;
  }
  var chunks=urduSpeechChunks();
- if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the summary.","err");return;}
+ if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
  var token=++urduSpeechToken;
+ if(typeof buddySpeechToken!=="undefined"){buddySpeechToken++;buddyPendingSpeech="";}
  var voice=pickUrduVoice();
  setUrduSpeechUI(true);
  showMsg(msg,voice
-  ?"Playing the summary aloud. Press Stop to stop it."
-  :"Playing the summary aloud with this device's default voice. Press Stop to stop it.","info");
+  ?"Playing the Urdu summary aloud. Press Stop to stop it."
+  :"Playing the Urdu summary aloud with this device's default voice, because no Urdu voice was found on it. Press Stop to stop it. If you hear nothing or the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings.","info");
  var remaining=chunks.length;
  function fail(){
   if(token!==urduSpeechToken)return;
   urduSpeechToken++;
   try{window.speechSynthesis.cancel();}catch(e){}
   setUrduSpeechUI(false);
-  showMsg(msg,"Audio could not play on this device. Check that sound is on, then try again — or read the summary above.","err");
+  showMsg(msg,"Audio could not play on this device. Check that sound is on and an Urdu (ur-PK) voice is installed, then try again — or read the summary above.","err");
  }
  function queue(){
   if(token!==urduSpeechToken)return;
   chunks.forEach(function(chunk){
    var utter=new SpeechSynthesisUtterance(chunk);
-   utter.lang="en-US";
+   utter.lang="ur-PK";
    if(voice)utter.voice=voice;
-   utter.rate=0.92;utter.pitch=1;utter.volume=1;
+   utter.rate=1;utter.pitch=1;utter.volume=1;
    utter.onend=function(){
     if(token!==urduSpeechToken)return;
     remaining--;
     if(remaining<=0){
      setUrduSpeechUI(false);
-     showMsg(msg,"Finished playing the summary. Press Listen to summary to hear it again.","ok");
+     showMsg(msg,"Finished playing the Urdu summary. Press Listen in Urdu to hear it again.","ok");
     }
    };
    utter.onerror=function(ev){
@@ -2488,24 +2068,24 @@ $("readPhotoBtn").addEventListener("click",function(){
 
 $("urduGeminiBtn").addEventListener("click",function(){
  var msg=$("urduMsg"),b=selected(),a=analyze(b),cur=a.cur;
- if(!cur){showMsg(msg,"Add a bill first, then the summary can be generated.","err");return;}
+ if(!cur){showMsg(msg,"Add a bill first, then the Urdu summary can be generated.","err");return;}
  stopUrduSpeech();hideMsg($("urduAudioMsg"));
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
  var btn=this;btn.disabled=true;btn.classList.add("loading");
- btn.querySelector("span").textContent="Gemini is writing the summary…";
- var prompt="Write a simple English explanation of this electricity bill in exactly 3 short numbered points. Point 1: this month's usage and amount. Point 2: change versus last month. Point 3: the single highest-saving action. Use ONLY these facts, do not invent any tariff or extra numbers:\nBuilding: "+b.name+"\nMonth: "+monthLabel(cur.month)+"\nUnits: "+cur.units+"\nAmount: Rs "+cur.cost+"\nCost per unit: Rs "+fmt1(cpu(cur))+
+ btn.querySelector("span").textContent="Gemini is writing the Urdu summary…";
+ var prompt="Write a simple Urdu-script explanation of this electricity bill in exactly 3 short numbered points. Point 1: this month's usage and amount. Point 2: change versus last month. Point 3: the single highest-saving action. Use ONLY these facts, do not invent any tariff or extra numbers:\nBuilding: "+b.name+"\nMonth: "+monthLabel(cur.month)+"\nUnits: "+cur.units+"\nAmount: Rs "+cur.cost+"\nCost per unit: Rs "+fmt1(cpu(cur))+
   (a.prev?"\nPrevious month units: "+a.prev.units+"\nPrevious month amount: Rs "+a.prev.cost+"\nUnits change: "+pctText(a.unitChange):"\nNo previous month data.")+
   (top?"\nTop saving action: use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month.":"")+
-  "\nReply in English only.";
+  "\nReply in Urdu script only.";
  callGemini([{text:prompt}],{action:"urdu",facts:{building:b.name,month:monthLabel(cur.month),units:cur.units,amount:cur.cost,previousUnits:a.prev?a.prev.units:null,previousAmount:a.prev?a.prev.cost:null,topAction:top?("use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month"):""}}).then(function(text){
   var lines=text.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
   stopUrduSpeech();
   $("urduText").innerHTML=lines.map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
-  showMsg(msg,"The Gemini summary is ready — press Listen to summary under it to hear this version aloud.","ok");
+  showMsg(msg,"The Gemini Urdu summary is ready — press Listen in Urdu under it to hear this version aloud.","ok");
  }).catch(function(err){
   renderUrdu();
-  showMsg(msg,"The Gemini summary is unavailable right now ("+err.message+") — the built-in summary is shown instead, and Listen to summary still works.","err");
- }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Generate summary with Gemini";});
+  showMsg(msg,"The Gemini summary is unavailable right now ("+err.message+") — the local Urdu summary is shown instead, and Listen in Urdu still works.","err");
+ }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Generate Urdu summary with Gemini";});
 });
 
 /* ---- events ---- */
@@ -2641,16 +2221,16 @@ $("targetChecklist").addEventListener("change",function(ev){
 $("urduSpeakBtn").addEventListener("click",speakUrduSummary);
 $("dashUrduSpeakBtn").addEventListener("click",function(){
  if(!hasData()){
-  showMsg($("dashUrduMsg"),"Add a bill first — then Buddy will read its summary aloud here. Or tap View demo data to hear a sample.","err");
-  if(typeof buddySay==="function")buddySay("Hey! No bill yet, so there is nothing to read. Add a bill first — or view the sample demo data.","worried");
+  showMsg($("dashUrduMsg"),"Add a bill first — then Buddy will read its Urdu summary aloud here.","err");
+  if(typeof buddySay==="function")buddySay("Hey! No bill yet, so there is nothing to read. Add a bill first.","worried");
   return;
  }
  renderUrdu();
  hideMsg($("dashUrduMsg"));
  speakUrduSummary();
 });
-$("dashUrduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen to summary to play the summary again.");});
-$("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen to summary to play the summary again.");});
+$("dashUrduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
+$("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
 $("whatsappBtn").addEventListener("click",function(){
  var b=selected(),a=analyze(b),cur=a.cur;
  if(!cur){showMsg($("urduMsg"),"Add a bill first, then the WhatsApp summary can be created.","err");return;}
@@ -2669,14 +2249,14 @@ function clearData(){
  var btns=document.querySelectorAll("#clearBtn,#clearBtnMobile");
  if(!clearArmed){
   clearArmed=true;
-  btns.forEach(function(b){b.textContent="Are you sure? Delete all data — press again";});
+  btns.forEach(function(b){b.textContent="Are you sure? Delete all data — press again";b.classList.add("clear-armed");});document.querySelector(".topnav").classList.add("clear-armed-bar");
   toast("All data will be deleted and cannot be recovered. Press the button again to confirm.");
   clearTimeout(clearTimer);
-  clearTimer=setTimeout(function(){clearArmed=false;btns.forEach(function(b){b.textContent="Clear my data";});},5000);
+  clearTimer=setTimeout(function(){clearArmed=false;btns.forEach(function(b){b.textContent="Clear my data";b.classList.remove("clear-armed");});document.querySelector(".topnav").classList.remove("clear-armed-bar");},5000);
   return;
  }
  clearArmed=false;clearTimeout(clearTimer);
- btns.forEach(function(b){b.textContent="Clear my data";});
+ btns.forEach(function(b){b.textContent="Clear my data";b.classList.remove("clear-armed");});document.querySelector(".topnav").classList.remove("clear-armed-bar");
  state=emptyState();simHours={};save();clearPhoto();touchedFields={};
  renderAll();renderBuildingSelect(false);renderAppliances();
  hideMsg($("billMsg"));hideMsg($("urduMsg"));
@@ -2685,12 +2265,67 @@ function clearData(){
 }
 document.querySelectorAll("#clearBtn,#clearBtnMobile").forEach(function(b){b.addEventListener("click",clearData);});
 
+/* ---- Downloadable DEMO sample bills (test files only — never added to app data) ---- */
+function downloadSampleBill(monthName,units,cost){
+ var year=new Date().getFullYear();
+ var canvas=document.createElement("canvas");canvas.width=900;canvas.height=1180;
+ var x=canvas.getContext("2d");
+ x.fillStyle="#FFFFFF";x.fillRect(0,0,900,1180);
+ x.fillStyle="#14532D";x.fillRect(0,0,900,170);
+ x.fillStyle="#F98866";x.beginPath();
+ x.moveTo(86,34);x.lineTo(48,96);x.lineTo(78,96);x.lineTo(66,138);x.lineTo(112,80);x.lineTo(82,80);x.lineTo(96,34);x.closePath();x.fill();
+ x.fillStyle="#FFFFFF";x.font="800 44px Arial,sans-serif";x.fillText("Bijli Buddy",140,82);
+ x.font="600 27px Arial,sans-serif";x.fillStyle="#C4D8B8";x.fillText("Demo electricity bill",140,126);
+ x.fillStyle="#B3401E";x.font="800 52px Arial,sans-serif";x.textAlign="center";
+ x.fillText("DEMO / SAMPLE BILL",450,252);
+ x.font="700 30px Arial,sans-serif";x.fillText("NOT A REAL BILL — FOR TESTING ONLY",450,300);
+ x.textAlign="left";
+ var rows=[
+  ["Billing month",monthName+" "+year],
+  ["Units consumed",units+" kWh"],
+  ["Total amount payable","Rs "+cost.toLocaleString("en-US")],
+  ["Rate (amount / units)","Rs "+(cost/units).toFixed(2)+" per unit"]
+ ];
+ var y=390;
+ rows.forEach(function(row,i){
+  x.fillStyle=i%2?"#FFFFFF":"#EDF3E9";x.fillRect(70,y-52,760,104);
+  x.strokeStyle="#B9C4AE";x.lineWidth=2;x.strokeRect(70,y-52,760,104);
+  x.fillStyle="#6B6560";x.font="700 25px Arial,sans-serif";x.fillText(row[0].toUpperCase(),100,y-8);
+  x.fillStyle="#1C1917";x.font="800 42px Arial,sans-serif";x.fillText(row[1],100,y+38);
+  y+=124;
+ });
+ x.fillStyle="#1C1917";x.font="600 27px Arial,sans-serif";
+ x.fillText("Generated by Bijli Buddy so you can test the bill-photo upload.",70,y+30);
+ x.fillText("Upload this image on the Add Bill page and check the values it reads.",70,y+72);
+ /* Diagonal DEMO watermark across the whole bill */
+ x.save();x.translate(450,590);x.rotate(-0.42);
+ x.fillStyle="rgba(179,64,30,0.13)";x.font="800 150px Arial,sans-serif";x.textAlign="center";
+ x.fillText("DEMO",0,-160);x.fillText("DEMO",0,60);x.fillText("DEMO",0,280);
+ x.restore();
+ x.fillStyle="#B3401E";x.font="800 30px Arial,sans-serif";x.textAlign="center";
+ x.fillText("DEMO / SAMPLE — NOT A REAL BILL",450,1132);
+ var fileName="bijli-buddy-demo-bill-"+monthName.toLowerCase()+"-"+year+".png";
+ function save(href){
+  var a=document.createElement("a");a.href=href;a.download=fileName;
+  document.body.appendChild(a);a.click();a.remove();
+  toast("Demo bill downloaded — upload it above to test photo reading.");
+ }
+ if(canvas.toBlob){
+  canvas.toBlob(function(blob){
+   if(!blob){save(canvas.toDataURL("image/png"));return;}
+   var url=URL.createObjectURL(blob);save(url);
+   setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  },"image/png");
+ }else save(canvas.toDataURL("image/png"));
+}
+$("sampleBillNov").addEventListener("click",function(){downloadSampleBill("November",265,14200);});
+$("sampleBillDec").addEventListener("click",function(){downloadSampleBill("December",410,24600);});
+
 /* ---- Buddy guided tour: the mascot guides, step by step, on the real pages ---- */
-var guidePhase=null; /* "offer" | "steps" | "finish" */
+var guidePhase=null; /* "steps" | "finish" */
 var guideIndex=-1;
-var buddyExtraAction=null; /* "sample" | "tour" */
 function guideSteps(){
- var b=selected(),a=analyze(b),cur=a.cur,slab=slabCalc(),sample=hasSampleData();
+ var b=selected(),a=analyze(b),cur=a.cur,slab=slabCalc();
  var costs=applianceCosts(),topCost=null,i;
  for(i=0;i<costs.rows.length;i++)if(costs.rows[i].complete&&costs.rows[i].perHour!==null){topCost=costs.rows[i];break;}
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),topSave=ranked[0],rate=ratePerUnit();
@@ -2704,8 +2339,8 @@ function guideSteps(){
  if(slab.entered&&slab.state==="danger")step2+=" Careful: the slab is already crossed by <strong>"+fmt(Math.abs(slab.left))+" units</strong>.";
  return[
   {page:"add-bill",title:"1st — Add the bill",targets:["#billPhotoBox","#readPhotoBtn"],
-   text:cur?"Upload a <strong>bill photo</strong> — Gemini reads it and I flag any mismatch with a red badge. "+(sample?"Sample: ":"Latest: ")+esc(b.name)+", "+monthLabel(cur.month)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>."
-    :"Upload a <strong>bill photo</strong> or type the units and cost — I flag any number that does not match the photo."},
+   text:cur?"Upload a <strong>bill photo</strong> — Gemini reads it and I flag any mismatch with a red badge. "+"Latest: "+esc(b.name)+", "+monthLabel(cur.month)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>."
+    :"Upload a <strong>bill photo</strong> or type the units and cost — I flag any number that does not match the photo. No bill handy? <strong>Download a sample bill</strong> on this page to test the photo upload."},
   {page:"dashboard",title:"2nd — Spot the jump & slab danger",highlightAll:true,targets:["#alertBox .alert","#slabCard .slab-alert"],
    text:step2},
   {page:"compare",title:"3rd — Compare fairly",targets:["#compareGrid .bcard.selected","#compareGrid .bcard","#compareEmpty .empty"],
@@ -2721,8 +2356,8 @@ function guideSteps(){
     :(cur?"Enter a <strong>Rs saving target</strong>, tick off actions, and move the <strong>What-If sliders</strong> to see the predicted bill change."
     :"Set a monthly <strong>Rs saving target</strong> — I pick the best actions, and the <strong>What-If sliders</strong> show the bill falling.")},
   {page:"urdu",title:"6th — Understand it in Urdu",targets:["#urduSpeakBtn","#urduEmpty .empty"],
-   text:cur?"The whole bill in <strong>3 simple points</strong> — "+fmt(cur.units)+" units, "+rs(cur.cost)+". Press <strong>Listen to summary</strong> to hear it aloud, or send it on WhatsApp."
-    :"The whole bill in <strong>3 simple points</strong>. Press <strong>Listen to summary</strong> to hear it aloud, or send it on WhatsApp."}
+   text:cur?"The whole bill in <strong>3 Urdu points</strong> — "+fmt(cur.units)+" units, "+rs(cur.cost)+". Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."
+    :"The whole bill in <strong>3 Urdu points</strong>. Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."}
  ];
 }
 function guideClearHighlight(){
@@ -2767,66 +2402,46 @@ function guideProgress(nowIndex){
  }).join("");
 }
 function guideChrome(title,html,stepLabel){
- buddyOpen(true);buddyShowSkills(false);
+ buddyOpen(true);
  $("buddyWrap").classList.add("guiding");
  $("buddyTitle").hidden=false;$("buddyTitle").textContent=title;
  $("buddyText").innerHTML=html;
  $("buddyStep").textContent=stepLabel;
  $("buddyActions").hidden=false;
+ if(typeof buddySpeak==="function")buddySpeak(title+". "+buddyPlainText(html));
 }
 function guideShow(scroll){
  var steps=guideSteps();
  guideIndex=Math.max(0,Math.min(steps.length-1,guideIndex));
  var step=steps[guideIndex];
- guidePhase="steps";buddyExtraAction=null;
+ guidePhase="steps";
  $("buddyWrap").classList.remove("celebrating");
  buddySetMood("happy");
  guideChrome(step.title,step.text,"Step "+(guideIndex+1)+"/"+steps.length);
  guideProgress(guideIndex);
  $("buddyBack").hidden=false;$("buddyBack").disabled=guideIndex===0;
- $("buddyExtra").hidden=true;
  $("buddyNext").hidden=false;$("buddyNext").textContent="Next →";
- $("buddySkip").hidden=false;$("buddySkip").textContent="Skip";
  if(currentPage!==step.page){history.replaceState(null,"","#"+step.page);showPage(step.page);}
  requestAnimationFrame(function(){
   var el=guideHighlight(window.innerWidth<=860&&step.targetsMobile?step.targetsMobile:step.targets,step.highlightAll);
   if(scroll!==false)guideScrollTo(el);
  });
 }
-function guideOffer(){
- guidePhase="offer";guideIndex=-1;buddyExtraAction="sample";
- $("buddyWrap").classList.remove("celebrating");
- buddySetMood("happy");
- guideChrome("Hi, I’m Buddy!",
-  "No bills yet. Tap <strong>View demo data</strong> and I’ll guide you with sample numbers — or start anyway and add your own bill.",
-  "Guided tour");
- guideProgress(-1);
- $("buddyBack").hidden=false;$("buddyBack").disabled=true;
- $("buddyExtra").hidden=false;$("buddyExtra").textContent="View demo data";
- $("buddyNext").hidden=false;$("buddyNext").textContent="Start anyway →";
- $("buddySkip").hidden=false;$("buddySkip").textContent="Skip";
- if(currentPage!=="dashboard"){history.replaceState(null,"","#dashboard");showPage("dashboard");}
- requestAnimationFrame(function(){
-  guideScrollTo(guideHighlight(["#loadSampleBtn","#sampleBar .sample-bar"]));
- });
-}
 function guideFinish(){
- guidePhase="finish";buddyExtraAction=null;
+ guidePhase="finish";
  buddySetMood("happy");
  guideChrome("That’s it!",
   "<strong>That’s it — now try it yourself!</strong> Add your own bill, or keep exploring. I’ll be right here if a number looks wrong.",
   "Tour complete");
  guideProgress(guideSteps().length);
  $("buddyBack").hidden=false;$("buddyBack").disabled=false;
- $("buddyExtra").hidden=true;
  $("buddyNext").hidden=false;$("buddyNext").textContent="Finish ✓";
- $("buddySkip").hidden=true;
  $("buddyWrap").classList.add("celebrating");
  guideClearHighlight();
 }
 function guideEnd(mode){
  var wasGuiding=!!guidePhase;
- guidePhase=null;guideIndex=-1;buddyExtraAction=null;
+ guidePhase=null;guideIndex=-1;
  guideClearHighlight();
  $("buddyWrap").classList.remove("guiding","celebrating");
  $("buddyTitle").hidden=true;$("buddyProgress").hidden=true;
@@ -2834,22 +2449,19 @@ function guideEnd(mode){
  if(mode==="silent"||!wasGuiding)return;
  buddySavePrefs({tourDone:true});
  if(mode==="finish")buddySay("Tour complete. Start by adding your first bill — I will be right here if a number looks wrong.","happy");
- else if(mode==="skip")buddySay("Tour skipped. Tap me any time and I will explain the page you are on.","guide");
+ else if(mode==="close")buddySay("Guide closed. Tap me any time and I will explain the page you are on.","guide");
 }
 function startGuide(at){
  buddySavePrefs({dismissed:false});
  buddyOpen(true);
- if(!hasData()){guideOffer();return;}
  guideIndex=Number(at)||0;
  guideShow(true);
 }
 function guideOnRenderAll(){
- if(guidePhase==="offer"&&hasData()){guideIndex=0;guideShow(true);return;}
  if(guidePhase==="steps")guideShow(false);
 }
 function guideNext(){
- if(guidePhase==="offer"){guideIndex=0;guideShow(true);}
- else if(guidePhase==="steps"){
+ if(guidePhase==="steps"){
   if(guideIndex>=guideSteps().length-1)guideFinish();
   else{guideIndex++;guideShow(true);}
  }
@@ -2864,14 +2476,6 @@ document.querySelectorAll("[data-guide-start]").forEach(function(el){
 });
 $("buddyNext").addEventListener("click",guideNext);
 $("buddyBack").addEventListener("click",guideBack);
-$("buddySkip").addEventListener("click",function(){if(guidePhase)guideEnd("skip");});
-$("buddyExtra").addEventListener("click",function(){
- if(buddyExtraAction==="tour"){startGuide(0);return;}
- if(buddyExtraAction==="sample"){
-  loadSampleData(); /* renderAll advances the offer into step 1 */
-  if(guidePhase==="offer"){guideIndex=0;guideShow(true);}
- }
-});
 $("buddyProgress").addEventListener("click",function(ev){
  var dot=ev.target.closest("[data-guide-goto]");if(!dot)return;
  guideIndex=Number(dot.getAttribute("data-guide-goto"))||0;
@@ -2879,7 +2483,7 @@ $("buddyProgress").addEventListener("click",function(ev){
 });
 document.addEventListener("keydown",function(ev){
  if(!guidePhase)return;
- if(ev.key==="Escape"){guideEnd("skip");return;}
+ if(ev.key==="Escape"){guideEnd("close");return;}
  if(ev.target&&ev.target.closest&&ev.target.closest("input,textarea,select"))return;
  if(ev.key==="ArrowRight"){ev.preventDefault();guideNext();}
  else if(ev.key==="ArrowLeft"){ev.preventDefault();guideBack();}
@@ -2895,9 +2499,11 @@ var BUDDY_PAGE_TIPS={
  "compare":"Compare buildings fairly by units per room — a bigger building should not look worse just because of its size.",
  "cause":"Cause Finder ranks every appliance by cost per hour, per day, and per month. The biggest money eater comes first.",
  "target":"Set a monthly saving target in Rs, then tick off the actions. Move the What-If sliders to see the bill fall.",
- "urdu":"Here is your bill in 3 simple points. Press Listen to summary to hear it, or send it on WhatsApp."
+ "urdu":"Here is your bill in 3 Urdu points. Press Listen in Urdu to hear it, or send it on WhatsApp."
 };
 var BUDDY_FIELD_TIPS={
+ signInEmail:"Enter the email you signed up with — or tap Use demo account below.",
+ signInPassword:"Your password stays in this browser. The demo password is demo1234.",
  signUpName:"Tell me your name — your workspace will be yours alone.",
  signUpEmail:"Use a real-looking email; each account keeps its own bills.",
  signUpPassword:"At least 6 characters, please.",
@@ -2928,6 +2534,84 @@ function buddySavePrefs(patch){
  var p=buddyPrefs();for(var k in patch)p[k]=patch[k];
  storageSet(buddyPrefsKey(),JSON.stringify(p));return p;
 }
+/* ---- Buddy voice guide: always ON for everyone (no buttons), full volume, slightly faster.
+   Browsers block speech before the first tap/keypress, so the first message waits
+   and is read right after that first interaction; later messages read automatically. ---- */
+var buddyInteracted=false,buddyPendingSpeech="",buddySpeechToken=0,buddyLastSpoken="",buddyLastSpokenAt=0;
+function buddyVoiceOn(){return true;} /* voice guide is always on; there is no toggle button */
+function buddyVoiceSync(){}
+function buddyPlainText(html){
+ var d=document.createElement("div");d.innerHTML=String(html||"");
+ return (d.textContent||"").replace(/\s+/g," ").trim();
+}
+function buddyCurrentText(){
+ var title=$("buddyTitle"),parts=[];
+ if(title&&!title.hidden&&title.textContent.trim())parts.push(title.textContent.trim());
+ var text=($("buddyText").textContent||"").replace(/\s+/g," ").trim();
+ if(text)parts.push(text);
+ return parts.join(". ");
+}
+function buddyStopSpeech(){
+ buddySpeechToken++;buddyPendingSpeech="";
+ if(typeof speechAvailable==="function"&&speechAvailable()&&!urduSpeaking){
+  try{window.speechSynthesis.cancel();}catch(e){}
+ }
+}
+function pickBuddyVoice(){
+ var voices=[];
+ try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
+ var i,lang;
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en-us"||lang==="en-gb")return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en"||lang.indexOf("en-")===0)return voices[i];}
+ return null;
+}
+function buddySpeakNow(text){
+ if(!text||typeof speechAvailable!=="function"||!speechAvailable())return;
+ var token=++buddySpeechToken;
+ var voice=pickBuddyVoice();
+ var sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+ function queue(){
+  if(token!==buddySpeechToken)return;
+  sentences.forEach(function(sentence){
+   var s=sentence.trim();if(!s)return;
+   var utter=new SpeechSynthesisUtterance(s);
+   utter.lang="en-US";
+   if(voice)utter.voice=voice;
+   utter.volume=1;utter.rate=1.08;utter.pitch=1;
+   utter.onerror=function(){};
+   window.speechSynthesis.speak(utter);
+  });
+  try{if(window.speechSynthesis.paused)window.speechSynthesis.resume();}catch(e){}
+ }
+ if(window.speechSynthesis.speaking||window.speechSynthesis.pending||window.speechSynthesis.paused){
+  try{window.speechSynthesis.cancel();}catch(e){}
+  setTimeout(queue,80);
+ }else queue();
+}
+function buddySpeak(text,force){
+ text=buddyPlainText(text);
+ if(!text)return;
+ buddyVoiceSync();
+ if(!force&&!buddyVoiceOn())return;
+ if($("buddyBubble").hidden)return;
+ var now=Date.now();
+ if(!force&&text===buddyLastSpoken&&now-buddyLastSpokenAt<9000)return;
+ if(!force&&typeof urduSpeaking!=="undefined"&&urduSpeaking)return; /* never talk over the Urdu summary */
+ buddyLastSpoken=text;buddyLastSpokenAt=now;
+ if(!buddyInteracted&&!force){buddyPendingSpeech=text;return;}
+ buddyPendingSpeech="";
+ buddySpeakNow(text);
+}
+function buddyUnlockVoice(ev){
+ if(buddyInteracted)return;
+ buddyInteracted=true;
+ if(buddyPendingSpeech&&buddyVoiceOn()&&!$("buddyBubble").hidden){
+  var text=buddyPendingSpeech;buddyPendingSpeech="";
+  buddySpeakNow(text);
+ }
+}
+document.addEventListener("pointerdown",buddyUnlockVoice,true);
+document.addEventListener("keydown",buddyUnlockVoice,true);
 function buddySetMood(mood){$("buddyWrap").setAttribute("data-mood",mood||"guide");}
 function buddyOpen(open){
  $("buddyBubble").hidden=!open;
@@ -2935,16 +2619,6 @@ function buddyOpen(open){
 }
 function buddySay(text,mood,opts){
  opts=opts||{};
- if(!guidePhase&&!opts.force){
-  var gstyle=buddyStudioSettings().style;
-  if(gstyle==="silent"||(gstyle==="error"&&mood!=="angry"&&mood!=="worried")){
-   /* Silent: no bubble at all. Error Alert: only mistakes speak up. */
-   buddySetMood(mood||"guide");
-   clearTimeout(buddyRevertTimer);
-   buddyRevertTimer=setTimeout(function(){buddySetMood("guide");},4000);
-   return;
-  }
- }
  if(guidePhase){
   /* Mid-guide, reactions change Buddy's face only — the step text and buttons stay. */
   buddySetMood(mood||"happy");
@@ -2963,65 +2637,20 @@ function buddySay(text,mood,opts){
  buddyOpen(true);
  buddySetMood(mood||"guide");
  $("buddyText").textContent=text;
+ buddySpeak(text);
  $("buddyTitle").hidden=true;$("buddyProgress").hidden=true;
- $("buddyActions").hidden=true;$("buddyStep").textContent="";buddyExtraAction=null;
+ $("buddyActions").hidden=true;$("buddyStep").textContent="";
  clearTimeout(buddyRevertTimer);
  if(mood==="angry"||mood==="worried"||mood==="happy")buddySuppressTipsUntil=Date.now()+6500;
  if((mood==="angry"||mood==="worried"||mood==="happy")&&!opts.sticky){
   buddyRevertTimer=setTimeout(function(){
    if(guidePhase)return;
    buddySetMood("guide");
-   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.";
+   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.";
   },7000);
  }
 }
-
-/* ---- Buddy voice: tap-to-speak English guide (Web Speech API), never auto-plays ---- */
-var buddySpeaking=false;
-function buddyVoiceOff(){return !!buddyPrefs().voiceOff;}
-function buddyVoiceUi(){
- var m=$("buddyMute"),l=$("buddyListen");if(!m||!l)return;
- var off=buddyVoiceOff();
- m.textContent=off?"Voice: Off":"Voice: On";m.setAttribute("aria-pressed",String(off));
- l.textContent=buddySpeaking?"⏹ Stop":"🔊 Listen";l.setAttribute("aria-pressed",String(buddySpeaking));
- $("buddyWrap").classList.toggle("speaking",buddySpeaking);
-}
-function buddyStopVoice(){
- buddySpeaking=false;
- try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
- buddyVoiceUi();
-}
-function buddySpeakGuide(){
- if(buddyVoiceOff()){toast("Buddy voice is off. Turn Voice: On in Buddy's bubble to hear the guide.");return;}
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-  toast("Voice is not supported in this browser. You can still read Buddy's guide.");return;}
- if(buddySpeaking){buddyStopVoice();return;}
- var title=$("buddyTitle").hidden?"":$("buddyTitle").textContent+". ";
- var text=(title+$("buddyText").textContent).replace(/\s+/g," ").trim();
- if(!text)return;
- try{window.speechSynthesis.cancel();}catch(e){}
- var u=new SpeechSynthesisUtterance(text);
- u.lang="en-US";u.rate=1.02;u.pitch=1.25; /* Buddy's own bright mascot voice */
- try{
-  var vs=window.speechSynthesis.getVoices()||[];
-  var v=vs.filter(function(x){return /^en[-_]/i.test(x.lang||"");})
-          .sort(function(a,b){return (/en[-_]US/i.test(b.lang)?1:0)-(/en[-_]US/i.test(a.lang)?1:0);})[0];
-  if(v)u.voice=v;
- }catch(e){}
- u.onend=u.onerror=function(){buddySpeaking=false;buddyVoiceUi();};
- buddySpeaking=true;buddyVoiceUi();
- window.speechSynthesis.speak(u);
-}
-$("buddyListen").addEventListener("click",buddySpeakGuide);
-$("buddyMute").addEventListener("click",function(){
- var off=!buddyVoiceOff();buddySavePrefs({voiceOff:off});
- if(off)buddyStopVoice();buddyVoiceUi();
- toast(off?"Buddy voice off.":"Buddy voice on — tap Buddy to hear the guide.");
-});
-window.addEventListener("pagehide",buddyStopVoice);
-buddyVoiceUi();
 function buddyOnPage(id){
- buddyStopVoice();
  if(guidePhase||!currentUser)return;
  if(buddyPrefs().dismissed)return;
  buddySay(BUDDY_PAGE_TIPS[id]||BUDDY_PAGE_TIPS.dashboard,"guide");
@@ -3036,8 +2665,8 @@ function buddyOnMsg(el,text,kind){
   var line;
   if(/wrong password/i.test(text))line="Hey! Wrong password — check it and try again.";
   else if(/mismatch|differ from the bill photo/i.test(text))line="Hey! Those numbers don't match the bill photo. Check again before saving.";
-  else if(/no account found/i.test(text))line="Hey! Sign up first, or login as guest.";
-  else if(/already exists/i.test(text))line="Hey! That email already has an account. Use a different email, or login as guest.";
+  else if(/no account found/i.test(text))line="Hey! No account for that email. Sign up first, or use the demo account.";
+  else if(/already exists/i.test(text))line="Hey! That email already has an account. Sign in instead.";
   else if(/storage is full|blocked/i.test(text))line="Careful — that could not be saved. Free up browser storage, then try again.";
   else if(/gemini|photo|unavailable|not an image/i.test(text))line="Hmm, photo reading is unavailable right now. Enter the values manually — that always works.";
   else line="Hey! Check that again — "+text.charAt(0).toLowerCase()+text.slice(1);
@@ -3051,16 +2680,16 @@ function buddyOnSignIn(user){
  var prefs=buddyPrefs();
  if(prefs.dismissed){buddyOpen(false);buddySetMood("guide");return;}
  if(!prefs.tourDone){startGuide(0);return;}
- buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm "+buddyName()+" — I'll guide you step by step.","happy");
+ buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm Buddy — I'll guide you step by step.","happy");
 }
 function buddyOnSignOut(){
  guideEnd("silent");
  if(buddyPrefs().dismissed){buddyOpen(false);return;}
- buddySay("Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.","guide");
+ buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","guide");
 }
 $("buddyClose").addEventListener("click",function(){
- buddyStopVoice();
  if(guidePhase){guideEnd("silent");buddySavePrefs({tourDone:true});}
+ buddyStopSpeech();
  buddySavePrefs({dismissed:true});
  buddyOpen(false);buddySetMood("guide");
  toast("Buddy minimized — tap Buddy any time for guidance.");
@@ -3070,24 +2699,16 @@ $("buddyBtn").addEventListener("click",function(){
   buddyOpen(true);buddySetMood("happy");
   var el=document.querySelector(".guide-highlight");
   if(el)guideScrollTo(el);
-  buddySpeakGuide();
   return;
  }
- var open=$("buddyBubble").hidden;
- if(!open){buddyShowSkills($("buddySkills").hidden);return;}
- if(open){
+ /* No menu: tapping Buddy shows the guide directly (signed in) or the welcome message. */
+ if(currentUser){buddyClickCount++;startGuide(0);return;}
+ if($("buddyBubble").hidden){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
-  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.","happy",{force:true});
-  buddyShowSkills(true);
-  if(currentUser){
-   buddyShowSkills(true);
-   buddyExtraAction="tour";
-   $("buddyActions").hidden=false;
-   $("buddyBack").hidden=true;$("buddyNext").hidden=true;$("buddySkip").hidden=true;
-   $("buddyExtra").hidden=false;$("buddyExtra").textContent="▶ Guided tour";
-  }
+  buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","happy",{force:true});
  }else{
+  buddyStopSpeech();
   buddySavePrefs({dismissed:true});
   buddyOpen(false);buddySetMood("guide");
  }
@@ -3096,38 +2717,6 @@ document.addEventListener("focusin",function(ev){
  if(guidePhase||buddyPrefs().dismissed||Date.now()<buddySuppressTipsUntil)return;
  var id=ev.target&&ev.target.id;
  if(id&&BUDDY_FIELD_TIPS[id])buddySay(BUDDY_FIELD_TIPS[id],"guide");
-});
-
-/* Buddy hints for options: focusing a nav tab or main action explains it. */
-var BUDDY_OPTION_TIPS={
- "dashboard":"Dashboard option: your latest bill, jump alerts, and slab danger warning.",
- "add-bill":"Add Bill option: enter a bill, or let Gemini read its photo.",
- "compare":"Compare option: buildings and months side by side, ranked by units per room.",
- "cause":"Cause Finder option: see which appliance eats the most money.",
- "target":"Target Plan option: set a saving target and try What-If sliders.",
- "urdu":"Summary option: your bill in 3 simple points, with voice playback."
-};
-document.addEventListener("focusin",function(ev){
- if(guidePhase||buddyPrefs().dismissed)return;
- var a=ev.target&&ev.target.closest?ev.target.closest("[data-page-link]"):null;
- if(a&&BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")])
-  buddySay(BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")],"guide");
-});
-
-/* Buddy skills menu */
-function buddyShowSkills(show){var el=$("buddySkills");if(el)el.hidden=!show||!!guidePhase;}
-$("buddySkills").addEventListener("click",function(ev){
- var b=ev.target.closest("[data-skill]");if(!b)return;
- var k=b.getAttribute("data-skill");
- if(k==="tour"){buddyShowSkills(false);startGuide(0);}
- else if(k==="hear"){buddySpeakGuide();}
- else if(k==="options"){
-  buddySay("Tap or focus any tab or option and I will explain it. This page: "+(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard),"guide",{force:true});
-  buddyShowSkills(true);buddySpeakGuide();
- }else if(k==="watch"){
-  buddySay("I watch your numbers as you type. If a value does not match your bill photo, or a field looks wrong, I will warn you right away.","happy",{force:true});
-  buddyShowSkills(true);buddySpeakGuide();
- }
 });
 /* Eyes + head follow the cursor (fine pointers only); blink periodically. */
 (function(){
@@ -3157,147 +2746,21 @@ $("buddySkills").addEventListener("click",function(ev){
 })();
 
 
+buddyVoiceSync();
 if(buddyPrefs().dismissed)buddyOpen(false);
-
-
-/* ---- Mascot Studio: persona name, skin, outfit, guiding style, reactions ---- */
-var STUDIO_KEY="bijli-buddy-mascot-studio-v1";
-var BUDDY_SKINS={
- green:["#2ECC71","#15965A"],purple:["#B388FF","#7C4DFF"],blue:["#35B6E9","#1B8FC7"],
- gold:["#FFD23F","#E8A90C"],slate:["#7C8DA6","#475569"],pink:["#F78FB3","#E75480"]
-};
-var buddyStudioSaved=null,buddyStudioDraft=null,buddyReactionTimer=null;
-function buddyStudioDefaults(){return{name:"Buddy",skin:"blue",outfit:"headset",style:"full"};}
-function buddyStudioSettings(){
- if(buddyStudioSaved)return buddyStudioSaved;
- var d=buddyStudioDefaults();
- try{var raw=storageGet(STUDIO_KEY);if(raw){var p=JSON.parse(raw);
-  if(p&&typeof p==="object"){
-   if(typeof p.name==="string"&&p.name.trim())d.name=p.name.trim().slice(0,20);
-   if(BUDDY_SKINS[p.skin])d.skin=p.skin;
-   if(["auto","headset","glasses","star","crown","tophat"].indexOf(p.outfit)>=0)d.outfit=p.outfit;
-   if(["full","error","silent"].indexOf(p.style)>=0)d.style=p.style;
-  }}}catch(e){}
- buddyStudioSaved=d;return d;
-}
-function buddyName(){return buddyStudioSettings().name||"Buddy";}
-function buddyApplyStudio(st){
- var skin=BUDDY_SKINS[st.skin]||BUDDY_SKINS.blue;
- document.documentElement.style.setProperty("--buddy-skin",skin[0]);
- document.documentElement.style.setProperty("--buddy-skin2",skin[1]);
- $("buddyWrap").setAttribute("data-accessory",st.outfit);
- $("buddyName").textContent=st.name;
- $("buddySkillsHead").textContent=st.name+" can";
- $("buddyBtn").setAttribute("aria-label",st.name+", your guide. Tap for guidance, long-press for Mascot Studio.");
-}
-function buddyStudioSyncPanel(st){
- $("studioName").value=st.name;
- Array.prototype.forEach.call(document.querySelectorAll("#studioSkins .studio-swatch"),function(b){
-  b.setAttribute("aria-pressed",String(b.getAttribute("data-skin")===st.skin));});
- Array.prototype.forEach.call(document.querySelectorAll("#studioOutfits .studio-chip"),function(b){
-  b.setAttribute("aria-pressed",String(b.getAttribute("data-outfit")===st.outfit));});
- Array.prototype.forEach.call(document.querySelectorAll("#studioStyles .studio-chip"),function(b){
-  b.setAttribute("aria-pressed",String(b.getAttribute("data-style")===st.style));});
-}
-function buddyStudioOpen(open){
- var panel=$("buddyStudio");
- if(open){
-  buddyStudioDraft=JSON.parse(JSON.stringify(buddyStudioSettings()));
-  buddyStudioSyncPanel(buddyStudioDraft);
-  $("studioStatus").textContent="";
-  buddyOpen(false);buddyShowSkills(false);
- }
- panel.hidden=!open;
- $("buddyGear").setAttribute("aria-expanded",String(!!open));
- if(!open){
-  /* Closed without saving: preview changes revert to the saved look. */
-  buddyApplyStudio(buddyStudioSettings());
-  if(buddyStudioSettings().style==="full"&&!buddyPrefs().dismissed&&!guidePhase)buddyOpen(true);
- }
-}
-$("buddyGear").addEventListener("click",function(){buddyStudioOpen($("buddyStudio").hidden);});
-$("studioClose").addEventListener("click",function(){buddyStudioOpen(false);});
-$("studioName").addEventListener("input",function(){
- if(!buddyStudioDraft)return;
- buddyStudioDraft.name=this.value.trim().slice(0,20)||"Buddy";
- buddyApplyStudio(buddyStudioDraft);
-});
-$("studioSkins").addEventListener("click",function(ev){
- var b=ev.target.closest("[data-skin]");if(!b||!buddyStudioDraft)return;
- buddyStudioDraft.skin=b.getAttribute("data-skin");
- buddyStudioSyncPanel(buddyStudioDraft);buddyApplyStudio(buddyStudioDraft);
-});
-$("studioOutfits").addEventListener("click",function(ev){
- var b=ev.target.closest("[data-outfit]");if(!b||!buddyStudioDraft)return;
- buddyStudioDraft.outfit=b.getAttribute("data-outfit");
- buddyStudioSyncPanel(buddyStudioDraft);buddyApplyStudio(buddyStudioDraft);
-});
-$("studioStyles").addEventListener("click",function(ev){
- var b=ev.target.closest("[data-style]");if(!b||!buddyStudioDraft)return;
- buddyStudioDraft.style=b.getAttribute("data-style");
- buddyStudioSyncPanel(buddyStudioDraft);
-});
-$("studioSave").addEventListener("click",function(){
- if(!buddyStudioDraft)return;
- buddyStudioDraft.name=($("studioName").value.trim().slice(0,20))||"Buddy";
- buddyStudioSaved=JSON.parse(JSON.stringify(buddyStudioDraft));
- storageSet(STUDIO_KEY,JSON.stringify(buddyStudioSaved));
- buddyApplyStudio(buddyStudioSaved);
- $("studioStatus").textContent="Saved — "+buddyStudioSaved.name+" will look like this on every page.";
- toast("Mascot saved site-wide.");
- setTimeout(function(){
-  buddyStudioOpen(false);
-  if(buddyStudioSaved.style==="full"){
-   buddySay("Hi! I'm "+buddyName()+". This is my new look — I'll guide you on every page.","happy",{force:true});
-  }
- },650);
-});
-var BUDDY_REACTIONS={
- hi:{mood:"happy",line:"Hi there! Great to see you."},
- privacy:{mood:"guide",line:"Privacy mode — your bills stay in this browser, and I look away."},
- angry:{mood:"angry",line:"Hey! That number looks wrong. Check it again."},
- confetti:{mood:"happy",line:"Confetti! Bill saved, target hit — well done."},
- wink:{mood:"happy",line:"Wink — I have got your back on every page."}
-};
-function buddyReact(name){
- var r=BUDDY_REACTIONS[name];if(!r)return;
- var wrap=$("buddyWrap");
- wrap.setAttribute("data-reaction",name);
- buddySetMood(r.mood);
- $("studioStatus").textContent=r.line;
- clearTimeout(buddyReactionTimer);
- buddyReactionTimer=setTimeout(function(){
-  wrap.removeAttribute("data-reaction");buddySetMood("guide");
- },2600);
-}
-$("studioReactions").addEventListener("click",function(ev){
- var b=ev.target.closest("[data-reaction]");if(!b)return;
- buddyReact(b.getAttribute("data-reaction"));
-});
-/* Long-press the mascot to open Mascot Studio; a normal tap keeps the skills menu. */
-(function(){
- var btn=$("buddyBtn"),timer=null,longPressed=false;
- btn.addEventListener("pointerdown",function(){
-  longPressed=false;
-  timer=setTimeout(function(){longPressed=true;buddyStudioOpen(true);},600);
- });
- ["pointerup","pointerleave","pointercancel"].forEach(function(t){
-  btn.addEventListener(t,function(){clearTimeout(timer);});
- });
- btn.addEventListener("click",function(ev){
-  if(longPressed){ev.stopImmediatePropagation();ev.preventDefault();longPressed=false;}
- },true);
-})();
-buddyApplyStudio(buddyStudioSettings());
-if(buddyStudioSettings().style!=="full")buddyOpen(false);
+else buddySpeak(buddyCurrentText()); /* queued until the first tap/keypress, then read aloud */
 
 /* ---- auth (local-only demo auth) ---- */
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
-function setAuthTab(){
- $("signUpForm").hidden=false;
- $("authHeading").textContent="Create your account";
- $("authSub").textContent="Your own workspace, your own bills — Buddy will guide you.";
+function setAuthTab(signUp){
+ $("tabSignIn").setAttribute("aria-selected",String(!signUp));
+ $("tabSignUp").setAttribute("aria-selected",String(signUp));
+ $("signInForm").hidden=signUp;$("signUpForm").hidden=!signUp;
+ $("authHeading").textContent=signUp?"Create your account":"Welcome back";
+ $("authSub").textContent=signUp?"Your own workspace, your own bills — Buddy will guide you.":"Sign in to your workspace.";
 }
+$("tabSignIn").addEventListener("click",function(){setAuthTab(false);$("signInEmail").focus();});
+$("tabSignUp").addEventListener("click",function(){setAuthTab(true);$("signUpName").focus();});
 function signInUser(user,welcome){
  currentUser=user;
  storageSet(SESSION_KEY,user.id);
@@ -3329,14 +2792,25 @@ function signOutUser(){
  renderAppliances();
  renderAll();
  $("sideUser").innerHTML="";
- setAuthTab();
- hideMsg($("signUpMsg"));
+ setAuthTab(false);
+ hideMsg($("signInMsg"));hideMsg($("signUpMsg"));
  $("authScreen").hidden=false;document.body.classList.add("buddy-auth");
  if(typeof buddyOnSignOut==="function")buddyOnSignOut();
- $("signUpName").focus();
+ $("signInEmail").focus();
  toast("Signed out. Your data stays saved in your account in this browser.");
 }
 $("signOutBtn").addEventListener("click",signOutUser);
+$("signInForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var email=$("signInEmail").value.trim().toLowerCase(),password=$("signInPassword").value,msg=$("signInMsg");
+ if(!validEmail(email)){showMsg(msg,"Enter a valid email address.","err");$("signInEmail").focus();return;}
+ if(!password){showMsg(msg,"Enter your password.","err");$("signInPassword").focus();return;}
+ var user=loadUsers().filter(function(u){return u.email===email;})[0];
+ if(!user){showMsg(msg,"No account found for this email. Sign up first, or use the demo account below.","err");return;}
+ if(user.passHash!==hashPassword(email,password)){showMsg(msg,"Wrong password for this email. Check it and try again.","err");$("signInPassword").focus();return;}
+ hideMsg(msg);
+ signInUser(user,"Welcome back, "+esc(user.name)+".");
+});
 $("signUpForm").addEventListener("submit",function(ev){
  ev.preventDefault();
  var name=$("signUpName").value.trim(),email=$("signUpEmail").value.trim().toLowerCase(),password=$("signUpPassword").value,msg=$("signUpMsg");
@@ -3345,7 +2819,7 @@ $("signUpForm").addEventListener("submit",function(ev){
  if(password.length<6){showMsg(msg,"Choose a password of at least 6 characters.","err");$("signUpPassword").focus();return;}
  var users=loadUsers();
  if(users.some(function(u){return u.email===email;})){
-  showMsg(msg,"An account with this email already exists. Use a different email, or login as guest below.","err");return;
+  showMsg(msg,"An account with this email already exists. Sign in instead.","err");return;
  }
  var user={id:"u-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e6).toString(36),
   name:name,email:email,passHash:hashPassword(email,password)};
@@ -3354,9 +2828,12 @@ $("signUpForm").addEventListener("submit",function(ev){
  hideMsg(msg);
  signInUser(user,"Account created — welcome, "+esc(name)+". Your workspace starts empty; add your first bill.");
 });
-$("guestLoginBtn").addEventListener("click",function(){
- var user={id:"guest-user",name:"Guest",email:"guest"};
- signInUser(user,"Welcome, Guest. Add your first bill to get started.");
+$("demoLoginBtn").addEventListener("click",function(){
+ $("signInEmail").value=DEMO_EMAIL;
+ $("signInPassword").value=DEMO_PASSWORD;
+ setAuthTab(false);
+ var user=loadUsers().filter(function(u){return u.email===DEMO_EMAIL;})[0];
+ if(user)signInUser(user,"Signed in with the demo account.");
 });
 
 /* ---- init ---- */
@@ -3366,53 +2843,10 @@ renderBuildingSelect(false);
 renderAppliances();
 renderAll();
 var sessionId=storageGet(SESSION_KEY);
-var sessionUser=sessionId==="guest-user"?{id:"guest-user",name:"Guest",email:"guest"}:(sessionId?loadUsers().filter(function(u){return u.id===sessionId;})[0]:null);
+var sessionUser=sessionId?loadUsers().filter(function(u){return u.id===sessionId;})[0]:null;
 if(sessionUser)signInUser(sessionUser);
 else{$("authScreen").hidden=false;showPage("dashboard");}
 })();
-
-/* ---- Quick Jump Cause Finder ---- */
-var QC_APPS=[
- {id:"ac",name:"AC 1.5 ton",watts:1800,note:"assumed 1,800W"},
- {id:"fridge",name:"Fridge",watts:150,note:"assumed 150W — enter compressor hours"},
- {id:"motor",name:"Water motor",watts:750,note:"assumed 750W (1 HP)"},
- {id:"lights",name:"Lights LED ×10",watts:100,note:"assumed 10W × 10 = 100W"},
- {id:"fans",name:"Fans ×4",watts:300,note:"assumed 75W × 4 = 300W"},
- {id:"washer",name:"Washing machine",watts:500,note:"assumed 500W"}
-];
-function qcRender(){
- var grid=$("qcGrid"); if(!grid||grid.children.length)return;
- grid.innerHTML=QC_APPS.map(function(a){
-  return '<div class="qc-row"><label for="qc-'+a.id+'">'+a.name+'<span class="watt">'+a.note+'</span></label>'+
-  '<input type="number" id="qc-'+a.id+'" min="0" max="24" step="any" inputmode="decimal" placeholder="hours/day" aria-label="'+a.name+' hours per day"></div>';
- }).join("");
- QC_APPS.forEach(function(a){$("qc-"+a.id).addEventListener("input",qcCalc);});
- $("qcRate").addEventListener("input",qcCalc);
-}
-function qcCalc(){
- var rows=QC_APPS.map(function(a){
-  var h=parseFloat($("qc-"+a.id).value);
-  if(!(h>0))return null;
-  if(h>24)h=24;
-  return {name:a.name,hours:h,units:a.watts*h*30/1000};
- }).filter(Boolean);
- var out=$("qcOut");
- if(!rows.length){out.innerHTML='<p class="qc-empty">Nothing entered yet. Type the hours for any appliance above and a chart of estimated monthly units will appear here.</p>';return;}
- rows.sort(function(x,y){return y.units-x.units;});
- var max=rows[0].units,total=rows.reduce(function(t,r){return t+r.units;},0);
- var rate=parseFloat($("qcRate").value);
- var chart='<div class="qc-chart" role="img" aria-label="Estimated monthly units, highest is '+esc(rows[0].name)+'">'+rows.map(function(r,i){
-  return '<div class="qc-bar-row'+(i===0?' top':'')+'"><span>'+esc(r.name)+(i===0?'<span class="mujrim">BIGGEST CULPRIT</span>':'')+'</span>'+
-  '<span class="qc-track"><i style="width:'+Math.max(2,r.units/max*100)+'%"></i></span>'+
-  '<span class="units">'+fmt1(r.units)+' units</span></div>';
- }).join("")+'</div>';
- var summary='<div class="qc-summary">Estimated total: <strong>'+fmt1(total)+' units / month</strong>'+
-  (rate>0?' ≈ <strong>Rs '+fmt(total*rate)+'</strong>':'')+
-  '. <strong>'+esc(rows[0].name)+'</strong> is costing you the most'+
-  (rate>0?' — about Rs '+fmt(rows[0].units*rate)+' / month on its own.':'. Enter your bill rate above to see the cost in Rs.')+'</div>';
- out.innerHTML=chart+summary;
-}
-qcRender();
 </script>
 </body>
 </html>
