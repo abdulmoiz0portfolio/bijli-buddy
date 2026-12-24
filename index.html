@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#14532D">
-<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, Buddy superhero guide, mismatch guard, Urdu summary with audio, solar payback.">
+<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, Buddy superhero guide, mismatch guard, bill summary with audio, solar payback.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Bijli Buddy — Understand your bill, save electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,15 +70,20 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
 .hint{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.55}
 
-/* Empty state */
-.empty{border:1.5px dashed #B9C4AE;background:#fff;border-radius:0;padding:44px 28px;text-align:center}
-.empty .ico{width:56px;height:56px;border-radius:0;background:var(--greenbg);display:grid;place-items:center;margin:0 auto 16px}
-.empty .ico svg{width:28px;height:28px}
-.empty h2{margin:0;font-size:24px;letter-spacing:-.02em}
-.empty p{margin:10px auto 20px;color:var(--muted);font-weight:500;line-height:1.6;max-width:480px}
-.flow-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.flow-steps span{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:8px 14px;font-size:13px;font-weight:700;color:#44403C}
-.flow-steps b{color:var(--green)}
+/* Empty state — soft panel, no boxes: intro left, vertical timeline right */
+.empty{background:linear-gradient(135deg,#fff 55%,var(--greenbg));border:1px solid var(--line);border-radius:10px!important;box-shadow:var(--shadow);padding:36px;text-align:left;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.empty .ico{width:72px;height:72px;border-radius:10px!important;background:var(--greenbg);display:grid;place-items:center;margin:0 0 18px}
+.empty .ico svg{width:56px;height:56px}
+.empty h2{margin:0;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;line-height:1.15}
+.empty p{margin:12px 0 22px;color:var(--muted);font-weight:500;line-height:1.65;max-width:460px}
+.empty .btn{border-radius:8px!important;padding:14px 22px}
+.flow-steps{list-style:none;margin:0;padding:4px 0 4px 6px;position:relative}
+.flow-steps::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;width:2px;background:linear-gradient(180deg,var(--sage),var(--green));opacity:.55}
+.flow-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;font-size:15px;font-weight:600;color:#44403C}
+.flow-steps .dot{position:relative;z-index:1;width:28px;height:28px;flex:0 0 auto;border-radius:50%!important;background:#fff;border:2px solid var(--sage);color:var(--green);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.flow-steps li:first-child .dot{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 5px rgba(161,190,149,.35)}
+.flow-steps li:first-child{color:var(--ink);font-weight:800}
+@media(max-width:760px){.empty{grid-template-columns:1fr;gap:26px;padding:28px 22px}}
 
 /* Dashboard */
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -222,9 +227,32 @@ td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
 .cost-totals.over strong{color:var(--red)}
 @media(max-width:640px){.cost-stats{grid-template-columns:1fr 1fr}.cost-monthly .amt{font-size:20px}.cost-stat .value{font-size:16px}}
 
+
+/* Quick Jump Cause Finder — hours in, units bar chart out */
+.qc{background:#fff;border:1px solid var(--line);border-radius:10px!important;box-shadow:var(--shadow);padding:26px;margin-bottom:14px}
+.qc h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:18px}
+.qc-row{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #EFEDE4}
+.qc-row label{font-weight:700;font-size:15px}
+.qc-row .watt{display:block;color:var(--muted);font-weight:500;font-size:12.5px;margin-top:2px}
+.qc-row input{border-radius:8px!important;text-align:center;padding:10px 8px}
+.qc-rate{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.qc-rate input{width:130px;border-radius:8px!important;text-align:center}
+.qc-chart{margin-top:22px;display:grid;gap:12px}
+.qc-bar-row{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.qc-track{height:20px;background:#EFEDE4;border-radius:6px!important;overflow:hidden}
+.qc-track i{display:block;height:100%;background:var(--sage);border-radius:6px!important;transition:width .45s var(--ease)}
+.qc-bar-row.top .qc-track i{background:#C0392B}
+.qc-bar-row .units{text-align:right;font-variant-numeric:tabular-nums}
+.mujrim{display:inline-block;background:#C0392B;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:5px!important;padding:3px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.qc-summary{margin-top:20px;background:var(--greenbg);border-radius:8px!important;padding:16px 18px;font-size:15.5px;line-height:1.65;font-weight:600}
+.qc-summary strong{color:var(--green2)}
+.qc-empty{margin-top:20px;color:var(--muted);font-weight:500;line-height:1.6}
+@media(max-width:760px){.qc{padding:20px}.qc-grid{grid-template-columns:1fr}.qc-bar-row{grid-template-columns:104px 1fr 78px;font-size:13px}}
+
 /* Urdu */
 .urdu-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);padding:30px}
-.urdu-text{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(18px,3vw,22px);line-height:2.4;font-weight:600}
+.urdu-text{text-align:left;font-size:clamp(17px,2.6vw,20px);line-height:1.75;font-weight:600}
 .urdu-text p{margin:0 0 6px}.urdu-text .num{color:var(--green);font-weight:700}
 .urdu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .urdu-audio{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
@@ -410,7 +438,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 @media(max-width:640px){
  .form-grid{grid-template-columns:1fr}.cause-kpis{grid-template-columns:1fr}
  .app-row{grid-template-columns:1fr 1fr 1fr}.app-row .field:first-child{grid-column:1/-1}
- .card{padding:18px}.urdu-card{padding:20px}.empty{padding:32px 18px}
+ .card{padding:18px}.urdu-card{padding:20px}
  table{min-width:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}
  tr{border:1px solid var(--line);border-radius:0;padding:10px 14px;margin-bottom:10px}
  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:14px;text-align:right;white-space:normal}
@@ -482,10 +510,8 @@ body{background-color:#F3F1E9;background-image:radial-gradient(rgba(20,83,45,.05
 .urdu-hero{background:linear-gradient(120deg,#14532D,#0A2E18);box-shadow:0 18px 36px -20px rgba(14,61,32,.6)}
 input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{background:#FCFBF7;border-color:#D8D3C2}
 input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 0 0 4px rgba(161,190,149,.45),inset 4px 0 0 var(--coral)}
-.empty{border:1.5px solid #B9C4AE;background:linear-gradient(160deg,#FFFFFF,#EDF3E9);box-shadow:inset 0 5px 0 var(--sage),0 16px 34px -22px rgba(14,61,32,.45)}
 .empty .ico{width:84px;height:84px;background:transparent}
 .empty .ico svg{width:84px;height:84px}
-.flow-steps span{background:#fff;border-color:#B9C4AE;box-shadow:0 6px 14px -10px rgba(14,61,32,.5)}
 .sample-bar{box-shadow:inset 5px 0 0 #D9A441}
 .sample-bar.active{box-shadow:inset 5px 0 0 var(--amber)}
 /* Urdu letter card */
@@ -495,7 +521,7 @@ input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 
 .urdu-letter-head h3{margin:0;font-size:17px;letter-spacing:-.01em}
 .urdu-letter-head p{margin:2px 0 0;color:#C4D8B8;font-size:13px;font-weight:600}
 .urdu-letter-head .letter-chip{margin-left:auto;background:rgba(249,136,102,.25);border:1px solid rgba(249,136,102,.7);color:#FFE3D3;font-size:11.5px;font-weight:800;padding:6px 10px;white-space:nowrap}
-.urdu-text{padding:26px 30px 10px;background-color:#FFFBF1;background-image:repeating-linear-gradient(180deg,transparent 0 52px,rgba(161,190,149,.20) 52px 53px);font-size:clamp(20px,3vw,24px)}
+.urdu-text{padding:26px 30px 10px;background-color:#FFFBF1;font-size:clamp(17px,2.6vw,20px)}
 .urdu-audio{margin-top:0;border-top:1px solid #E7DFC8;padding:20px 24px 24px;background:#FFFBF1}
 .urdu-side{box-shadow:inset 5px 0 0 var(--coral),0 14px 30px -20px rgba(28,25,23,.35)}
 .urdu-actions .btn svg{width:20px;height:20px;flex:0 0 auto}
@@ -615,14 +641,14 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
  <section class="auth-hero">
   <div class="auth-brand"><span class="mark"><svg viewBox="0 0 24 24" fill="#F98866" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span>Bijli Buddy<small>Your electricity bill companion</small></span></div>
   <h1 class="auth-headline">Understand your bill, <span class="accent">save electricity.</span></h1>
-  <p class="auth-sub">Add a bill, spot the jump, and hear the whole thing in Urdu — Buddy guides you at every step.</p>
+  <p class="auth-sub">Add a bill, spot the jump, and hear the whole summary read aloud — Buddy guides you at every step.</p>
   <div class="auth-features">
    <div class="auth-feature"><span class="fico coral"><svg viewBox="0 0 24 24" fill="none" stroke="#F98866" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="miter"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="#F98866"/></svg></span>
     <div><h3>Slab Danger Alert</h3><p>Warns you before crossing your slab limit makes the whole bill much more expensive.</p></div></div>
    <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>
     <div><h3>Bill-photo mismatch guard</h3><p>Gemini reads your bill photo and flags any entered number that does not match it.</p></div></div>
    <div class="auth-feature"><span class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="#A1BE95" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4z" fill="#A1BE95" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18 7a7.5 7.5 0 0 1 0 10"/></svg></span>
-    <div><h3>Listen in Urdu</h3><p>Hear your bill explained in 3 simple Urdu points, or send it on WhatsApp.</p></div></div>
+    <div><h3>Listen to summary</h3><p>Hear your bill explained in 3 simple points, or send it on WhatsApp.</p></div></div>
   </div>
   <div class="auth-hero-spacer"></div>
   <div class="auth-buddy-space" aria-hidden="true"></div>
@@ -674,14 +700,14 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
 
  <!-- DASHBOARD -->
  <section class="page" id="page-dashboard">
-  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen in Urdu</span></div></div>
+  <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p><div class="head-chips"><span class="coral">Jump alerts</span><span>Slab danger</span><span>Listen to summary</span></div></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
   <div class="urdu-hero">
-   <div><h2>Listen to your bill in Urdu</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple Urdu points — no reading needed.</p></div>
+   <div><h2>Listen to your bill summary</h2><p id="urduHeroText">Hear the latest bill explained in 3 simple points — no reading needed.</p></div>
    <div class="hero-actions">
-    <button class="btn urdu-listen" id="dashUrduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="dashSpeakLabel">Listen in Urdu</span></button>
+    <button class="btn urdu-listen" id="dashUrduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="dashSpeakLabel">Listen to summary</span></button>
     <button class="btn urdu-stop" id="dashUrduStopBtn" type="button" hidden>Stop</button>
-    <a class="btn secondary" href="#urdu">Open Urdu Summary</a>
+    <a class="btn secondary" href="#urdu">Open Summary</a>
    </div>
    <div class="msg" id="dashUrduMsg" role="status" aria-live="polite"></div>
   </div>
@@ -697,7 +723,7 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
     <div class="card"><h3 id="chartTitle">Units by month</h3><p class="hint">A red bar marks an unusual jump (20% or more above the previous month).</p><div id="chartBox"></div></div>
     <div><div id="alertBox"></div>
      <div class="card" style="margin-top:14px"><h3>Next step</h3><p class="hint" id="dashNext"></p>
-     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#cause">Cause Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Urdu Summary</a></div></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#cause">Cause Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Summary</a></div></div>
     </div>
    </div>
    <div class="card" style="margin-top:14px" id="budgetCard"></div>
@@ -755,6 +781,13 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
  <!-- CAUSE FINDER -->
  <section class="page" id="page-cause">
   <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p><div class="head-chips"><span class="coral">Biggest money eater</span><span>Rs / hour · day · month</span><span>Ghost load check</span></div></div></div>
+  <div class="qc" id="quickCause">
+   <h3>Quick check — what is costing you the most?</h3>
+   <p class="hint">Enter how many hours a day each appliance runs. The inputs start empty — no sample numbers are pre-filled. Estimates use the wattage assumptions shown below, over a 30-day month: units = watts × hours × 30 ÷ 1000.</p>
+   <div class="qc-grid" id="qcGrid"></div>
+   <div class="qc-rate"><label for="qcRate">Estimated rate (Rs/unit)</label><input type="number" id="qcRate" min="0" step="any" inputmode="decimal" placeholder="from your bill"><span class="hint">Enter the rate from your bill (total Rs ÷ units). Leave it empty to see units only — no tariff is guessed.</span></div>
+   <div id="qcOut"><p class="qc-empty">Nothing entered yet. Type the hours for any appliance above and a chart of estimated monthly units will appear here.</p></div>
+  </div>
   <div id="causeEmpty"></div>
   <div id="causeBody" hidden>
    <div class="two-col">
@@ -799,25 +832,25 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
 
  <!-- URDU -->
  <section class="page" id="page-urdu">
-  <div class="page-head"><div><h1>Urdu Summary</h1><p>A plain Urdu summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 Urdu points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
+  <div class="page-head"><div><h1>Summary</h1><p>A plain summary of your bill in 3 points — read it, listen to it, or send it on WhatsApp.</p><div class="head-chips"><span>3 simple points</span><span class="coral">Listen aloud</span><span>WhatsApp ready</span></div></div></div>
   <div id="urduEmpty"></div>
   <div id="urduBody" hidden>
    <div class="two-col">
-    <div class="urdu-card"><div class="urdu-letter-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F98866"/><path d="M17.5 3l.7 1.8L20 5.5l-1.8.7L17.5 8l-.7-1.8L15 5.5l1.8-.7L17.5 3z" fill="#A1BE95"/></svg><div><h3>Your bill, in Urdu</h3><p>Read it like a letter — or press play and listen.</p></div><span class="letter-chip">3 points</span></div><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div>
+    <div class="urdu-card"><div class="urdu-letter-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#F98866"/><path d="M17.5 3l.7 1.8L20 5.5l-1.8.7L17.5 8l-.7-1.8L15 5.5l1.8-.7L17.5 3z" fill="#A1BE95"/></svg><div><h3>Your bill, in plain words</h3><p>Read it like a letter — or press play and listen.</p></div><span class="letter-chip">3 points</span></div><div class="urdu-text" id="urduText" lang="en"></div>
      <div class="urdu-audio">
       <div class="urdu-audio-row">
-       <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen in Urdu</span></button>
+       <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen to summary</span></button>
        <button class="btn urdu-stop" id="urduStopBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>Stop</span></button>
       </div>
-      <p class="hint" style="margin:10px 0 0">Audio plays the Urdu summary shown above aloud — the local version or the Gemini version, whichever is on screen.</p>
+      <p class="hint" style="margin:10px 0 0">Audio reads the summary shown above aloud — the built-in version or the Gemini version, whichever is on screen.</p>
       <div class="msg" id="urduAudioMsg" role="status" aria-live="polite"></div>
      </div>
     </div>
     <div class="card urdu-side"><h3>What would you like to do with this summary?</h3>
-     <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
+     <p class="hint">Press <strong>Listen to summary</strong> under the summary to hear it aloud. The summary is ready instantly; the Gemini version runs through the app backend — nothing for you to set up.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
       <button class="btn wa" id="whatsappBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/><path d="M8.5 9.5c.5 2.5 3.5 5.5 6 6l1.5-1.5 2.5 1c-.3 1.5-1.5 2.5-3 2.5C10 17 7 14 6.5 8.5 6.5 7 7.5 5.8 9 5.5l1 2.5L8.5 9.5z" fill="currentColor" stroke="none"/></svg>Send summary on WhatsApp</button>
-      <button class="btn secondary" id="urduGeminiBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#F98866"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#14532D"/></svg><span>Generate Urdu summary with Gemini</span></button>
+      <button class="btn secondary" id="urduGeminiBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" fill="#F98866"/><path d="M19 15l.8 2.7L22.5 18.5l-2.7.8L19 22l-.8-2.7-2.7-.8 2.7-.8L19 15z" fill="#14532D"/></svg><span>Generate summary with Gemini</span></button>
      </div>
      <div class="msg" id="urduMsg" role="status"></div>
     </div>
@@ -924,7 +957,7 @@ var PAGES=[
  {id:"compare",label:"Compare",icon:'<path d="M5 20V10M12 20V4M19 20v-7"/>'},
  {id:"cause",label:"Cause Finder",icon:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>'},
  {id:"target",label:"Target Plan",icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'},
- {id:"urdu",label:"Urdu Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
+ {id:"urdu",label:"Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
 ];
 var PRESETS=[{name:"AC",watts:1500},{name:"Fridge",watts:150},{name:"Water Motor",watts:750},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
 
@@ -1253,9 +1286,9 @@ function pageFromHash(){return (location.hash||"").replace("#","");}
 window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
 
 function emptyHtml(title,text,cta){
- return '<div class="empty"><div class="ico"><svg viewBox="0 0 140 140" aria-hidden="true">   <g class="buddy-bob">    <circle class="buddy-glow" cx="70" cy="58" r="52"/>    <g class="buddy-cape" aria-hidden="true">     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#0E3D20"/>     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>    </g>    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>    <g>     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M42 52q9-5 17-1M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>     <g>      <circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/>      <circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/>     </g>     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>     <path d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>    </g>    <g class="buddy-arm" aria-hidden="true">     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>    </g>    <g class="buddy-fist" aria-hidden="true">     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>    </g>   </g>  </svg></div>'+
- '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+
- '<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Urdu summary</span></div></div>';
+ return '<div class="empty"><div class="empty-intro"><div class="ico"><svg viewBox="0 0 140 140" aria-hidden="true">   <g class="buddy-bob">    <circle class="buddy-glow" cx="70" cy="58" r="52"/>    <g class="buddy-cape" aria-hidden="true">     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#0E3D20"/>     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>    </g>    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>    <g>     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M42 52q9-5 17-1M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>     <g>      <circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/>      <circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/>     </g>     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>     <path d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>    </g>    <g class="buddy-arm" aria-hidden="true">     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>    </g>    <g class="buddy-fist" aria-hidden="true">     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>    </g>   </g>  </svg></div>'+
+ '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+'</div>'+
+ '<ol class="flow-steps" aria-label="How Bijli Buddy works"><li><span class="dot">1</span>Add a bill</li><li><span class="dot">2</span>Spot the jump</li><li><span class="dot">3</span>Compare</li><li><span class="dot">4</span>Find the cause</li><li><span class="dot">5</span>Set a target</li><li><span class="dot">6</span>Summary</li></ol></div>';
 }
 
 /* ---- slab danger alert ---- */
@@ -1425,8 +1458,8 @@ function renderDashboard(){
  var empty=!hasData();
  var heroText=$("urduHeroText");
  if(heroText)heroText.textContent=empty
-  ?"Add a bill first — then hear it explained in 3 simple Urdu points, no reading needed."
-  :"Hear the latest bill explained in 3 simple Urdu points — no reading needed.";
+  ?"Add a bill first — then hear it explained in 3 simple points, no reading needed."
+  :"Hear the latest bill explained in 3 simple points — no reading needed.";
  $("dashEmpty").innerHTML=empty?emptyHtml("Add your first bill","There is no data here yet — and no fake or sample data either. Add your building and your bill, and the dashboard will show your actual numbers."):"";
  $("dashBody").hidden=empty;
  renderSlab();
@@ -1819,20 +1852,20 @@ function urduLocalHtml(){
  var b=selected(),a=analyze(b),cur=a.cur;
  if(!cur)return "";
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
- var p1="اس مہینے ("+monthLabel(cur.month)+") آپ کے <span class=\"num\">"+fmt(cur.units)+" یونٹ</span> آئے ہیں اور بل <span class=\"num\">"+rs(cur.cost)+"</span> ہے، یعنی تقریباً <span class=\"num\">Rs "+fmt1(cpu(cur))+" فی یونٹ</span>۔";
+ var p1="This month ("+monthLabel(cur.month)+") you used <span class=\"num\">"+fmt(cur.units)+" units</span> and the bill is <span class=\"num\">"+rs(cur.cost)+"</span> — about <span class=\"num\">Rs "+fmt1(cpu(cur))+" per unit</span>.";
  var p2;
- if(a.jump)p2="یہ پچھلے مہینے کے "+fmt(a.prev.units)+" یونٹ سے <span class=\"num\">"+fmt1(a.jump.pct)+" فیصد زیادہ</span> ہے — یہ معمول سے بڑا اضافہ ہے۔ اے سی، گیزر اور میٹر ریڈنگ ضرور چیک کریں۔";
- else if(a.cpuRise)p2="یونٹ تقریباً اتنے ہی ہیں ("+fmt(a.prev.units)+" سے "+fmt(cur.units)+") لیکن فی یونٹ قیمت <span class=\"num\">"+fmt1(a.cpuRise.pct)+" فیصد بڑھ گئی</span> ہے۔ بل کے چارجز اور ٹیکس چیک کریں۔";
- else if(a.prev)p2="پچھلے مہینے "+fmt(a.prev.units)+" یونٹ تھے، اس مہینے "+fmt(cur.units)+" ہیں — کوئی غیر معمولی اضافہ نہیں، استعمال تقریباً معمول کے مطابق ہے۔";
- else p2="یہ پہلا بل ہے، اگلے مہینے سے موازنہ شروع ہو جائے گا۔";
- var p3=top?"سب سے زیادہ بچت <span class=\"num\">"+esc(top.a.name)+"</span> روزانہ "+fmt1(top.a.reduce)+" گھنٹہ کم چلانے سے ہوگی — تقریباً <span class=\"num\">"+rs(top.rs)+" ماہانہ</span>۔"
-  :"بچت کے لیے Cause Finder میں اپنے آلات اور ان کے گھنٹے شامل کریں۔";
- return "<p>۱۔ "+p1+"</p><p>۲۔ "+p2+"</p><p>۳۔ "+p3+"</p>";
+ if(a.jump)p2="That is <span class=\"num\">"+fmt1(a.jump.pct)+"% more</span> than last month's "+fmt(a.prev.units)+" units — an unusual jump. Check the AC, geyser, and meter reading.";
+ else if(a.cpuRise)p2="Units are about the same ("+fmt(a.prev.units)+" to "+fmt(cur.units)+"), but the cost per unit rose by <span class=\"num\">"+fmt1(a.cpuRise.pct)+"%</span>. Check the bill charges and taxes.";
+ else if(a.prev)p2="Last month was "+fmt(a.prev.units)+" units and this month is "+fmt(cur.units)+" — no unusual jump; usage looks normal.";
+ else p2="This is the first bill; month-to-month comparison starts next month.";
+ var p3=top?"The biggest saving: run <span class=\"num\">"+esc(top.a.name)+"</span> "+fmt1(top.a.reduce)+" hour(s) less per day — about <span class=\"num\">"+rs(top.rs)+" per month</span>."
+  :"To find savings, add your appliances and their hours in Cause Finder.";
+ return "<p>1. "+p1+"</p><p>2. "+p2+"</p><p>3. "+p3+"</p>";
 }
 function renderUrdu(){
  stopUrduSpeech();
  var empty=!hasData();
- $("urduEmpty").innerHTML=empty?emptyHtml("Add a bill for the Urdu summary","Add your bill, and its Urdu summary will appear here in 3 points, with voice playback and WhatsApp sharing."):"";
+ $("urduEmpty").innerHTML=empty?emptyHtml("Add a bill for the summary","Add your bill, and its summary will appear here in 3 points, with voice playback and WhatsApp sharing."):"";
  $("urduBody").hidden=empty;
  if(!empty)$("urduText").innerHTML=urduLocalHtml();
  updateUrduAudioAvailability();
@@ -1850,7 +1883,7 @@ function setUrduSpeechUI(playing){
   btn.disabled=playing;
   btn.classList.toggle("playing",playing);
   btn.setAttribute("aria-pressed",String(playing));
-  $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
+  $("speakLabel").textContent=playing?"Playing…":"Listen to summary";
   stop.hidden=!playing;
  }
  var dash=$("dashUrduSpeakBtn"),dashStop=$("dashUrduStopBtn");
@@ -1858,7 +1891,7 @@ function setUrduSpeechUI(playing){
   dash.disabled=playing;
   dash.classList.toggle("playing",playing);
   dash.setAttribute("aria-pressed",String(playing));
-  $("dashSpeakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
+  $("dashSpeakLabel").textContent=playing?"Playing…":"Listen to summary";
   dashStop.hidden=!playing;
  }
 }
@@ -1885,8 +1918,8 @@ function pickUrduVoice(){
  var voices=[];
  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
  var i,lang;
- for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur-pk")return voices[i];}
- for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur"||lang.indexOf("ur-")===0)return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en-us"||lang==="en-gb")return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="en"||lang.indexOf("en-")===0)return voices[i];}
  return null;
 }
 function urduSpeechChunks(){
@@ -1928,26 +1961,26 @@ function speakUrduSummary(){
   return;
  }
  var chunks=urduSpeechChunks();
- if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
+ if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the summary.","err");return;}
  var token=++urduSpeechToken;
  var voice=pickUrduVoice();
  setUrduSpeechUI(true);
  showMsg(msg,voice
-  ?"Playing the Urdu summary aloud. Press Stop to stop it."
-  :"Playing the Urdu summary aloud with this device's default voice, because no Urdu voice was found on it. Press Stop to stop it. If you hear nothing or the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings.","info");
+  ?"Playing the summary aloud. Press Stop to stop it."
+  :"Playing the summary aloud with this device's default voice. Press Stop to stop it.","info");
  var remaining=chunks.length;
  function fail(){
   if(token!==urduSpeechToken)return;
   urduSpeechToken++;
   try{window.speechSynthesis.cancel();}catch(e){}
   setUrduSpeechUI(false);
-  showMsg(msg,"Audio could not play on this device. Check that sound is on and an Urdu (ur-PK) voice is installed, then try again — or read the summary above.","err");
+  showMsg(msg,"Audio could not play on this device. Check that sound is on, then try again — or read the summary above.","err");
  }
  function queue(){
   if(token!==urduSpeechToken)return;
   chunks.forEach(function(chunk){
    var utter=new SpeechSynthesisUtterance(chunk);
-   utter.lang="ur-PK";
+   utter.lang="en-US";
    if(voice)utter.voice=voice;
    utter.rate=0.92;utter.pitch=1;utter.volume=1;
    utter.onend=function(){
@@ -1955,7 +1988,7 @@ function speakUrduSummary(){
     remaining--;
     if(remaining<=0){
      setUrduSpeechUI(false);
-     showMsg(msg,"Finished playing the Urdu summary. Press Listen in Urdu to hear it again.","ok");
+     showMsg(msg,"Finished playing the summary. Press Listen to summary to hear it again.","ok");
     }
    };
    utter.onerror=function(ev){
@@ -2098,24 +2131,24 @@ $("readPhotoBtn").addEventListener("click",function(){
 
 $("urduGeminiBtn").addEventListener("click",function(){
  var msg=$("urduMsg"),b=selected(),a=analyze(b),cur=a.cur;
- if(!cur){showMsg(msg,"Add a bill first, then the Urdu summary can be generated.","err");return;}
+ if(!cur){showMsg(msg,"Add a bill first, then the summary can be generated.","err");return;}
  stopUrduSpeech();hideMsg($("urduAudioMsg"));
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
  var btn=this;btn.disabled=true;btn.classList.add("loading");
- btn.querySelector("span").textContent="Gemini is writing the Urdu summary…";
- var prompt="Write a simple Urdu-script explanation of this electricity bill in exactly 3 short numbered points. Point 1: this month's usage and amount. Point 2: change versus last month. Point 3: the single highest-saving action. Use ONLY these facts, do not invent any tariff or extra numbers:\nBuilding: "+b.name+"\nMonth: "+monthLabel(cur.month)+"\nUnits: "+cur.units+"\nAmount: Rs "+cur.cost+"\nCost per unit: Rs "+fmt1(cpu(cur))+
+ btn.querySelector("span").textContent="Gemini is writing the summary…";
+ var prompt="Write a simple English explanation of this electricity bill in exactly 3 short numbered points. Point 1: this month's usage and amount. Point 2: change versus last month. Point 3: the single highest-saving action. Use ONLY these facts, do not invent any tariff or extra numbers:\nBuilding: "+b.name+"\nMonth: "+monthLabel(cur.month)+"\nUnits: "+cur.units+"\nAmount: Rs "+cur.cost+"\nCost per unit: Rs "+fmt1(cpu(cur))+
   (a.prev?"\nPrevious month units: "+a.prev.units+"\nPrevious month amount: Rs "+a.prev.cost+"\nUnits change: "+pctText(a.unitChange):"\nNo previous month data.")+
   (top?"\nTop saving action: use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month.":"")+
-  "\nReply in Urdu script only.";
+  "\nReply in English only.";
  callGemini([{text:prompt}],{action:"urdu",facts:{building:b.name,month:monthLabel(cur.month),units:cur.units,amount:cur.cost,previousUnits:a.prev?a.prev.units:null,previousAmount:a.prev?a.prev.cost:null,topAction:top?("use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month"):""}}).then(function(text){
   var lines=text.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
   stopUrduSpeech();
   $("urduText").innerHTML=lines.map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
-  showMsg(msg,"The Gemini Urdu summary is ready — press Listen in Urdu under it to hear this version aloud.","ok");
+  showMsg(msg,"The Gemini summary is ready — press Listen to summary under it to hear this version aloud.","ok");
  }).catch(function(err){
   renderUrdu();
-  showMsg(msg,"The Gemini summary is unavailable right now ("+err.message+") — the local Urdu summary is shown instead, and Listen in Urdu still works.","err");
- }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Generate Urdu summary with Gemini";});
+  showMsg(msg,"The Gemini summary is unavailable right now ("+err.message+") — the built-in summary is shown instead, and Listen to summary still works.","err");
+ }).then(function(){btn.disabled=false;btn.classList.remove("loading");btn.querySelector("span").textContent="Generate summary with Gemini";});
 });
 
 /* ---- events ---- */
@@ -2251,7 +2284,7 @@ $("targetChecklist").addEventListener("change",function(ev){
 $("urduSpeakBtn").addEventListener("click",speakUrduSummary);
 $("dashUrduSpeakBtn").addEventListener("click",function(){
  if(!hasData()){
-  showMsg($("dashUrduMsg"),"Add a bill first — then Buddy will read its Urdu summary aloud here. Or tap View demo data to hear a sample.","err");
+  showMsg($("dashUrduMsg"),"Add a bill first — then Buddy will read its summary aloud here. Or tap View demo data to hear a sample.","err");
   if(typeof buddySay==="function")buddySay("Hey! No bill yet, so there is nothing to read. Add a bill first — or view the sample demo data.","worried");
   return;
  }
@@ -2259,8 +2292,8 @@ $("dashUrduSpeakBtn").addEventListener("click",function(){
  hideMsg($("dashUrduMsg"));
  speakUrduSummary();
 });
-$("dashUrduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
-$("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
+$("dashUrduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen to summary to play the summary again.");});
+$("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen to summary to play the summary again.");});
 $("whatsappBtn").addEventListener("click",function(){
  var b=selected(),a=analyze(b),cur=a.cur;
  if(!cur){showMsg($("urduMsg"),"Add a bill first, then the WhatsApp summary can be created.","err");return;}
@@ -2331,8 +2364,8 @@ function guideSteps(){
     :(cur?"Enter a <strong>Rs saving target</strong>, tick off actions, and move the <strong>What-If sliders</strong> to see the predicted bill change."
     :"Set a monthly <strong>Rs saving target</strong> — I pick the best actions, and the <strong>What-If sliders</strong> show the bill falling.")},
   {page:"urdu",title:"6th — Understand it in Urdu",targets:["#urduSpeakBtn","#urduEmpty .empty"],
-   text:cur?"The whole bill in <strong>3 Urdu points</strong> — "+fmt(cur.units)+" units, "+rs(cur.cost)+". Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."
-    :"The whole bill in <strong>3 Urdu points</strong>. Press <strong>Listen in Urdu</strong> to hear it aloud, or send it on WhatsApp."}
+   text:cur?"The whole bill in <strong>3 simple points</strong> — "+fmt(cur.units)+" units, "+rs(cur.cost)+". Press <strong>Listen to summary</strong> to hear it aloud, or send it on WhatsApp."
+    :"The whole bill in <strong>3 simple points</strong>. Press <strong>Listen to summary</strong> to hear it aloud, or send it on WhatsApp."}
  ];
 }
 function guideClearHighlight(){
@@ -2505,7 +2538,7 @@ var BUDDY_PAGE_TIPS={
  "compare":"Compare buildings fairly by units per room — a bigger building should not look worse just because of its size.",
  "cause":"Cause Finder ranks every appliance by cost per hour, per day, and per month. The biggest money eater comes first.",
  "target":"Set a monthly saving target in Rs, then tick off the actions. Move the What-If sliders to see the bill fall.",
- "urdu":"Here is your bill in 3 Urdu points. Press Listen in Urdu to hear it, or send it on WhatsApp."
+ "urdu":"Here is your bill in 3 simple points. Press Listen to summary to hear it, or send it on WhatsApp."
 };
 var BUDDY_FIELD_TIPS={
  signInEmail:"Enter the email you signed up with — or tap Use demo account below.",
@@ -2775,6 +2808,49 @@ var sessionUser=sessionId?loadUsers().filter(function(u){return u.id===sessionId
 if(sessionUser)signInUser(sessionUser);
 else{$("authScreen").hidden=false;showPage("dashboard");}
 })();
+
+/* ---- Quick Jump Cause Finder ---- */
+var QC_APPS=[
+ {id:"ac",name:"AC 1.5 ton",watts:1800,note:"assumed 1,800W"},
+ {id:"fridge",name:"Fridge",watts:150,note:"assumed 150W — enter compressor hours"},
+ {id:"motor",name:"Water motor",watts:750,note:"assumed 750W (1 HP)"},
+ {id:"lights",name:"Lights LED ×10",watts:100,note:"assumed 10W × 10 = 100W"},
+ {id:"fans",name:"Fans ×4",watts:300,note:"assumed 75W × 4 = 300W"},
+ {id:"washer",name:"Washing machine",watts:500,note:"assumed 500W"}
+];
+function qcRender(){
+ var grid=$("qcGrid"); if(!grid||grid.children.length)return;
+ grid.innerHTML=QC_APPS.map(function(a){
+  return '<div class="qc-row"><label for="qc-'+a.id+'">'+a.name+'<span class="watt">'+a.note+'</span></label>'+
+  '<input type="number" id="qc-'+a.id+'" min="0" max="24" step="any" inputmode="decimal" placeholder="hours/day" aria-label="'+a.name+' hours per day"></div>';
+ }).join("");
+ QC_APPS.forEach(function(a){$("qc-"+a.id).addEventListener("input",qcCalc);});
+ $("qcRate").addEventListener("input",qcCalc);
+}
+function qcCalc(){
+ var rows=QC_APPS.map(function(a){
+  var h=parseFloat($("qc-"+a.id).value);
+  if(!(h>0))return null;
+  if(h>24)h=24;
+  return {name:a.name,hours:h,units:a.watts*h*30/1000};
+ }).filter(Boolean);
+ var out=$("qcOut");
+ if(!rows.length){out.innerHTML='<p class="qc-empty">Nothing entered yet. Type the hours for any appliance above and a chart of estimated monthly units will appear here.</p>';return;}
+ rows.sort(function(x,y){return y.units-x.units;});
+ var max=rows[0].units,total=rows.reduce(function(t,r){return t+r.units;},0);
+ var rate=parseFloat($("qcRate").value);
+ var chart='<div class="qc-chart" role="img" aria-label="Estimated monthly units, highest is '+esc(rows[0].name)+'">'+rows.map(function(r,i){
+  return '<div class="qc-bar-row'+(i===0?' top':'')+'"><span>'+esc(r.name)+(i===0?'<span class="mujrim">BIGGEST CULPRIT</span>':'')+'</span>'+
+  '<span class="qc-track"><i style="width:'+Math.max(2,r.units/max*100)+'%"></i></span>'+
+  '<span class="units">'+fmt1(r.units)+' units</span></div>';
+ }).join("")+'</div>';
+ var summary='<div class="qc-summary">Estimated total: <strong>'+fmt1(total)+' units / month</strong>'+
+  (rate>0?' ≈ <strong>Rs '+fmt(total*rate)+'</strong>':'')+
+  '. <strong>'+esc(rows[0].name)+'</strong> is costing you the most'+
+  (rate>0?' — about Rs '+fmt(rows[0].units*rate)+' / month on its own.':'. Enter your bill rate above to see the cost in Rs.')+'</div>';
+ out.innerHTML=chart+summary;
+}
+qcRender();
 </script>
 </body>
 </html>

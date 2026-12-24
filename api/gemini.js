@@ -76,7 +76,7 @@ function buildParts(body) {
       return { error: "Bill facts are invalid." };
     }
     const lines = [
-      "Write a simple Urdu-script explanation of this electricity bill in exactly 3 short numbered points.",
+      "Write a simple English explanation of this electricity bill in exactly 3 short numbered points.",
       "Point 1: this month's usage and amount. Point 2: change versus last month.",
       "Point 3: the single highest-saving action.",
       "Use ONLY these facts, do not invent any tariff or extra numbers:",
@@ -88,7 +88,7 @@ function buildParts(body) {
     if (finiteInRange(f.previousUnits, 0, 1_000_000)) lines.push(`Previous month units: ${f.previousUnits}`);
     if (finiteInRange(f.previousAmount, 0, 100_000_000)) lines.push(`Previous month amount: Rs ${f.previousAmount}`);
     if (text(f.topAction, 200)) lines.push(`Top saving action: ${text(f.topAction, 200)}`);
-    lines.push("Reply in Urdu script only.");
+    lines.push("Reply in English only.");
     return { parts: [{ text: lines.join("\n") }] };
   }
 
