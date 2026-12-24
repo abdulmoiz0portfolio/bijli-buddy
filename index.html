@@ -553,6 +553,10 @@ input:focus,select:focus{background:#fff;border-color:var(--green);box-shadow:0 
 .buddy-step{font-size:11.5px;font-weight:700;color:var(--muted)}
 .buddy-close{margin-left:auto;background:none;border:0;color:var(--muted);font-weight:800;font-size:15px;line-height:1;padding:4px 2px;min-height:28px;min-width:28px}
 .buddy-close:hover{color:var(--red)}
+.buddy-voice{display:flex;gap:6px;margin-top:10px}
+.buddy-voice button{border:1.5px solid var(--sage);background:var(--greenbg);color:var(--green2);font-weight:800;font-size:12.5px;padding:6px 10px;min-height:34px;border-radius:8px!important}
+.buddy-voice button[aria-pressed="true"]{background:var(--green);color:#fff}
+.buddy-wrap.speaking .buddy-btn{filter:drop-shadow(0 0 16px rgba(249,136,102,.8))}
 .buddy-title{margin:2px 0 4px;font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--green2);line-height:1.3}
 .buddy-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink)}
 .buddy-progress{display:flex;gap:5px;margin-top:11px}
@@ -874,7 +878,8 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
    <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
    <button class="buddy-close" id="buddyClose" type="button" aria-label="Close Buddy">✕</button></div>
    <p class="buddy-title" id="buddyTitle" hidden></p>
-   <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step.</p>
+   <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step. Tap me and I will read this guide aloud.</p>
+   <div class="buddy-voice"><button id="buddyListen" type="button" aria-pressed="false">🔊 Listen</button><button id="buddyMute" type="button" aria-pressed="false">Voice: On</button></div>
    <div class="buddy-progress" id="buddyProgress" hidden></div>
    <div class="buddy-actions" id="buddyActions" hidden>
     <button class="btn secondary" id="buddyBack" type="button">← Back</button>
@@ -884,7 +889,7 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
    </div>
   </div>
  </div>
- <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Activate to show or hide guidance." aria-expanded="true">
+ <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Tap to hear the guide for this page." aria-expanded="true">
   <svg viewBox="0 0 140 140" aria-hidden="true">
    <g class="buddy-bob">
     <circle class="buddy-glow" cx="70" cy="58" r="52"/>
@@ -2610,7 +2615,53 @@ function buddySay(text,mood,opts){
   },7000);
  }
 }
+
+/* ---- Buddy voice: tap-to-speak English guide (Web Speech API), never auto-plays ---- */
+var buddySpeaking=false;
+function buddyVoiceOff(){return !!buddyPrefs().voiceOff;}
+function buddyVoiceUi(){
+ var m=$("buddyMute"),l=$("buddyListen");if(!m||!l)return;
+ var off=buddyVoiceOff();
+ m.textContent=off?"Voice: Off":"Voice: On";m.setAttribute("aria-pressed",String(off));
+ l.textContent=buddySpeaking?"⏹ Stop":"🔊 Listen";l.setAttribute("aria-pressed",String(buddySpeaking));
+ $("buddyWrap").classList.toggle("speaking",buddySpeaking);
+}
+function buddyStopVoice(){
+ buddySpeaking=false;
+ try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
+ buddyVoiceUi();
+}
+function buddySpeakGuide(){
+ if(buddyVoiceOff()){toast("Buddy voice is off. Turn Voice: On in Buddy's bubble to hear the guide.");return;}
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+  toast("Voice is not supported in this browser. You can still read Buddy's guide.");return;}
+ if(buddySpeaking){buddyStopVoice();return;}
+ var title=$("buddyTitle").hidden?"":$("buddyTitle").textContent+". ";
+ var text=(title+$("buddyText").textContent).replace(/\s+/g," ").trim();
+ if(!text)return;
+ try{window.speechSynthesis.cancel();}catch(e){}
+ var u=new SpeechSynthesisUtterance(text);
+ u.lang="en-US";u.rate=1.02;u.pitch=1.25; /* Buddy's own bright mascot voice */
+ try{
+  var vs=window.speechSynthesis.getVoices()||[];
+  var v=vs.filter(function(x){return /^en[-_]/i.test(x.lang||"");})
+          .sort(function(a,b){return (/en[-_]US/i.test(b.lang)?1:0)-(/en[-_]US/i.test(a.lang)?1:0);})[0];
+  if(v)u.voice=v;
+ }catch(e){}
+ u.onend=u.onerror=function(){buddySpeaking=false;buddyVoiceUi();};
+ buddySpeaking=true;buddyVoiceUi();
+ window.speechSynthesis.speak(u);
+}
+$("buddyListen").addEventListener("click",buddySpeakGuide);
+$("buddyMute").addEventListener("click",function(){
+ var off=!buddyVoiceOff();buddySavePrefs({voiceOff:off});
+ if(off)buddyStopVoice();buddyVoiceUi();
+ toast(off?"Buddy voice off.":"Buddy voice on — tap Buddy to hear the guide.");
+});
+window.addEventListener("pagehide",buddyStopVoice);
+buddyVoiceUi();
 function buddyOnPage(id){
+ buddyStopVoice();
  if(guidePhase||!currentUser)return;
  if(buddyPrefs().dismissed)return;
  buddySay(BUDDY_PAGE_TIPS[id]||BUDDY_PAGE_TIPS.dashboard,"guide");
@@ -2648,6 +2699,7 @@ function buddyOnSignOut(){
  buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","guide");
 }
 $("buddyClose").addEventListener("click",function(){
+ buddyStopVoice();
  if(guidePhase){guideEnd("silent");buddySavePrefs({tourDone:true});}
  buddySavePrefs({dismissed:true});
  buddyOpen(false);buddySetMood("guide");
@@ -2658,14 +2710,18 @@ $("buddyBtn").addEventListener("click",function(){
   buddyOpen(true);buddySetMood("happy");
   var el=document.querySelector(".guide-highlight");
   if(el)guideScrollTo(el);
+  buddySpeakGuide();
   return;
  }
  var open=$("buddyBubble").hidden;
+ if(!open){buddySpeakGuide();return;}
  if(open){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
   buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign in, or use the demo account in one tap.","happy",{force:true});
+  if(!currentUser)buddySpeakGuide();
   if(currentUser){
+   buddySpeakGuide();
    buddyExtraAction="tour";
    $("buddyActions").hidden=false;
    $("buddyBack").hidden=true;$("buddyNext").hidden=true;$("buddySkip").hidden=true;
@@ -2680,6 +2736,22 @@ document.addEventListener("focusin",function(ev){
  if(guidePhase||buddyPrefs().dismissed||Date.now()<buddySuppressTipsUntil)return;
  var id=ev.target&&ev.target.id;
  if(id&&BUDDY_FIELD_TIPS[id])buddySay(BUDDY_FIELD_TIPS[id],"guide");
+});
+
+/* Buddy hints for options: focusing a nav tab or main action explains it. */
+var BUDDY_OPTION_TIPS={
+ "dashboard":"Dashboard option: your latest bill, jump alerts, and slab danger warning.",
+ "add-bill":"Add Bill option: enter a bill, or let Gemini read its photo.",
+ "compare":"Compare option: buildings and months side by side, ranked by units per room.",
+ "cause":"Cause Finder option: see which appliance eats the most money.",
+ "target":"Target Plan option: set a saving target and try What-If sliders.",
+ "urdu":"Summary option: your bill in 3 simple points, with voice playback."
+};
+document.addEventListener("focusin",function(ev){
+ if(guidePhase||buddyPrefs().dismissed)return;
+ var a=ev.target&&ev.target.closest?ev.target.closest("[data-page-link]"):null;
+ if(a&&BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")])
+  buddySay(BUDDY_OPTION_TIPS[a.getAttribute("data-page-link")],"guide");
 });
 /* Eyes + head follow the cursor (fine pointers only); blink periodically. */
 (function(){
