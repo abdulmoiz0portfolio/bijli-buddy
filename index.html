@@ -1709,8 +1709,7 @@ function renderChart(b){
   var h=(bill.units/maxU)*(H-padT-padB),x=padL+slot*i+(slot-barW)/2,y=H-padB-h;
   var prev=bills[i-1],isJump=prev&&pctChange(bill.units,prev.units)>=20;
   var fill=isJump?"#C2451E":(i===bills.length-1?"#0C4A6E":"#0369A1");
-  parts.push('<rect class="bar" style="animation-delay:'+(i*80)+'ms" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+fill+'"><title>'+monthLabel(bill.month)+": "+fmt(bill.units)+" units, "+rs(bill.cost)+'</title>
-<meta name="description" content="Watt Saver — understand your electricity bill, pay less. Slab alert, Urdu summary, solar estimate, bill problem help."></rect>');
+  parts.push('<rect class="bar" style="animation-delay:'+(i*80)+'ms" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+fill+'"><title>'+monthLabel(bill.month)+": "+fmt(bill.units)+" units, "+rs(bill.cost)+'</title></title></rect>');
   parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-10).toFixed(1)+'" text-anchor="middle" font-size="19" font-weight="800" fill="#1C1917">'+fmt(bill.units)+'</text>');
   parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(H-padB+26)+'" text-anchor="middle" font-size="16" font-weight="600" fill="#6B6560">'+monthLabel(bill.month)+'</text>');
   if(isJump)parts.push('<text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-32).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#C2451E">▲ '+fmt1(pctChange(bill.units,prev.units))+'%</text>');
