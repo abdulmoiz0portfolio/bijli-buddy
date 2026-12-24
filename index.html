@@ -70,20 +70,15 @@ button,input,select{font:inherit;min-height:44px}button{cursor:pointer}
 .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
 .hint{color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.55}
 
-/* Empty state — soft panel, no boxes: intro left, vertical timeline right */
-.empty{background:linear-gradient(135deg,#fff 55%,var(--greenbg));border:1px solid var(--line);border-radius:10px!important;box-shadow:var(--shadow);padding:36px;text-align:left;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.empty .ico{width:72px;height:72px;border-radius:10px!important;background:var(--greenbg);display:grid;place-items:center;margin:0 0 18px}
+/* Empty state — original design */
+.empty{border:1.5px dashed #B9C4AE;background:#fff;border-radius:0;padding:44px 28px;text-align:center}
+.empty .ico{width:56px;height:56px;border-radius:0;background:var(--greenbg);display:grid;place-items:center;margin:0 auto 16px}
 .empty .ico svg{width:56px;height:56px}
-.empty h2{margin:0;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;line-height:1.15}
-.empty p{margin:12px 0 22px;color:var(--muted);font-weight:500;line-height:1.65;max-width:460px}
-.empty .btn{border-radius:8px!important;padding:14px 22px}
-.flow-steps{list-style:none;margin:0;padding:4px 0 4px 6px;position:relative}
-.flow-steps::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;width:2px;background:linear-gradient(180deg,var(--sage),var(--green));opacity:.55}
-.flow-steps li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;font-size:15px;font-weight:600;color:#44403C}
-.flow-steps .dot{position:relative;z-index:1;width:28px;height:28px;flex:0 0 auto;border-radius:50%!important;background:#fff;border:2px solid var(--sage);color:var(--green);display:grid;place-items:center;font-size:12.5px;font-weight:800}
-.flow-steps li:first-child .dot{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 5px rgba(161,190,149,.35)}
-.flow-steps li:first-child{color:var(--ink);font-weight:800}
-@media(max-width:760px){.empty{grid-template-columns:1fr;gap:26px;padding:28px 22px}}
+.empty h2{margin:0;font-size:24px;letter-spacing:-.02em}
+.empty p{margin:10px auto 20px;color:var(--muted);font-weight:500;line-height:1.6;max-width:480px}
+.flow-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.flow-steps span{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:8px 14px;font-size:13px;font-weight:700;color:#44403C}
+.flow-steps b{color:var(--green)}
 
 /* Dashboard */
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -639,25 +634,6 @@ body.buddy-auth .buddy-btn{width:134px;height:134px;min-height:134px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
-/* ---- Flat soft redesign: no boxy bordered cards, small radius everywhere ---- */
-.card,.kpi,.bcard,.auth-card,.empty,.alert,.slab-alert,.msg,.photo-box,.demo-box,.sample-bar,.cost-item,.check-item,.qc-row,.budget-stat,.wkpi,.rank-row,.manager-card{border-color:transparent!important;border-radius:14px!important;box-shadow:0 2px 6px rgba(28,25,23,.05),0 14px 34px -18px rgba(28,25,23,.18)!important}
-.auth-card{border:0!important;background:#fff}
-.auth-tabs{border:0!important;background:#ECEFE6;border-radius:12px!important;padding:4px;gap:4px}
-.auth-tab{border-radius:9px!important;background:transparent}
-.auth-tab[aria-selected="true"]{background:var(--green);color:#fff}
-.btn{border-radius:10px!important}
-.btn.secondary{border-color:transparent!important;background:#ECEFE6}
-input[type=text],input[type=number],input[type=month],input[type=password],input[type=email],select{border-color:transparent!important;border-radius:10px!important;background:#F1F3EC}
-input:focus,select:focus{background:#fff;box-shadow:0 0 0 3px rgba(20,83,45,.18)}
-.pill{border-color:transparent!important;border-radius:999px!important;background:#ECEFE6}
-.pill[aria-pressed="true"]{background:var(--green);color:#fff}
-.nav-item{border-radius:9px!important}
-.brand .mark,.auth-brand .mark,.auth-feature .fico{border:0!important;border-radius:11px!important}
-.photo-box{border:0!important;background:#F1F3EC}
-.kpi.main{box-shadow:0 14px 34px -16px rgba(20,83,45,.55)!important}
-.bcard.selected{border:0!important;box-shadow:0 0 0 2px var(--green),0 14px 34px -18px rgba(28,25,23,.25)!important}
-table{border-collapse:separate;border-spacing:0}
-th,td{border-bottom:1px solid #EEF0E8}
 .guest-row{margin-top:18px;text-align:center}
 .guest-row .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
 .guest-row .or::before,.guest-row .or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -1340,9 +1316,8 @@ function pageFromHash(){return (location.hash||"").replace("#","");}
 window.addEventListener("hashchange",function(){var p=pageFromHash();if(p)showPage(p);});
 
 function emptyHtml(title,text,cta){
- return '<div class="empty"><div class="empty-intro"><div class="ico"><svg viewBox="0 0 140 140" aria-hidden="true">   <g class="buddy-bob">    <circle class="buddy-glow" cx="70" cy="58" r="52"/>    <g class="buddy-cape" aria-hidden="true">     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#0E3D20"/>     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>    </g>    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>    <g>     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M42 52q9-5 17-1M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>     <g>      <circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/>      <circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/>     </g>     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>     <path d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>    </g>    <g class="buddy-arm" aria-hidden="true">     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>    </g>    <g class="buddy-fist" aria-hidden="true">     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>    </g>   </g>  </svg></div>'+
- '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+'</div>'+
- '<ol class="flow-steps" aria-label="How Bijli Buddy works"><li><span class="dot">1</span>Add a bill</li><li><span class="dot">2</span>Spot the jump</li><li><span class="dot">3</span>Compare</li><li><span class="dot">4</span>Find the cause</li><li><span class="dot">5</span>Set a target</li><li><span class="dot">6</span>Summary</li></ol></div>';
+ return '<div class="empty"><div class="ico"><svg viewBox="0 0 140 140" aria-hidden="true">   <g class="buddy-bob">    <circle class="buddy-glow" cx="70" cy="58" r="52"/>    <g class="buddy-cape" aria-hidden="true">     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#0E3D20"/>     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>    </g>    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>    <g>     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M42 52q9-5 17-1M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>     <g>      <circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/>      <circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/>     </g>     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>     <path d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>    </g>    <g class="buddy-arm" aria-hidden="true">     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>    </g>    <g class="buddy-fist" aria-hidden="true">     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>    </g>   </g>  </svg></div>'+
+ '<h2>'+title+'</h2><p>'+text+'</p>'+(cta||'<a class="btn" href="#add-bill">Step 1 — Add your first bill</a>')+'<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Summary</span></div></div>';
 }
 
 /* ---- slab danger alert ---- */
