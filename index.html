@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#14532D">
-<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Electricity bill saver for Karachi homes: jump alerts, cause finder, ghost load detector, saving target, Urdu summary.">
+<meta name="description" content="Bijli Buddy — understand your bill, save electricity. Slab danger alert, jump alerts, cause finder, mismatch guard, Urdu summary with audio.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Bijli Buddy — Understand your bill, save electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,11 +190,56 @@ td.num,th.num{text-align:right}tr:last-child td{border-bottom:0}
 .check-amt small{display:block;font-size:11px;color:var(--muted);font-weight:600}
 .big-save{font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:1.1}
 
+/* Appliance cost breakdown — cost per hour / day / month */
+.cost-basis{background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:13px 15px;font-size:14px;line-height:1.65;font-weight:500;margin:12px 0 4px}
+.cost-basis.warn{background:var(--amberbg);border-color:#F2C49B}
+.cost-basis a{color:var(--green);font-weight:800}
+.cost-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.cost-item:last-child{border-bottom:0}
+.cost-item.money-eater{background:var(--redbg);border:2px solid var(--red);padding:16px;margin:14px 0 4px}
+.cost-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.cost-head .rank-no{margin-top:1px}
+.cost-item.money-eater .rank-no{background:var(--red);border-color:var(--red);color:#fff}
+.cost-title{flex:1;min-width:160px;font-weight:800;font-size:17px;line-height:1.4}
+.eater-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:0;padding:4px 9px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.cost-monthly{text-align:right}
+.cost-monthly .amt{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cost-item.money-eater .cost-monthly .amt{color:var(--red)}
+.cost-monthly .per{font-size:12px;color:var(--muted);font-weight:700}
+.cost-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cost-stat{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px 12px;min-width:0}
+.cost-item.money-eater .cost-stat{background:#fff}
+.cost-stat .label{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.cost-stat .value{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-top:3px;white-space:nowrap}
+.cost-stat .note{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45}
+.cost-share{display:flex;gap:12px;align-items:center;margin-top:13px}
+.cost-bar{flex:1;height:12px;border-radius:0;background:#E7E4DA;overflow:hidden}
+.cost-bar i{display:block;height:100%;background:var(--sage);border-radius:0;transition:width .4s var(--ease)}
+.cost-item.money-eater .cost-bar i{background:var(--red)}
+.cost-share-label{font-size:13px;font-weight:800;white-space:nowrap}
+.cost-note{color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:12px 0 0}
+.cost-totals{margin-top:16px;background:var(--greenbg);border:1px solid #B9D2AC;border-radius:0;padding:16px 18px;font-size:15px;line-height:1.7;font-weight:500}
+.cost-totals strong{color:var(--green2)}
+.cost-totals .totals-amt{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cost-totals.over{background:var(--redbg);border-color:#F6C4B2}
+.cost-totals.over strong{color:var(--red)}
+@media(max-width:640px){.cost-stats{grid-template-columns:1fr 1fr}.cost-monthly .amt{font-size:20px}.cost-stat .value{font-size:16px}}
+
 /* Urdu */
 .urdu-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:var(--shadow);padding:30px}
 .urdu-text{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(18px,3vw,22px);line-height:2.4;font-weight:600}
 .urdu-text p{margin:0 0 6px}.urdu-text .num{color:var(--green);font-weight:700}
 .urdu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.urdu-audio{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.urdu-audio-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.urdu-listen{flex:1 1 240px;min-height:62px;padding:14px 22px;font-size:18px;font-weight:800;gap:13px}
+.btn.urdu-listen[disabled]{opacity:1;cursor:default;background:var(--green2)}
+.play-ico{width:36px;height:36px;flex:0 0 auto;background:var(--coral);display:grid;place-items:center}
+.play-ico svg{width:20px;height:20px}
+.btn.urdu-listen.playing .play-ico{animation:audioPulse 1s var(--ease) infinite alternate}
+@keyframes audioPulse{from{opacity:.55}to{opacity:1}}
+.btn.urdu-stop{flex:1 1 130px;min-height:62px;padding:14px 20px;font-size:17px;font-weight:800;background:var(--red)}
+.btn.urdu-stop:hover{background:#93330F}
 footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.65}
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:0;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:80;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -249,6 +294,39 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 .manager-alert .verify-badge{margin:0}
 .manager-diffs{flex-basis:100%;color:var(--muted);font-size:13.5px}
 .remove-photo{margin-top:10px}
+
+/* Slab Danger Alert */
+.slab-card{margin-bottom:14px;border:2px solid var(--green)}
+.slab-card.warning{border-color:#D97706}.slab-card.danger{border-color:var(--red)}
+.slab-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.slab-head h3{font-size:21px;flex:1;min-width:220px}
+.slab-badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:9px 14px;border:1px solid}
+.slab-badge svg{width:19px;height:19px;flex:0 0 auto}
+.slab-badge.safe{background:var(--greenbg);color:var(--green2);border-color:#B9D2AC}
+.slab-badge.warning{background:var(--amberbg);color:var(--amber);border-color:#F2C49B}
+.slab-badge.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.slab-badge.empty{background:var(--bg);color:#44403C;border-color:var(--line)}
+.slab-alert{display:flex;gap:12px;padding:17px 18px;margin-top:16px;font-size:16.5px;line-height:1.6;font-weight:600}
+.slab-alert svg{width:27px;height:27px;flex:0 0 auto;margin-top:1px}
+.slab-alert.safe{background:var(--greenbg);border:1px solid #B9D2AC;color:var(--green2)}
+.slab-alert.warning{background:var(--amberbg);border:1px solid #F2C49B;color:var(--amber)}
+.slab-alert.danger{background:var(--redbg);border:2px solid var(--red);color:var(--red)}
+.slab-alert span{color:var(--ink)}.slab-alert strong{color:inherit}
+.slab-form{display:grid;grid-template-columns:1.2fr .8fr 1fr auto;gap:12px;align-items:end;margin-top:16px}
+.slab-form .btn{white-space:nowrap}
+.slab-bar-wrap{margin-top:20px}
+.slab-bar{position:relative;height:30px;background:#E7E4DA;border:1px solid var(--line);overflow:hidden}
+.slab-danger-zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#F6C4B2 0 8px,#FDEEE8 8px 16px)}
+.slab-fill{position:absolute;left:0;top:0;bottom:0;transition:width .4s var(--ease)}
+.slab-fill.safe{background:var(--sage)}.slab-fill.warning{background:var(--coral)}.slab-fill.danger{background:var(--red)}
+.slab-marker{position:absolute;top:0;bottom:0;width:4px;background:var(--ink);transform:translateX(-2px)}
+.slab-bar-labels{position:relative;height:44px;margin-top:7px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.slab-bar-labels .used-label{position:absolute;left:0;color:var(--ink)}
+.slab-bar-labels .limit-label{position:absolute;transform:translateX(-50%);text-align:center;color:var(--ink);white-space:nowrap}
+.slab-bar-labels .danger-label{position:absolute;right:0;color:var(--red);text-align:right}
+.slab-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+@media(max-width:1020px){.slab-stats{grid-template-columns:repeat(2,1fr)}.slab-form{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.slab-stats{grid-template-columns:1fr}.slab-form{grid-template-columns:1fr}.slab-bar-labels .limit-label{white-space:normal;width:110px}}
 
 /* Auth */
 .auth-screen{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#14532D 0%,#0E3D20 55%,#0A2E18 100%);display:grid;place-items:center;padding:20px 16px;overflow-y:auto}
@@ -373,6 +451,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
  <section class="page" id="page-dashboard">
   <div class="page-head"><div><h1>Dashboard</h1><p>The latest picture from your own bill — units, cost, and unusual jump alerts.</p></div>
   <a class="btn" href="#add-bill">+ Add a bill</a></div>
+  <div class="card slab-card" id="slabCard"></div>
   <div id="dashEmpty"></div>
   <div id="dashBody" hidden>
    <div class="pills" id="buildingPills" role="group" aria-label="Choose a building"></div>
@@ -442,17 +521,17 @@ td .verify-badge{font-size:12px;padding:5px 8px}
 
  <!-- CAUSE FINDER -->
  <section class="page" id="page-cause">
-  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run, and the app will identify the biggest suspect.</p></div></div>
+  <div class="page-head"><div><h1>Jump Cause Finder</h1><p>If the bill jumped, why did it jump? Enter the actual hours your appliances run — each one shows its cost per hour, per day, and per month, so it is clear who is eating the money.</p></div></div>
   <div id="causeEmpty"></div>
   <div id="causeBody" hidden>
    <div class="two-col">
-    <div class="card"><h3>Suspect ranking</h3><p class="hint">The biggest electricity consumer comes first. <span class="estimate-tag">Estimate</span></p><div id="culpritList"></div></div>
+    <div class="card"><h3>Who is eating the money?</h3><p class="hint">Every appliance you entered, ranked by monthly cost — the biggest money eater comes first. <span class="estimate-tag">Estimate</span></p><div id="culpritList"></div></div>
     <div><div class="cause-kpis" id="causeKpis" style="grid-template-columns:1fr"></div><div id="diagnosisBox"></div></div>
    </div>
    <div class="card" style="margin-top:14px" id="ghostCard"></div>
    <div class="card" style="margin-top:14px">
     <h3>My appliances</h3>
-    <p class="hint" style="margin-bottom:12px">A preset only provides typical watts — <strong>these are typical values, so check them against your appliance</strong>. Enter the quantity, hours per day, and reduction hours yourself; nothing is counted until you enter the hours.</p>
+    <p class="hint" style="margin-bottom:12px">A preset only provides typical watts — <strong>these are typical values, so check them against your appliance</strong>. Enter the quantity, hours per day, and reduction hours yourself; nothing is counted until you enter the hours. For a fridge, enter the hours the compressor actually runs, if you know them, rather than 24.</p>
     <div class="presets" id="presets"><span>Add an appliance:</span></div>
     <div id="applianceRows"></div>
    </div>
@@ -480,6 +559,7 @@ td .verify-badge{font-size:12px;padding:5px 8px}
       <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:16px"><div class="hint">Total potential saving</div><div class="big-save" id="totalSaving">—</div><p class="hint" id="totalNote"></p></div></div>
     </div>
    </div>
+   <div class="card" style="margin-top:14px"><h3>What each appliance costs you</h3><p class="hint">Cost per hour while running, cost per day, and cost per month for every appliance you entered — ranked by monthly cost, biggest money eater first. <span class="estimate-tag">Estimate</span></p><div id="targetApplianceCosts"></div></div>
    <div class="card" style="margin-top:14px" id="simCard"></div>
   </div>
  </section>
@@ -490,11 +570,19 @@ td .verify-badge{font-size:12px;padding:5px 8px}
   <div id="urduEmpty"></div>
   <div id="urduBody" hidden>
    <div class="two-col">
-    <div class="urdu-card"><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div></div>
+    <div class="urdu-card"><div class="urdu-text" id="urduText" dir="rtl" lang="ur"></div>
+     <div class="urdu-audio">
+      <div class="urdu-audio-row">
+       <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen in Urdu</span></button>
+       <button class="btn urdu-stop" id="urduStopBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>Stop</span></button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Audio plays the Urdu summary shown above aloud — the local version or the Gemini version, whichever is on screen.</p>
+      <div class="msg" id="urduAudioMsg" role="status" aria-live="polite"></div>
+     </div>
+    </div>
     <div class="card"><h3>What would you like to do with this summary?</h3>
-     <p class="hint">The summary is ready even without a Gemini key. Add a key on the Add Bill page to generate a Gemini version as well.</p>
+     <p class="hint">Press <strong>Listen in Urdu</strong> under the summary to hear it aloud. The summary is ready even without a Gemini key; add a key on the Add Bill page to generate a Gemini version as well.</p>
      <div class="urdu-actions" style="flex-direction:column;align-items:stretch">
-      <button class="btn" id="urduSpeakBtn" type="button"><span id="speakLabel">Listen in Urdu</span></button>
       <button class="btn wa" id="whatsappBtn" type="button">Send summary on WhatsApp</button>
       <button class="btn secondary" id="urduGeminiBtn" type="button"><span>Generate Urdu summary with Gemini</span></button>
      </div>
@@ -535,13 +623,18 @@ var PAGES=[
  {id:"target",label:"Target Plan",icon:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'},
  {id:"urdu",label:"Urdu Summary",icon:'<path d="M4 10v4h3.5L12 18.5v-13L7.5 10H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>'}
 ];
-var PRESETS=[{name:"AC",watts:1500},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
+var PRESETS=[{name:"AC",watts:1500},{name:"Fridge",watts:150},{name:"Water Motor",watts:750},{name:"Geyser",watts:2000},{name:"Iron",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan",watts:75},{name:"Old Bulb",watts:60}];
 
-function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[]};}
+function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[],slab:{limit:200,used:null,day:null,month:null}};}
 function normalizeState(s){
  if(!s||!Array.isArray(s.buildings)||!Array.isArray(s.appliances))return null;
  if(!(Number(s.targetRs)>=0))s.targetRs=0;if(!(Number(s.budgetRs)>=0))s.budgetRs=0;
  if(!s.checkedActions||typeof s.checkedActions!=="object")s.checkedActions={};
+ if(!s.slab||typeof s.slab!=="object")s.slab={limit:200,used:null,day:null,month:null};
+ if(!(Number(s.slab.limit)>0))s.slab.limit=200;else s.slab.limit=Number(s.slab.limit);
+ s.slab.used=(s.slab.used!==null&&s.slab.used!==undefined&&Number(s.slab.used)>=0)?Number(s.slab.used):null;
+ s.slab.day=(Number(s.slab.day)>=1&&Number(s.slab.day)<=31)?Math.round(Number(s.slab.day)):null;
+ if(!/^\d{4}-\d{2}$/.test(String(s.slab.month||"")))s.slab.month=null;
  s.buildings=s.buildings.filter(function(b){return b&&Array.isArray(b.bills);});
  return s;
 }
@@ -732,6 +825,100 @@ function estimatedUsage(){
   return{a:a,units:units,rs:units*rate};
  }).filter(function(x){return x.units>0;}).sort(function(x,y){return y.units-x.units;});
 }
+/* Cost per hour / day / month for every appliance entered.
+   Rs figures use the latest bill's effective Rs/unit only — with no bill, units only, no guessed tariff. */
+function rsExact(n){
+ var v=Number(n)||0,digits=v>=1000?0:2;
+ return "Rs "+v.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+function applianceCosts(){
+ var b=selected(),cur=b?latest(b):null,rate=cur?cpu(cur):0;
+ var rows=state.appliances.map(function(a,i){
+  var watts=Math.max(0,Number(a.watts)||0),qty=Math.max(0,Number(a.qty)||0),hours=Math.max(0,Number(a.hours)||0);
+  var complete=watts>0&&qty>0&&hours>0;
+  var units=complete?watts*qty*hours*30/1000:null;
+  var perHour=(watts>0&&qty>0&&rate>0)?watts*qty/1000*rate:null;
+  return{a:a,idx:i,watts:watts,qty:qty,hours:hours,complete:complete,units:units,
+   perHour:perHour,
+   perDay:(complete&&perHour!==null)?perHour*hours:null,
+   perMonth:(complete&&rate>0)?units*rate:null};
+ });
+ rows.sort(function(x,y){
+  var xv=x.complete?(rate>0?x.perMonth:x.units):-1;
+  var yv=y.complete?(rate>0?y.perMonth:y.units):-1;
+  return yv-xv;
+ });
+ var totalUnits=0,totalRs=0,completeCount=0;
+ rows.forEach(function(r){
+  if(r.complete){completeCount++;totalUnits+=r.units;if(r.perMonth!==null)totalRs+=r.perMonth;}
+ });
+ return{building:b,cur:cur,rate:rate,rows:rows,totalUnits:totalUnits,totalRs:totalRs,completeCount:completeCount};
+}
+function applianceCostHtml(context){
+ var d=applianceCosts(),cur=d.cur;
+ if(!d.rows.length){
+  return '<p class="help" style="padding:12px 0">No appliances entered yet. '+
+   (context==="target"
+    ?'Add your AC, fridge, water motor, and other appliances in <a href="#cause" style="color:var(--green);font-weight:700">Cause Finder</a> with their watts, quantity, and hours per day, and each one\'s cost per hour, per day, and per month will appear here.'
+    :'Add one from the presets below — AC, fridge, water motor, and more — then enter your quantity and actual hours per day, and its cost per hour, per day, and per month will appear here.')+'</p>';
+ }
+ var basis=cur
+  ?'<p class="cost-basis"><strong>Estimate basis:</strong> Rs '+fmt1(d.rate)+'/unit — your latest bill for '+esc(d.building.name)+' ('+monthLabel(cur.month)+') was '+rs(cur.cost)+' ÷ '+fmt(cur.units)+' units. A 30-day month is used; the actual bill can differ because of slabs and charges.</p>'
+  :'<p class="cost-basis warn"><strong>No bill yet'+(d.building?' for '+esc(d.building.name):'')+' — units only.</strong> <a href="#add-bill">Add a bill</a> and the Rs/hour, Rs/day, and Rs/month costs will be calculated from that bill\'s effective Rs/unit. No tariff is guessed.</p>';
+ function stat(label,value,note){
+  return '<div class="cost-stat"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="note">'+note+'</div></div>';
+ }
+ var items=d.rows.map(function(r,i){
+  var isTop=i===0&&r.complete&&r.units>0;
+  var share=0;
+  if(r.complete&&d.totalRs>0&&r.perMonth!==null)share=r.perMonth/d.totalRs*100;
+  else if(r.complete&&d.totalUnits>0)share=r.units/d.totalUnits*100;
+  var missing=[];
+  if(!(r.watts>0))missing.push("watts");
+  if(!(r.qty>0))missing.push("quantity");
+  if(!(r.hours>0))missing.push("hours per day");
+  var headAmt=r.perMonth!==null?rs(r.perMonth):(r.units!==null?fmt1(r.units)+" units":"—");
+  var headPer=r.perMonth!==null?"estimated / month":(r.units!==null?"estimated / month · add a bill for Rs":"not counted yet");
+  return '<div class="cost-item'+(isTop?' money-eater':'')+'">'+
+   '<div class="cost-head"><div class="rank-no">'+(i+1)+'</div>'+
+   '<div class="cost-title">'+esc(r.a.name)+(isTop?'<span class="eater-badge">Biggest money eater</span>':'')+'</div>'+
+   '<div class="cost-monthly"><div class="amt">'+headAmt+'</div><div class="per">'+headPer+'</div></div></div>'+
+   '<div class="cost-stats">'+
+   stat("Watts",r.watts>0?fmt(r.watts)+"W":"—",r.qty>0?"× "+fmt(r.qty)+(r.qty===1?" appliance":" appliances"):"quantity not entered")+
+   stat("Hours / day",r.hours>0?fmt1(r.hours)+" hrs":"—",r.hours>0?"as entered by you":"not entered yet")+
+   stat("Units / month",r.units!==null?fmt1(r.units):"—",r.units!==null?"30-day month":"needs watts, quantity &amp; hours")+
+   stat("Cost / hour",r.perHour!==null?rsExact(r.perHour):"—",r.perHour!==null?"while running"+(r.qty>1?" (all "+fmt(r.qty)+")":""):(cur?"needs watts &amp; quantity":"add a bill for Rs costs"))+
+   stat("Cost / day",r.perDay!==null?rsExact(r.perDay):"—",r.perDay!==null?fmt1(r.hours)+" hrs/day":(cur?"needs hours per day":"add a bill for Rs costs"))+
+   stat("Cost / month",r.perMonth!==null?rs(r.perMonth):"—",r.perMonth!==null?"30-day month":(cur?"needs watts, quantity &amp; hours":"add a bill for Rs costs"))+
+   '</div>'+
+   (r.complete
+    ?'<div class="cost-share"><div class="cost-bar" role="img" aria-label="'+esc(r.a.name)+' is '+fmt1(share)+'% of the total appliance '+(cur?"cost":"units")+'"><i style="width:'+(share>0?Math.max(1.5,share):0)+'%"></i></div><span class="cost-share-label">'+fmt1(share)+'% of total appliance '+(cur?"cost":"units")+'</span></div>'
+    :'<p class="cost-note">Not counted in the totals yet — enter '+missing.join(", ")+(context==="target"?' in <a href="#cause" style="color:var(--green);font-weight:700">Cause Finder</a>':' below')+' and this appliance will be ranked with the rest.</p>')+
+   '</div>';
+ }).join("");
+ var totals;
+ if(!d.completeCount){
+  totals='<div class="cost-totals"><strong>All appliances together:</strong> nothing is counted yet — enter watts, quantity, and hours per day for at least one appliance and the combined units and cost will appear here.</div>';
+ }else if(cur){
+  var pctBill=cur.units>0?d.totalUnits/cur.units*100:0;
+  totals='<div class="cost-totals'+(pctBill>100?' over':'')+'"><strong>All appliances together:</strong> <span class="totals-amt">'+fmt1(d.totalUnits)+' units/month · '+rs(d.totalRs)+'/month</span><br>'+
+   'That is <strong>'+fmt1(pctBill)+'% of your latest bill</strong> ('+fmt(cur.units)+' units, '+rs(cur.cost)+', '+monthLabel(cur.month)+').'+
+   (pctBill>100?' The estimate is higher than the whole bill — the watts or hours entered are probably too high. Correct them to the actual values.':'')+'</div>';
+ }else{
+  totals='<div class="cost-totals"><strong>All appliances together:</strong> <span class="totals-amt">'+fmt1(d.totalUnits)+' units/month</span><br>'+
+   '<a href="#add-bill" style="color:var(--green);font-weight:800">Add a bill</a> to see the combined Rs/month and how it compares with your bill.</div>';
+ }
+ return basis+items+totals;
+}
+function applianceCostLine(idx){
+ var rows=applianceCosts().rows,r=null,i;
+ for(i=0;i<rows.length;i++)if(rows[i].idx===idx)r=rows[i];
+ if(!r||r.perHour===null)return "";
+ var text="Currently costs <strong>"+rsExact(r.perHour)+"/hour</strong> while running";
+ if(r.perDay!==null)text+=" · <strong>"+rsExact(r.perDay)+"/day</strong>";
+ if(r.perMonth!==null)text+=" · <strong>"+rs(r.perMonth)+"/month</strong>";
+ return text;
+}
 
 /* ---- navigation ---- */
 function navHtml(cls){
@@ -744,6 +931,7 @@ $("bottomNav").innerHTML=navHtml("");
 var currentPage="dashboard";
 function showPage(id){
  if(!PAGES.some(function(p){return p.id===id;}))id="dashboard";
+ if(id!=="urdu"&&typeof stopUrduSpeech==="function")stopUrduSpeech();
  currentPage=id;
  PAGES.forEach(function(p){$("page-"+p.id).classList.toggle("active",p.id===id);});
  document.querySelectorAll("[data-page-link]").forEach(function(a){
@@ -763,11 +951,113 @@ function emptyHtml(title,text,cta){
  '<div class="flow-steps"><span><b>1st</b> Add a bill</span><span><b>2nd</b> Spot the jump</span><span><b>3rd</b> Compare</span><span><b>4th</b> Find the cause</span><span><b>5th</b> Set a target</span><span><b>6th</b> Urdu summary</span></div></div>';
 }
 
+/* ---- slab danger alert ---- */
+var SLAB_ICONS={
+ safe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>',
+ warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z" stroke-linejoin="miter"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg>',
+ danger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8l5-5z" stroke-linejoin="miter"/><path d="M12 7.5V13"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>',
+ empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M5 21V4h11l-2.5 4L16 12H5" stroke-linejoin="miter"/></svg>'
+};
+function slabCalc(){
+ var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ var daysInMonth=new Date(y,m+1,0).getDate();
+ var monthKey=y+"-"+String(m+1).padStart(2,"0");
+ var slab=(state&&state.slab)||{limit:200,used:null,day:null,month:null};
+ var limit=Number(slab.limit)>0?Number(slab.limit):200;
+ var stale=slab.used!==null&&slab.used!==undefined&&slab.month&&slab.month!==monthKey;
+ var entered=!stale&&slab.used!==null&&slab.used!==undefined&&Number(slab.used)>=0;
+ var day=Math.min(daysInMonth,Math.max(1,Math.round(Number(slab.day)||now.getDate())));
+ var out={entered:entered,stale:stale,limit:limit,day:day,daysInMonth:daysInMonth,monthKey:monthKey,
+  monthName:MONTHS[m]+" "+y,used:entered?Number(slab.used):null,state:"empty"};
+ if(!entered)return out;
+ out.left=limit-out.used;
+ out.avgPerDay=out.used/day;
+ out.projected=out.avgPerDay*daysInMonth;
+ out.remainingDays=Math.max(0,daysInMonth-day);
+ out.safePerDay=out.left<=0?0:(out.remainingDays>0?out.left/out.remainingDays:out.left);
+ out.crossingDate=null;out.crossingDay=null;
+ if(out.used>limit){out.state="danger";}
+ else{
+  if(out.avgPerDay>0&&out.projected>limit){
+   out.crossingDay=day+Math.floor(Math.max(0,out.left)/out.avgPerDay)+1;
+   if(out.crossingDay<=daysInMonth)out.crossingDate=new Date(y,m,out.crossingDay);
+   else out.crossingDay=null;
+  }
+  out.state=(out.left<=30||out.projected>limit)?"warning":"safe";
+ }
+ return out;
+}
+function slabDateText(d){
+ return d?d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear():"—";
+}
+function renderSlab(){
+ var box=$("slabCard");if(!box)return;
+ var c=slabCalc();
+ box.className="card slab-card"+(c.state==="warning"?" warning":c.state==="danger"?" danger":"");
+ var badge=c.state==="safe"?'<span class="slab-badge safe">'+SLAB_ICONS.safe+'Safe — under the slab</span>'
+  :c.state==="warning"?'<span class="slab-badge warning">'+SLAB_ICONS.warning+'Warning — slab at risk</span>'
+  :c.state==="danger"?'<span class="slab-badge danger">'+SLAB_ICONS.danger+'Danger — slab crossed</span>'
+  :'<span class="slab-badge empty">'+SLAB_ICONS.empty+'No meter reading yet</span>';
+ var head='<div class="slab-head"><h3>Slab Danger Alert<span class="unique-tag">Unique</span></h3>'+badge+'</div>'+
+  '<p class="hint">In Pakistan, crossing a slab limit can make the whole bill much more expensive — not just the extra units. Enter the units used so far this month from your meter, and this alert warns you <strong>before</strong> you cross. The default limit of 200 units is an <strong>example</strong> protected-slab limit: confirm your own slab limit from your bill and change it below. Actual charges depend on your provider’s tariff.</p>';
+ var form='<form class="slab-form" id="slabForm" novalidate>'+
+  '<div class="field"><label for="slabUsed">Units used so far this month</label><input type="number" id="slabUsed" min="0" step="any" inputmode="decimal" placeholder="Enter meter units used" value="'+(c.entered?c.used:"")+'"><span class="help">From your meter reading for '+esc(c.monthName)+'.</span></div>'+
+  '<div class="field"><label for="slabDay">Day of month</label><input type="number" id="slabDay" min="1" max="'+c.daysInMonth+'" step="1" inputmode="numeric" value="'+c.day+'"><span class="help">Auto-filled with today — edit if your reading is from another day.</span></div>'+
+  '<div class="field"><label for="slabLimit">Slab limit (units)</label><input type="number" id="slabLimit" min="1" step="any" inputmode="decimal" value="'+c.limit+'"><span class="help">Example: 200. Confirm yours from your bill.</span></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">'+(c.entered?"Update reading":"Check my slab risk")+'</button>'+
+  (c.entered?'<button class="btn secondary" type="button" id="slabClear">Clear reading</button>':"")+'</div></form>'+
+  '<div class="msg" id="slabMsg" role="alert"></div>';
+ if(!c.entered){
+  box.innerHTML=head+
+   '<div class="slab-alert warning" style="background:var(--bg);border-color:var(--line);color:#44403C">'+SLAB_ICONS.empty+'<span><strong>Enter your meter units to switch this alert on.</strong> '+
+   (c.stale?'Your saved reading was for '+esc(monthLabel(state.slab.month))+' — enter this month’s units for a fresh warning. ':'No numbers are shown until you enter your own reading — nothing here is guessed. ')+
+   'For example, if only a few units are left before your limit, you will see exactly how many, and the date you would cross at your current pace.</span></div>'+form;
+  return;
+ }
+ var alertHtml;
+ if(c.state==="danger"){
+  alertHtml='<div class="slab-alert danger" role="alert">'+SLAB_ICONS.danger+'<span><strong>Danger — slab crossed.</strong> You have used <strong>'+fmt(c.used)+' units</strong>, which is <strong>'+fmt(Math.abs(c.left))+' units over</strong> your '+fmt(c.limit)+'-unit slab limit. Crossing the slab can make the whole bill much more expensive. Cut usage now to limit further units this month.</span></div>';
+ }else if(c.state==="warning"&&c.left<=30){
+  alertHtml='<div class="slab-alert warning" role="alert">'+SLAB_ICONS.warning+'<span><strong>Only '+fmt(c.left)+' units left</strong> — crossing the slab can make the whole bill much more expensive.'+
+   (c.crossingDate?' At your current pace of '+fmt1(c.avgPerDay)+' units/day, you would cross on <strong>'+slabDateText(c.crossingDate)+'</strong>.':'')+
+   ' Keep usage at or below <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s) to stay under.</span></div>';
+ }else if(c.state==="warning"){
+  alertHtml='<div class="slab-alert warning" role="alert">'+SLAB_ICONS.warning+'<span><strong>Warning — on pace to cross the slab.</strong> You have '+fmt(c.left)+' units left, but at '+fmt1(c.avgPerDay)+' units/day you are projected to reach <strong>'+fmt(c.projected)+' units</strong> by month-end'+
+   (c.crossingDate?', crossing on <strong>'+slabDateText(c.crossingDate)+'</strong>':'')+
+   '. Keep usage at or below <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s) to stay under.</span></div>';
+ }else{
+  alertHtml='<div class="slab-alert safe">'+SLAB_ICONS.safe+'<span><strong>On track to stay under the slab.</strong> You have <strong>'+fmt(c.left)+' units left</strong> and are projected to finish at about '+fmt(c.projected)+' units, under your '+fmt(c.limit)+'-unit limit. You can safely use up to <strong>'+fmt1(c.safePerDay)+' units/day</strong> for the remaining '+c.remainingDays+' day(s).</span></div>';
+ }
+ var scaleMax=Math.max(c.limit*1.25,c.used*1.02,c.limit+1);
+ var fillPct=Math.min(100,(c.used/scaleMax)*100),markerPct=(c.limit/scaleMax)*100;
+ var bar='<div class="slab-bar-wrap"><div class="slab-bar" role="progressbar" aria-label="Units used versus slab limit" aria-valuemin="0" aria-valuemax="'+fmt(scaleMax)+'" aria-valuenow="'+fmt(c.used)+'" aria-valuetext="'+fmt(c.used)+' of '+fmt(c.limit)+' slab units used">'+
+  '<div class="slab-danger-zone" style="left:'+markerPct.toFixed(1)+'%;right:0"></div>'+
+  '<div class="slab-fill '+c.state+'" style="width:'+fillPct.toFixed(1)+'%"></div>'+
+  '<div class="slab-marker" style="left:'+markerPct.toFixed(1)+'%"></div></div>'+
+  '<div class="slab-bar-labels"><span class="used-label">Used: '+fmt(c.used)+' units</span>'+
+  '<span class="limit-label" style="left:'+markerPct.toFixed(1)+'%">▲ Slab limit<br>'+fmt(c.limit)+' units</span>'+
+  '<span class="danger-label">Danger zone<br>above the slab</span></div></div>';
+ var stats='<div class="slab-stats">'+
+  '<div class="budget-stat"><div class="label">Units left</div><div class="value" style="color:'+(c.state==="danger"?'var(--red)':c.state==="warning"?'var(--amber)':'var(--green)')+'">'+(c.left<0?"−"+fmt(Math.abs(c.left)):fmt(c.left))+'</div><div class="note hint">'+(c.left<0?"units over the limit":"before the "+fmt(c.limit)+"-unit limit")+'</div></div>'+
+  '<div class="budget-stat"><div class="label">Average / day so far</div><div class="value">'+fmt1(c.avgPerDay)+'</div><div class="note hint">'+fmt(c.used)+' units ÷ day '+c.day+'</div></div>'+
+  '<div class="budget-stat"><div class="label">Projected month-end</div><div class="value" style="color:'+(c.projected>c.limit?'var(--red)':'var(--green)')+'">'+fmt(c.projected)+'</div><div class="note hint">units, at the current pace over '+c.daysInMonth+' days</div></div>'+
+  '<div class="budget-stat"><div class="label">Safe units / day</div><div class="value" style="color:var(--green)">'+fmt1(c.safePerDay)+'</div><div class="note hint">'+(c.remainingDays>0?"for the remaining "+c.remainingDays+" day(s)":"for the rest of today")+'</div></div>'+
+  '<div class="budget-stat"><div class="label">Slab crossing date</div><div class="value" style="font-size:22px;padding-top:6px">'+(c.state==="danger"?"Already crossed":c.crossingDate?slabDateText(c.crossingDate):"Not projected")+'</div><div class="note hint">'+(c.state==="danger"?"limit already exceeded":c.crossingDate?"at "+fmt1(c.avgPerDay)+" units/day":"at the current pace")+'</div></div></div>';
+ box.innerHTML=head+alertHtml+bar+stats+form;
+}
+function slabBudgetHtml(){
+ var c=slabCalc();
+ if(!c.entered)return '<p class="hint" style="margin-top:12px"><strong>Slab safe pace:</strong> enter this month’s meter units in the Slab Danger Alert above, and your safe units/day will appear here alongside this budget.</p>';
+ if(c.state==="danger")return '<span class="status-pill over" style="margin-left:8px">Slab crossed — '+fmt(Math.abs(c.left))+' units over the '+fmt(c.limit)+'-unit limit</span>';
+ return '<span class="status-pill '+(c.state==="warning"?"over":"ok")+'" style="margin-left:8px">Slab safe pace: '+fmt1(c.safePerDay)+' units/day for the remaining '+c.remainingDays+' day(s) — '+fmt(c.left)+' units left before the '+fmt(c.limit)+'-unit slab</span>';
+}
+
 /* ---- dashboard ---- */
 function renderDashboard(){
  var empty=!hasData();
  $("dashEmpty").innerHTML=empty?emptyHtml("Add your first bill","There is no data here yet — and no fake or sample data either. Add your building and your bill, and the dashboard will show your actual numbers."):"";
  $("dashBody").hidden=empty;
+ renderSlab();
  if(empty)return;
  var b=selected(),a=analyze(b),cur=a.cur;
  $("buildingPills").innerHTML=state.buildings.map(function(x){
@@ -831,7 +1121,7 @@ function renderBudget(b,a){
  var head='<h3>Daily Units Budget<span class="unique-tag">Unique</span></h3><p class="hint">Enter a monthly bill target, and the app will calculate your allowed units per day. The rate comes from your latest bill ('+monthLabel(cur.month)+'): Rs '+fmt1(rate)+'/unit. No tariff assumptions are used.</p>';
  var form='<form class="budget-form" id="budgetForm"><div class="field"><label for="budgetRs">Target monthly bill (Rs)</label><input type="number" id="budgetRs" min="0" step="100" inputmode="numeric" placeholder="Enter target bill in Rs" value="'+(target>0?target:"")+'"></div><button class="btn" type="submit">Set budget</button>'+(target>0?'<button class="btn secondary" type="button" id="budgetClear">Clear</button>':"")+'</form>';
  if(!(target>0)||!(rate>0)){
-  box.innerHTML=head+form+'<p class="help" style="margin-top:12px">No budget is set yet. Enter a target to see your allowed units per day and the reduction needed.</p>';
+  box.innerHTML=head+form+'<p class="help" style="margin-top:12px">No budget is set yet. Enter a target to see your allowed units per day and the reduction needed.</p>'+slabBudgetHtml();
   return;
  }
  var allowed=target/rate,allowedDay=allowed/30,curDay=cur.units/30;
@@ -843,7 +1133,7 @@ function renderBudget(b,a){
   '<div class="budget-stat"><div class="label">Current average / day</div><div class="value" style="color:'+(over?'var(--red)':'var(--green)')+'">'+fmt1(curDay)+'</div><div class="note hint">'+monthLabel(cur.month)+': '+fmt(cur.units)+' units ÷ 30</div></div></div>'+
   (over
    ?'<span class="status-pill over">Over budget — reduce usage by about '+fmt1(cut)+' units per day</span><p class="hint" style="margin-top:10px">That reduction should bring the bill close to '+rs(target)+' (an estimate at your Rs/unit rate). Use Cause Finder to see what is consuming the most.</p>'
-   :'<span class="status-pill ok">Within budget — you have '+fmt1(allowedDay-curDay)+' units per day to spare</span><p class="hint" style="margin-top:10px">At this pace, the bill should stay within the '+rs(target)+' target (estimate).</p>');
+   :'<span class="status-pill ok">Within budget — you have '+fmt1(allowedDay-curDay)+' units per day to spare</span><p class="hint" style="margin-top:10px">At this pace, the bill should stay within the '+rs(target)+' target (estimate).</p>')+slabBudgetHtml();
 }
 
 /* ---- unique: ghost load + pilot + simulator helpers ---- */
@@ -947,7 +1237,7 @@ function renderSimulator(){
  box.innerHTML=head+apps.map(function(x){
   var curH=Number(x.a.hours)||0,max=curH+4;
   var simH=simHours[x.idx]===undefined?curH:Math.min(max,Math.max(0,Number(simHours[x.idx])));
-  return '<div class="sim-row"><label for="sim-'+x.idx+'">'+esc(x.a.name)+' <span class="hint">('+fmt(x.a.watts)+'W × '+fmt(x.a.qty)+', currently '+fmt1(curH)+' hrs/day)</span></label>'+
+  return '<div class="sim-row"><label for="sim-'+x.idx+'">'+esc(x.a.name)+' <span class="hint">('+fmt(x.a.watts)+'W × '+fmt(x.a.qty)+', currently '+fmt1(curH)+' hrs/day'+(applianceCostLine(x.idx)?' · '+applianceCostLine(x.idx).replace(/<\/?strong>/g,""):'')+')</span></label>'+
    '<span class="sim-val" id="sim-val-'+x.idx+'">'+fmt1(simH)+' hrs/day</span>'+
    '<input type="range" id="sim-'+x.idx+'" min="0" max="'+max+'" step="0.5" value="'+simH+'" data-sim="'+x.idx+'" aria-label="'+esc(x.a.name)+' hours per day"></div>';
  }).join("")+
@@ -1012,39 +1302,31 @@ function renderAppliances(){
  }).join(""):'<p class="help" style="padding:12px 0">No appliances entered yet. Add one from the presets above, then enter your quantity and actual hours.</p>';
 }
 function renderCause(){
- var empty=!hasData();
- $("causeEmpty").innerHTML=empty?emptyHtml("Add a bill to find the cause","After adding a bill, enter your appliance hours here and the app will show what is most likely behind the jump."):"";
- $("causeBody").hidden=empty;
- if(empty)return;
  var b=selected(),a=analyze(b),cur=a.cur;
- if(!cur){$("culpritList").innerHTML='<p class="help">Add a bill for this building.</p>';$("causeKpis").innerHTML="";$("diagnosisBox").innerHTML="";$("ghostCard").innerHTML="";return;}
+ $("causeBody").hidden=false;
+ $("causeEmpty").innerHTML=cur?"":'<div class="alert amber" style="margin-bottom:14px"><div><strong>No bill yet'+(b?' for '+esc(b.name):'')+' — appliance units only.</strong> Enter your appliances below to see units/month for each one, then <a href="#add-bill" style="color:var(--green);font-weight:800">add a bill</a> to unlock the Rs/hour, Rs/day, and Rs/month costs from that bill\'s effective Rs/unit. No tariff is guessed.</div></div>';
  var est=estimatedUsage(),totalEst=est.reduce(function(t,x){return t+x.units;},0);
- var gap=cur.units-totalEst,gapPct=cur.units>0?(gap/cur.units)*100:0,top=est[0];
+ var gap=cur?cur.units-totalEst:0,gapPct=cur&&cur.units>0?(gap/cur.units)*100:0,top=est[0];
  $("causeKpis").innerHTML=
-  '<div class="wkpi"><div class="label">Bill units · '+monthLabel(cur.month)+'</div><div class="value">'+fmt(cur.units)+'</div><div class="note">'+esc(b.name)+' · '+rs(cur.cost)+'</div></div>'+
-  '<div class="wkpi"><div class="label">Estimated from appliances</div><div class="value">'+fmt1(totalEst)+'</div><div class="note">'+est.length+' appliances, from the hours entered</div></div>'+
-  '<div class="wkpi"><div class="label">Unaccounted gap</div><div class="value" style="color:'+(est.length&&Math.abs(gapPct)>20?'var(--red)':'var(--green)')+'">'+(est.length?(gap>=0?'+':'−')+fmt1(Math.abs(gap)):'—')+'</div><div class="note">'+(est.length?'That is '+fmt1(Math.abs(gapPct))+'% of the bill '+(gap>=0?'unexplained':'above the bill'):'Enter appliances to calculate the gap')+'</div></div>';
+  '<div class="wkpi"><div class="label">Bill units'+(cur?' · '+monthLabel(cur.month):'')+'</div><div class="value">'+(cur?fmt(cur.units):'—')+'</div><div class="note">'+(cur?esc(b.name)+' · '+rs(cur.cost):'Add a bill to compare against')+'</div></div>'+
+  '<div class="wkpi"><div class="label">Estimated from appliances</div><div class="value">'+fmt1(totalEst)+'</div><div class="note">'+est.length+' appliance'+(est.length===1?'':'s')+' counted, from the hours entered</div></div>'+
+  '<div class="wkpi"><div class="label">Unaccounted gap</div><div class="value" style="color:'+(cur&&est.length&&Math.abs(gapPct)>20?'var(--red)':'var(--green)')+'">'+(cur&&est.length?(gap>=0?'+':'−')+fmt1(Math.abs(gap)):'—')+'</div><div class="note">'+(!cur?'Add a bill to calculate the gap':est.length?'That is '+fmt1(Math.abs(gapPct))+'% of the bill '+(gap>=0?'unexplained':'above the bill'):'Enter appliances to calculate the gap')+'</div></div>';
  var diagnosis,cls="";
- if(a.cpuRise){cls=" rate";diagnosis="<strong>Diagnosis: the issue is the rate, not your usage.</strong> Units are almost unchanged ("+fmt(a.prev.units)+" → "+fmt(cur.units)+") but Rs/unit rose "+fmt1(a.cpuRise.pct)+"%. Check the bill charges, taxes, and slab.";}
- else if(a.jump)diagnosis="<strong>Diagnosis: usage really did increase (+"+fmt1(a.jump.pct)+"%).</strong> "+(top?"The biggest suspect is <strong>"+esc(top.a.name)+"</strong> — an estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+"). Check it first: did it run more this month, or is it faulty?":"Enter your appliance hours below so the likely culprit can be identified.")+" Also verify the meter reading.";
- else if(a.prev)diagnosis="<strong>Diagnosis: no unusual jump.</strong> Units are close to last month ("+fmt(a.prev.units)+" → "+fmt(cur.units)+"). "+(top?"The largest cost is still <strong>"+esc(top.a.name)+"</strong> — an estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+").":"");
- else diagnosis="<strong>Diagnosis: this is the first bill.</strong> The jump and its cause will become visible next month. "+(top?"The largest estimated cost so far is <strong>"+esc(top.a.name)+"</strong> ("+fmt1(top.units)+" units/month).":"");
+ if(!cur)diagnosis="<strong>Diagnosis: no bill yet.</strong> The appliance ranking shows units/month only. "+(top?"The biggest user so far is <strong>"+esc(top.a.name)+"</strong> — an estimated "+fmt1(top.units)+" units/month. ":"")+"Add a bill and the Rs/hour, Rs/day, and Rs/month cost of every appliance, the jump check, and the gap will be calculated from that bill.";
+ else if(a.cpuRise){cls=" rate";diagnosis="<strong>Diagnosis: the issue is the rate, not your usage.</strong> Units are almost unchanged ("+fmt(a.prev.units)+" → "+fmt(cur.units)+") but Rs/unit rose "+fmt1(a.cpuRise.pct)+"%. Check the bill charges, taxes, and slab.";}
+ else if(a.jump)diagnosis="<strong>Diagnosis: usage really did increase (+"+fmt1(a.jump.pct)+"%).</strong> "+(top?"The biggest money eater is <strong>"+esc(top.a.name)+"</strong> — an estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+"/month). Check it first: did it run more this month, or is it faulty?":"Enter your appliance hours below so the likely culprit can be identified.")+" Also verify the meter reading.";
+ else if(a.prev)diagnosis="<strong>Diagnosis: no unusual jump.</strong> Units are close to last month ("+fmt(a.prev.units)+" → "+fmt(cur.units)+"). "+(top?"The biggest money eater is still <strong>"+esc(top.a.name)+"</strong> — an estimated "+fmt1(top.units)+" units/month ("+rs(top.rs)+"/month).":"");
+ else diagnosis="<strong>Diagnosis: this is the first bill.</strong> The jump and its cause will become visible next month. "+(top?"The biggest money eater so far is <strong>"+esc(top.a.name)+"</strong> ("+fmt1(top.units)+" units/month, "+rs(top.rs)+"/month).":"");
  var gapNote;
- if(!est.length)gapNote="No appliance hours have been entered yet — add a preset below and enter your quantity and actual hours per day, and the ranking and gap will be calculated. Nothing is pre-filled.";
+ if(!est.length)gapNote="No appliance hours have been entered yet — add a preset below and enter your quantity and actual hours per day, and the cost ranking"+(cur?" and gap":"")+" will be calculated. Nothing is pre-filled.";
+ else if(!cur)gapNote="Once a bill is added, these appliance units will be compared with the bill to find any unaccounted gap or ghost load.";
  else if(gapPct>20)gapNote="<strong>"+fmt1(gap)+" units ("+fmt1(gapPct)+"%)</strong> on the bill cannot be explained by the appliances entered — an appliance may be missing, the hours may be understated, or something may be quietly consuming electricity (an old fridge, water motor, or heater).";
  else if(gapPct<-20)gapNote="The estimate is <strong>"+fmt1(-gap)+" units higher</strong> than the bill — the hours entered are too high. Correct them to the actual hours.";
  else gapNote="The estimate is close to the bill (a difference of only "+fmt1(Math.abs(gapPct))+"%) — the ranking can be trusted.";
- renderGhost(b,a,est,totalEst);
+ if(cur)renderGhost(b,a,est,totalEst);
+ else $("ghostCard").innerHTML='<h3>Ghost Load Detector<span class="unique-tag">Unique</span></h3><p class="hint">Add a bill first — then the app will compare your appliance units with the bill to check for a hidden (ghost) load.</p>';
  $("diagnosisBox").innerHTML='<div class="diagnosis'+cls+'">'+diagnosis+'<br><br>'+gapNote+'</div>';
- var maxU=est.length?est[0].units:1;
- $("culpritList").innerHTML=est.length?'<div class="culprit">'+est.map(function(x,i){
-  var share=totalEst>0?(x.units/totalEst)*100:0;
-  return '<div class="rank-item"><div class="rank-no">'+(i+1)+'</div><div class="rank-body">'+
-   '<div class="rank-title">'+esc(x.a.name)+(i===0?' — biggest suspect':'')+'</div>'+
-   '<div class="rank-detail">'+fmt(x.a.watts)+'W × '+fmt(x.a.qty)+' × '+fmt1(x.a.hours)+' hrs/day = estimated <strong>'+fmt1(x.units)+' units/month</strong> · '+fmt1(share)+'% of the total estimate</div>'+
-   '<div class="rank-bar"><i style="width:'+Math.max(4,Math.round(x.units/maxU*100))+'%"></i></div></div>'+
-   '<div class="rank-amt"><div class="rs" style="color:var(--ink)">'+rs(x.rs)+'</div><div class="per">estimated / month</div></div></div>';
- }).join("")+'</div>':'<p class="help" style="padding:12px 0">No appliances are being counted yet. Add an appliance below with its quantity and hours per day, and the ranking will appear here.</p>';
+ $("culpritList").innerHTML=applianceCostHtml("cause");
 }
 
 /* ---- target + ranking ---- */
@@ -1057,12 +1339,11 @@ function targetSelection(){
  return{target:target,ranked:ranked,selected:sel,selectedTotal:sum,maxTotal:ranked.reduce(function(t,r){return t+r.rs;},0)};
 }
 function renderTarget(){
- var empty=!hasData();
- $("targetEmpty").innerHTML=empty?emptyHtml("Add a bill to set a target","Add a bill, then enter your appliance hours and reduction hours in Cause Finder — your target checklist will be built here."):"";
- $("targetBody").hidden=empty;
- if(empty)return;
  var b=selected(),cur=b?latest(b):null,rate=ratePerUnit();
- $("rateNote").textContent=cur?"Rate: Rs "+fmt1(rate)+"/unit, from the latest bill for "+b.name+" ("+monthLabel(cur.month)+").":"";
+ $("targetBody").hidden=false;
+ $("targetEmpty").innerHTML=cur?"":'<div class="alert amber" style="margin-bottom:14px"><div><strong>No bill yet'+(b?' for '+esc(b.name):'')+' — appliance units only.</strong> <a href="#add-bill" style="color:var(--green);font-weight:800">Add a bill</a> to unlock Rs/hour, Rs/day, and Rs/month costs and Rs savings, calculated from that bill\'s effective Rs/unit. No tariff is guessed.</div></div>';
+ $("rateNote").textContent=cur?"Rate: Rs "+fmt1(rate)+"/unit, from the latest bill for "+b.name+" ("+monthLabel(cur.month)+").":"No bill yet — Rs savings will use the effective Rs/unit from your bill once you add one.";
+ $("targetApplianceCosts").innerHTML=applianceCostHtml("target");
  var input=$("targetRs");
  if(document.activeElement!==input)input.value=state.targetRs>0?state.targetRs:"";
  var sel=targetSelection();
@@ -1071,16 +1352,19 @@ function renderTarget(){
   return '<div class="rank-item"><div class="rank-no">'+(i+1)+'</div><div class="rank-body">'+
    '<div class="rank-title">'+esc(r.a.name)+' — run it '+fmt1(r.a.reduce)+' hour(s) less per day</div>'+
    '<div class="rank-detail">'+fmt(r.a.watts)+'W × '+fmt(r.a.qty)+' × '+fmt1(r.a.reduce)+' hrs × 30 days = <strong>'+fmt1(r.kwh)+' units/month</strong> saved</div>'+
+   (applianceCostLine(r.idx)?'<div class="rank-detail">'+applianceCostLine(r.idx)+'</div>':'')+
    '<div class="rank-bar"><i style="width:'+Math.max(4,Math.round(r.rs/maxRs*100))+'%"></i></div></div>'+
    '<div class="rank-amt"><div class="rs">'+rs(r.rs)+'</div><div class="per">per month</div></div></div>';
- }).join(""):'<p class="help" style="padding:12px 0">No saving actions yet. Add an appliance in Cause Finder and enter its quantity, hours, and reduction hours.</p>';
+ }).join(""):'<p class="help" style="padding:12px 0">'+(cur?'No saving actions yet. Add an appliance in Cause Finder and enter its quantity, hours, and reduction hours.':'No Rs saving actions yet — add a bill first, then enter reduction hours for your appliances in Cause Finder.')+'</p>';
  var total=ranked.reduce(function(t,r){return t+r.rs;},0),totalKwh=ranked.reduce(function(t,r){return t+r.kwh;},0);
  $("totalSaving").textContent=ranked.length?rs(total)+" / month":"—";
  $("totalNote").textContent=ranked.length&&cur?"With every change, you would save about "+fmt1(totalKwh)+" units/month — the "+rs(cur.cost)+" bill would come down to about "+rs(Math.max(0,cur.cost-total))+". This is an estimate, not a guarantee.":"";
  var ticked=sel.selected.filter(function(r){return state.checkedActions[actionKey(r)];});
  var tickedTotal=ticked.reduce(function(t,r){return t+r.rs;},0);
  if(!ranked.length){
-  $("targetSummary").innerHTML="Enter your appliances in Cause Finder first — then the target plan can be built. <a href=\"#cause\" style=\"color:var(--green);font-weight:700\">Open Cause Finder</a>";
+  $("targetSummary").innerHTML=cur
+   ?"Enter your appliances in Cause Finder first — then the target plan can be built. <a href=\"#cause\" style=\"color:var(--green);font-weight:700\">Open Cause Finder</a>"
+   :"Add a bill first — then enter your appliances and reduction hours in Cause Finder and the Rs target plan will be built here. <a href=\"#add-bill\" style=\"color:var(--green);font-weight:700\">Add a bill</a>";
   $("targetChecklist").innerHTML="";
  }else if(sel.target<=0){
   $("targetSummary").textContent="Enter a target — the app will choose the best actions automatically.";
@@ -1107,7 +1391,7 @@ function checklistHtml(sel){
   var key=actionKey(r),done=!!state.checkedActions[key];
   return '<label class="check-item'+(done?' done':'')+'"><input type="checkbox" data-check="'+esc(key)+'"'+(done?' checked':'')+'>'+
    '<span class="check-body"><span class="check-title">'+esc(r.a.name)+' — run it '+fmt1(r.a.reduce)+' hour(s) less per day</span>'+
-   '<span class="check-detail" style="display:block">'+fmt1(r.kwh)+' units/month saved · '+fmt(r.a.watts)+'W × '+fmt(r.a.qty)+'</span></span>'+
+   '<span class="check-detail" style="display:block">'+fmt1(r.kwh)+' units/month saved · '+fmt(r.a.watts)+'W × '+fmt(r.a.qty)+(applianceCostLine(r.idx)?'<br>'+applianceCostLine(r.idx):'')+'</span></span>'+
    '<span class="check-amt">'+rs(r.rs)+'<small>per month</small></span></label>';
  }).join("");
 }
@@ -1128,10 +1412,145 @@ function urduLocalHtml(){
  return "<p>۱۔ "+p1+"</p><p>۲۔ "+p2+"</p><p>۳۔ "+p3+"</p>";
 }
 function renderUrdu(){
+ stopUrduSpeech();
  var empty=!hasData();
  $("urduEmpty").innerHTML=empty?emptyHtml("Add a bill for the Urdu summary","Add your bill, and its Urdu summary will appear here in 3 points, with voice playback and WhatsApp sharing."):"";
  $("urduBody").hidden=empty;
  if(!empty)$("urduText").innerHTML=urduLocalHtml();
+ updateUrduAudioAvailability();
+}
+
+/* ---- Urdu audio (speechSynthesis) ---- */
+var urduSpeaking=false,urduSpeechToken=0;
+function speechAvailable(){
+ return ("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+}
+function setUrduSpeechUI(playing){
+ urduSpeaking=playing;
+ var btn=$("urduSpeakBtn"),stop=$("urduStopBtn");
+ if(!btn||!stop)return;
+ btn.disabled=playing;
+ btn.classList.toggle("playing",playing);
+ btn.setAttribute("aria-pressed",String(playing));
+ $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
+ stop.hidden=!playing;
+}
+function updateUrduAudioAvailability(){
+ if(urduSpeaking)return;
+ var btn=$("urduSpeakBtn");
+ if(!btn)return;
+ if(!speechAvailable()){
+  btn.disabled=true;
+  showMsg($("urduAudioMsg"),"Audio is not available on this device or browser, so the summary cannot be read aloud here. You can still read it above or send it on WhatsApp.","err");
+ }else{
+  btn.disabled=false;
+ }
+}
+function stopUrduSpeech(message){
+ urduSpeechToken++;
+ if(speechAvailable()&&(window.speechSynthesis.speaking||window.speechSynthesis.pending||window.speechSynthesis.paused)){
+  try{window.speechSynthesis.cancel();}catch(e){}
+ }
+ setUrduSpeechUI(false);
+ if(message)showMsg($("urduAudioMsg"),message,"info");
+}
+function pickUrduVoice(){
+ var voices=[];
+ try{voices=window.speechSynthesis.getVoices()||[];}catch(e){}
+ var i,lang;
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur-pk")return voices[i];}
+ for(i=0;i<voices.length;i++){lang=String(voices[i].lang||"").replace("_","-").toLowerCase();if(lang==="ur"||lang.indexOf("ur-")===0)return voices[i];}
+ return null;
+}
+function urduSpeechChunks(){
+ var parts=[],paras=$("urduText").querySelectorAll("p"),i;
+ if(paras.length){for(i=0;i<paras.length;i++)parts.push(paras[i].innerText||paras[i].textContent||"");}
+ else parts.push($("urduText").innerText||$("urduText").textContent||"");
+ var chunks=[];
+ parts.forEach(function(part){
+  var text=String(part).replace(/\s+/g," ").trim();
+  if(!text)return;
+  /* Short utterances play more reliably than one long block, especially on phones. */
+  var sentences=text.match(/[^۔؟.!?]+[۔؟.!?]+|[^۔؟.!?]+$/g)||[text];
+  var buffer="";
+  sentences.forEach(function(sentence){
+   var s=(buffer?buffer+" ":"")+sentence.trim();
+   buffer="";
+   /* Keep tiny fragments (like the Urdu point number "۱۔") with the sentence after them. */
+   if(s.length<18){buffer=s;return;}
+   while(s.length>170){
+    var cut=s.lastIndexOf("،",170);
+    if(cut<60)cut=s.lastIndexOf(" ",170);
+    if(cut<60)cut=170;
+    chunks.push(s.slice(0,cut+1).trim());
+    s=s.slice(cut+1).trim();
+   }
+   if(s)chunks.push(s);
+  });
+  if(buffer){
+   if(chunks.length)chunks[chunks.length-1]+=" "+buffer;
+   else chunks.push(buffer);
+  }
+ });
+ return chunks.filter(Boolean);
+}
+function speakUrduSummary(){
+ var msg=$("urduAudioMsg");
+ if(!speechAvailable()){
+  updateUrduAudioAvailability();
+  return;
+ }
+ var chunks=urduSpeechChunks();
+ if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
+ var token=++urduSpeechToken;
+ var voice=pickUrduVoice();
+ setUrduSpeechUI(true);
+ showMsg(msg,voice
+  ?"Playing the Urdu summary aloud. Press Stop to stop it."
+  :"Playing the Urdu summary aloud with this device's default voice, because no Urdu voice was found on it. Press Stop to stop it. If you hear nothing or the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings.","info");
+ var remaining=chunks.length;
+ function fail(){
+  if(token!==urduSpeechToken)return;
+  urduSpeechToken++;
+  try{window.speechSynthesis.cancel();}catch(e){}
+  setUrduSpeechUI(false);
+  showMsg(msg,"Audio could not play on this device. Check that sound is on and an Urdu (ur-PK) voice is installed, then try again — or read the summary above.","err");
+ }
+ function queue(){
+  if(token!==urduSpeechToken)return;
+  chunks.forEach(function(chunk){
+   var utter=new SpeechSynthesisUtterance(chunk);
+   utter.lang="ur-PK";
+   if(voice)utter.voice=voice;
+   utter.rate=0.92;utter.pitch=1;utter.volume=1;
+   utter.onend=function(){
+    if(token!==urduSpeechToken)return;
+    remaining--;
+    if(remaining<=0){
+     setUrduSpeechUI(false);
+     showMsg(msg,"Finished playing the Urdu summary. Press Listen in Urdu to hear it again.","ok");
+    }
+   };
+   utter.onerror=function(ev){
+    if(token!==urduSpeechToken)return;
+    if(ev&&(ev.error==="canceled"||ev.error==="interrupted"))return;
+    fail();
+   };
+   window.speechSynthesis.speak(utter);
+  });
+  try{if(window.speechSynthesis.paused)window.speechSynthesis.resume();}catch(e){}
+ }
+ /* Cancel anything left over first; a short pause avoids Chrome swallowing the first utterance after cancel(). */
+ if(window.speechSynthesis.speaking||window.speechSynthesis.pending||window.speechSynthesis.paused){
+  try{window.speechSynthesis.cancel();}catch(e){}
+  setTimeout(queue,80);
+ }else queue();
+}
+if(speechAvailable()){
+ try{window.speechSynthesis.getVoices();}catch(e){}
+ if(typeof window.speechSynthesis.addEventListener==="function")
+  window.speechSynthesis.addEventListener("voiceschanged",function(){try{window.speechSynthesis.getVoices();}catch(e){}});
+ window.addEventListener("pagehide",function(){stopUrduSpeech();});
 }
 
 function renderBuildingSelect(keep){
@@ -1261,6 +1680,7 @@ $("readPhotoBtn").addEventListener("click",function(){
 $("urduGeminiBtn").addEventListener("click",function(){
  var msg=$("urduMsg"),b=selected(),a=analyze(b),cur=a.cur;
  if(!cur){showMsg(msg,"Add a bill first, then the Urdu summary can be generated.","err");return;}
+ stopUrduSpeech();hideMsg($("urduAudioMsg"));
  var ranked=rankedSavings().filter(function(r){return r.rs>0;}),top=ranked[0];
  var btn=this;btn.disabled=true;btn.classList.add("loading");
  btn.querySelector("span").textContent="Gemini is writing the Urdu summary…";
@@ -1270,8 +1690,9 @@ $("urduGeminiBtn").addEventListener("click",function(){
   "\nReply in Urdu script only.";
  callGemini([{text:prompt}],{action:"urdu",facts:{building:b.name,month:monthLabel(cur.month),units:cur.units,amount:cur.cost,previousUnits:a.prev?a.prev.units:null,previousAmount:a.prev?a.prev.cost:null,topAction:top?("use "+top.a.name+" "+top.a.reduce+" hour(s) less per day, saving about Rs "+fmt(top.rs)+" per month"):""}}).then(function(text){
   var lines=text.split(/\n+/).map(function(l){return l.trim();}).filter(Boolean);
+  stopUrduSpeech();
   $("urduText").innerHTML=lines.map(function(l){return "<p>"+esc(l)+"</p>";}).join("");
-  showMsg(msg,"The Gemini Urdu summary is ready.","ok");
+  showMsg(msg,"The Gemini Urdu summary is ready — press Listen in Urdu under it to hear this version aloud.","ok");
  }).catch(function(err){
   renderUrdu();
   showMsg(msg,"The summary could not be generated with Gemini ("+err.message+") — the local Urdu summary is shown instead.","err");
@@ -1286,9 +1707,30 @@ document.addEventListener("submit",function(ev){
   state.budgetRs=v;save();renderDashboard();
   toast(v>0?"Daily Units Budget set — "+rs(v)+"/month target.":"Budget cleared.");
  }
+ if(ev.target&&ev.target.id==="slabForm"){
+  ev.preventDefault();
+  var msg=$("slabMsg"),usedRaw=$("slabUsed").value,dayRaw=$("slabDay").value,limitRaw=$("slabLimit").value;
+  var used=Number(usedRaw),day=Math.round(Number(dayRaw)),limit=Number(limitRaw);
+  var now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  if(usedRaw===""||!isFinite(used)||used<0){showMsg(msg,"Enter the units used so far this month — read them from your meter.","err");$("slabUsed").focus();return;}
+  if(dayRaw===""||!isFinite(day)||day<1||day>dim){showMsg(msg,"Enter the day of the month for this reading (1–"+dim+").","err");$("slabDay").focus();return;}
+  if(limitRaw===""||!isFinite(limit)||limit<=0){showMsg(msg,"Enter your slab limit in units — confirm it from your bill (200 is only an example).","err");$("slabLimit").focus();return;}
+  state.slab={limit:limit,used:used,day:day,month:now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")};
+  var savedOk=save();renderDashboard();
+  if(!savedOk){showMsg($("slabMsg"),"The reading is shown but could not be saved — browser storage is full or blocked. Free up space or allow site storage, then save again.","err");return;}
+  var c=slabCalc();
+  toast(c.state==="danger"?"Slab Danger Alert: slab crossed — "+fmt(Math.abs(c.left))+" units over the limit."
+   :c.state==="warning"?"Slab Danger Alert: only "+fmt(c.left)+" units left before the slab."
+   :"Slab Danger Alert: on track to stay under the slab.");
+ }
 });
 document.addEventListener("click",function(ev){
  if(ev.target.closest&&ev.target.closest("#budgetClear")){state.budgetRs=0;save();renderDashboard();toast("Budget cleared.");}
+ if(ev.target.closest&&ev.target.closest("#slabClear")){
+  var keepLimit=(state.slab&&Number(state.slab.limit)>0)?Number(state.slab.limit):200;
+  state.slab={limit:keepLimit,used:null,day:null,month:null};
+  save();renderDashboard();toast("Meter reading cleared — slab limit kept at "+fmt(keepLimit)+" units.");
+ }
  if(ev.target.closest&&ev.target.closest("#csvBtn"))downloadCsv();
  if(ev.target.closest&&ev.target.closest("#simReset")){simHours={};renderSimulator();toast("Simulator reset to your actual hours.");}
 });
@@ -1385,23 +1827,8 @@ $("targetChecklist").addEventListener("change",function(ev){
  var boxes=$("targetChecklist").querySelectorAll("[data-check]");
  for(var i=0;i<boxes.length;i++)if(boxes[i].getAttribute("data-check")===key)boxes[i].focus();
 });
-$("urduSpeakBtn").addEventListener("click",function(){
- var msg=$("urduMsg");
- if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-  showMsg(msg,"Urdu voice is not available in this browser — read the summary, or send it on WhatsApp.","err");return;
- }
- if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();$("speakLabel").textContent="Listen in Urdu";return;}
- var text=($("urduText").innerText||"").replace(/\s+/g," ").trim();
- if(!text){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
- var utter=new SpeechSynthesisUtterance(text);
- utter.lang="ur-PK";utter.rate=0.95;
- try{var voices=window.speechSynthesis.getVoices()||[];
-  for(var i=0;i<voices.length;i++)if(/^ur([-_]|$)/i.test(voices[i].lang)){utter.voice=voices[i];break;}}catch(e){}
- utter.onend=utter.onerror=function(){$("speakLabel").textContent="Listen in Urdu";};
- window.speechSynthesis.cancel();window.speechSynthesis.speak(utter);
- $("speakLabel").textContent="Stop";
- showMsg(msg,"The Urdu summary is playing — press again to stop. If you hear nothing, an Urdu voice may need to be installed on your device.","info");
-});
+$("urduSpeakBtn").addEventListener("click",speakUrduSummary);
+$("urduStopBtn").addEventListener("click",function(){stopUrduSpeech("Audio stopped. Press Listen in Urdu to play the summary again.");});
 $("whatsappBtn").addEventListener("click",function(){
  var b=selected(),a=analyze(b),cur=a.cur;
  if(!cur){showMsg($("urduMsg"),"Add a bill first, then the WhatsApp summary can be created.","err");return;}
@@ -1447,13 +1874,18 @@ function demoSteps(){
  else if(a.cpuRise)step2="Units are almost unchanged, but Rs/unit rose <strong>+"+fmt1(a.cpuRise.pct)+"%</strong> — so the app shows a separate alert that the issue is the rate.";
  else if(cur&&a.prev)step2="Units moved from "+fmt(a.prev.units)+" to "+fmt(cur.units)+" — no unusual jump. If the jump exceeded 20%, this alert would turn red.";
  else step2="Every new bill is compared with the previous month. If units rise <strong>20% or more</strong>, a red unusual-jump alert appears. There is no data yet — add your bill first.";
+ var slab=slabCalc();
+ step2+=" <strong>Slab Danger Alert:</strong> "+(slab.entered
+  ?(slab.state==="danger"?"the entered reading is already <strong>"+fmt(Math.abs(slab.left))+" units over</strong> the "+fmt(slab.limit)+"-unit slab limit."
+    :"only <strong>"+fmt(slab.left)+" units left</strong> before the "+fmt(slab.limit)+"-unit slab limit — safe pace <strong>"+fmt1(slab.safePerDay)+" units/day</strong>"+(slab.crossingDate?", crossing on <strong>"+slabDateText(slab.crossingDate)+"</strong> at the current pace":"")+".")
+  :"enter this month’s meter units on the dashboard and it warns you <strong>before</strong> you cross your slab limit — how many units are left, your safe units/day, and the crossing date at your current pace.");
  return[
   {page:"add-bill",ord:"1st",title:"Add the bill",text:"<strong>Upload a photo of the bill</strong> — Gemini extracts the month, units, amount, tax, and fuel adjustment, and the <strong>photo guard</strong> compares them with your entered values: a match earns a <strong>Verified</strong> badge, any difference raises a red <strong>Mismatch</strong> badge. No photo? Enter the values manually."+(cur?" For example, the "+monthLabel(cur.month)+" bill for "+esc(b.name)+": <strong>"+fmt(cur.units)+" units, "+rs(cur.cost)+"</strong>.":" There is no fake data on this site — only what you enter is shown.")},
-  {page:"dashboard",ord:"2nd",title:"Spot the jump",text:step2},
+  {page:"dashboard",ord:"2nd",title:"Spot the jump — and the slab danger",text:step2},
   {page:"compare",ord:"3rd",title:"Compare",text:"All buildings and months <strong>side by side</strong>, with a fair ranking based on <strong>units per room</strong>."+(cur?" "+esc(b.name)+" is currently at <strong>"+fmt1(cur.units/Math.max(1,b.rooms))+" units/room</strong>.":"")},
-  {page:"cause",ord:"4th",title:"Find the cause",text:culprit?"<strong>Cause Finder</strong> shows what is consuming the electricity. The biggest suspect: <strong>"+esc(culprit.a.name)+"</strong>, estimated "+fmt1(culprit.units)+" units/month ("+rs(culprit.rs)+").":"Enter the actual hours your appliances run in <strong>Cause Finder</strong> — the app will rank the suspects and show the gap against your bill."},
+  {page:"cause",ord:"4th",title:"Find the cause",text:culprit?"<strong>Cause Finder</strong> shows what each appliance costs — <strong>Rs/hour, Rs/day, and Rs/month</strong>. The biggest money eater: <strong>"+esc(culprit.a.name)+"</strong>, estimated "+fmt1(culprit.units)+" units/month ("+rs(culprit.rs)+"/month).":"Enter the actual hours your appliances run in <strong>Cause Finder</strong> — every appliance will show its <strong>cost per hour, per day, and per month</strong>, ranked with the biggest money eater first."},
   {page:"target",ord:"5th",title:"Set a savings target",text:"Enter a target"+(sel.target>0?" — currently set to <strong>"+rs(sel.target)+"/month</strong>":"")+" — the app chooses the best actions and builds a <strong>checklist you can tick off</strong>."+(topSave?" First action: run "+esc(topSave.a.name)+" "+fmt1(topSave.a.reduce)+" hour(s) less per day = about <strong>"+rs(topSave.rs)+"/month</strong>.":"")},
-  {page:"urdu",ord:"6th",title:"Understand it in Urdu",text:"Finally, the whole bill in <strong>3 Urdu points</strong>. Read it, listen with <strong>“Listen in Urdu”</strong>, or send the <strong>WhatsApp summary</strong>.<br><strong>Flow: Bill → Jump → Compare → Cause → Target → Urdu.</strong>"}
+  {page:"urdu",ord:"6th",title:"Understand it in Urdu",text:"Finally, the whole bill in <strong>3 Urdu points</strong>. Read it, press the big <strong>“Listen in Urdu”</strong> play button to hear it aloud (with a Stop button while it plays), or send the <strong>WhatsApp summary</strong>.<br><strong>Flow: Bill → Jump → Compare → Cause → Target → Urdu.</strong>"}
  ];
 }
 function updateDemo(go){
