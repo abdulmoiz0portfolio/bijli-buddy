@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#067647">
-<meta name="description" content="Bijli Buddy — bill samjho, bijli bachao. Karachi homes ke liye electricity bill saver: jump alerts, wajah finder, Rs saving target, Urdu summary.">
+<meta name="description" content="Bijli Buddy — bill samjho, bijli bachao. Karachi homes ke liye electricity bill saver: jump alerts, wajah finder, ghost load detector, Rs saving target, Urdu summary.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <title>Bijli Buddy — Bill samjho, bijli bachao</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,30 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
 .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:13px 20px;border-radius:13px;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:80;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .bottom-nav{display:none}.mobile-only{display:none!important}
+/* Unique features */
+.unique-tag{display:inline-block;background:var(--yellow);color:#3a2e00;font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 8px;text-transform:uppercase;vertical-align:2px;margin-left:8px}
+.budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.budget-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.budget-stat .label{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.budget-stat .value{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.budget-form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:6px}
+.budget-form .field{flex:1;min-width:200px}
+.status-pill{display:inline-block;font-weight:800;font-size:14px;border-radius:999px;padding:8px 14px;margin-top:14px}
+.status-pill.ok{background:var(--greenbg);color:var(--green2);border:1px solid #a6f4c5}
+.status-pill.over{background:var(--redbg);color:var(--red);border:1px solid #fecdca}
+.ghost-steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:ghost;display:grid;gap:10px}
+.ghost-steps li{counter-increment:ghost;display:flex;gap:12px;align-items:flex-start;font-weight:500;line-height:1.6;font-size:15px}
+.ghost-steps li::before{content:counter(ghost);width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.safety-note{background:var(--redbg);border:1px solid #fecdca;color:var(--red);border-radius:12px;padding:13px 15px;font-weight:700;line-height:1.6;margin-top:16px;font-size:14.5px}
+.sim-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.sim-row:last-of-type{border-bottom:0}
+.sim-row label{font-size:15.5px}
+.sim-val{font-weight:800;color:var(--green);text-align:right;white-space:nowrap}
+.sim-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--green);min-height:36px;cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.manager-alert{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;line-height:1.55}
+.manager-alert:last-child{border-bottom:0}
+@media(max-width:640px){.budget-grid,.sim-out{grid-template-columns:1fr}}
 
 /* Demo */
 .demo-card{position:fixed;z-index:70;left:50%;transform:translateX(-50%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(580px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:20px;box-shadow:0 24px 56px -12px rgba(16,24,40,.5);padding:18px 20px 16px}
@@ -267,6 +291,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn small" href="#wajah">Wajah Finder</a><a class="btn secondary small" href="#target">Target Plan</a><a class="btn secondary small" href="#urdu">Urdu Summary</a></div></div>
     </div>
    </div>
+   <div class="card" style="margin-top:14px" id="budgetCard"></div>
   </div>
  </section>
 
@@ -313,6 +338,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
   <div id="compareEmpty"></div>
   <div id="compareBody" hidden>
    <div class="compare-grid" id="compareGrid"></div>
+   <div class="card" style="margin-bottom:14px" id="pilotCard"></div>
    <div class="card"><h3>Har bill — month by month</h3><div class="table-wrap" id="compareTable"></div></div>
   </div>
  </section>
@@ -326,6 +352,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
     <div class="card"><h3>Shak ki ranking</h3><p class="hint">Sab se zyada bijli khane wala pehle. <span class="estimate-tag">Estimate</span></p><div id="culpritList"></div></div>
     <div><div class="wajah-kpis" id="wajahKpis" style="grid-template-columns:1fr"></div><div id="diagnosisBox"></div></div>
    </div>
+   <div class="card" style="margin-top:14px" id="ghostCard"></div>
    <div class="card" style="margin-top:14px">
     <h3>Mere appliances</h3>
     <p class="hint" style="margin-bottom:12px">Preset sirf typical watts deta hai — <strong>typical watts, apni value check karo</strong>. Qty, hours/day aur kam karne ke hours aap khud likho; jab tak hours na likho, kuch count nahi hota.</p>
@@ -356,6 +383,7 @@ footer{max-width:1200px;margin:0 auto;padding:0 32px 40px;color:var(--muted);fon
       <div style="border-top:1px solid var(--line);margin-top:6px;padding-top:16px"><div class="hint">Total potential saving</div><div class="big-save" id="totalSaving">—</div><p class="hint" id="totalNote"></p></div></div>
     </div>
    </div>
+   <div class="card" style="margin-top:14px" id="simCard"></div>
   </div>
  </section>
 
@@ -410,12 +438,12 @@ var PAGES=[
 ];
 var PRESETS=[{name:"AC",watts:1500},{name:"Geyser",watts:2000},{name:"Iron (Istri)",watts:1000},{name:"Washing Machine",watts:500},{name:"Fan (Pankha)",watts:75},{name:"Old Bulb",watts:60}];
 
-function emptyState(){return{selectedId:null,targetRs:0,checkedActions:{},buildings:[],appliances:[]};}
+function emptyState(){return{selectedId:null,targetRs:0,budgetRs:0,checkedActions:{},buildings:[],appliances:[]};}
 function load(){
  try{
   var raw=localStorage.getItem(LS_KEY);
   if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.buildings)&&Array.isArray(s.appliances)){
-    if(!(Number(s.targetRs)>=0))s.targetRs=0;
+    if(!(Number(s.targetRs)>=0))s.targetRs=0;if(!(Number(s.budgetRs)>=0))s.budgetRs=0;
     if(!s.checkedActions||typeof s.checkedActions!=="object")s.checkedActions={};
     return s;}}
   // Migrate old v1: drop sample seed entirely; keep only non-sample (user-entered) buildings.
@@ -523,7 +551,7 @@ function renderDashboard(){
  $("buildingPills").innerHTML=state.buildings.map(function(x){
   return '<button type="button" class="pill" data-building="'+esc(x.id)+'" aria-pressed="'+(x.id===b.id)+'">'+esc(x.name)+'</button>';
  }).join("");
- if(!cur){$("kpis").innerHTML='<div class="card" style="grid-column:1/-1">Is building ka abhi koi bill nahi — Add Bill se bill add karo.</div>';$("alertBox").innerHTML="";$("chartBox").innerHTML="";$("dashNext").textContent="";return;}
+ if(!cur){$("kpis").innerHTML='<div class="card" style="grid-column:1/-1">Is building ka abhi koi bill nahi — Add Bill se bill add karo.</div>';$("alertBox").innerHTML="";$("chartBox").innerHTML="";$("dashNext").textContent="";$("budgetCard").innerHTML="";return;}
  var cls=a.unitChange===null?"":(a.unitChange>0?"up":"down");
  $("kpis").innerHTML=
   '<div class="kpi main"><div class="label">'+esc(b.name)+' · '+monthLabel(cur.month)+'</div><div class="value">'+fmt(cur.units)+' <small>units</small></div><div class="note">'+esc(b.rooms)+' rooms · '+fmt1(cur.units/Math.max(1,b.rooms))+' units/room</div></div>'+
@@ -545,7 +573,7 @@ function renderDashboard(){
   $("alertBox").innerHTML='<div class="alert green" style="color:var(--green)">'+ok+'<div style="color:var(--ink)"><strong>Pehla bill save hai.</strong> Agla month ka bill add karte hi jump check shuru ho jayega.</div></div>';
   $("dashNext").textContent="Ek aur month ka bill add karo taake compare aur jump alert kaam karein. Tab tak Wajah Finder mein appliances likh sakte ho.";
  }
- renderChart(b);
+ renderChart(b);renderBudget(b,a);
 }
 function renderChart(b){
  var bills=sortedBills(b);
@@ -568,6 +596,127 @@ function renderChart(b){
  });
  parts.push('<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#98a2b3" stroke-width="1.5" opacity=".5"/></svg>');
  $("chartBox").innerHTML=parts.join("");
+}
+
+
+/* ---- unique: daily units budget ---- */
+function renderBudget(b,a){
+ var cur=a&&a.cur,box=$("budgetCard");if(!box)return;
+ if(!cur){box.innerHTML="";return;}
+ var rate=cpu(cur),target=Math.max(0,Number(state.budgetRs)||0);
+ var head='<h3>Daily Units Budget<span class="unique-tag">Unique</span></h3><p class="hint">Mahina ka bill target likho — app roz ki allowed units nikaal dega. Rate aapke latest bill ('+monthLabel(cur.month)+') se hai: Rs '+fmt1(rate)+'/unit. Koi tariff assumption nahi.</p>';
+ var form='<form class="budget-form" id="budgetForm"><div class="field"><label for="budgetRs">Target monthly bill (Rs)</label><input type="number" id="budgetRs" min="0" step="100" inputmode="numeric" placeholder="Target bill Rs likho" value="'+(target>0?target:"")+'"></div><button class="btn" type="submit">Budget set karo</button>'+(target>0?'<button class="btn secondary" type="button" id="budgetClear">Clear</button>':"")+'</form>';
+ if(!(target>0)||!(rate>0)){
+  box.innerHTML=head+form+'<p class="help" style="margin-top:12px">Abhi koi budget set nahi. Target likhte hi allowed units/day aur cut ka hisaab yahan aayega.</p>';
+  return;
+ }
+ var allowed=target/rate,allowedDay=allowed/30,curDay=cur.units/30;
+ var over=curDay>allowedDay,cut=Math.max(0,curDay-allowedDay);
+ box.innerHTML=head+form+
+  '<div class="budget-grid">'+
+  '<div class="budget-stat"><div class="label">Allowed units / month</div><div class="value">'+fmt1(allowed)+'</div><div class="note hint">'+rs(target)+' ÷ Rs '+fmt1(rate)+'/unit</div></div>'+
+  '<div class="budget-stat"><div class="label">Allowed units / day</div><div class="value" style="color:var(--green)">'+fmt1(allowedDay)+'</div><div class="note hint">30-day month par</div></div>'+
+  '<div class="budget-stat"><div class="label">Abhi average / day</div><div class="value" style="color:'+(over?'var(--red)':'var(--green)')+'">'+fmt1(curDay)+'</div><div class="note hint">'+monthLabel(cur.month)+': '+fmt(cur.units)+' units ÷ 30</div></div></div>'+
+  (over
+   ?'<span class="status-pill over">Budget se zyada — roz taqreeban '+fmt1(cut)+' units kam karni hongi</span><p class="hint" style="margin-top:10px">Itni cut se bill taqreeban '+rs(target)+' ke qareeb aayega (estimate, aapke Rs/unit par). Wajah Finder mein dekho kaun zyada kha raha hai.</p>'
+   :'<span class="status-pill ok">Budget ke andar ho — roz '+fmt1(allowedDay-curDay)+' units ki gunjaish baaki hai</span><p class="hint" style="margin-top:10px">Isi raftaar par bill target '+rs(target)+' ke andar rahega (estimate).</p>');
+}
+
+/* ---- unique: ghost load + pilot + simulator helpers ---- */
+function renderGhost(b,a,est,totalEst){
+ var box=$("ghostCard");if(!box||!a.cur)return;
+ var cur=a.cur,gap=cur.units-totalEst,gapPct=cur.units>0?(gap/cur.units)*100:0;
+ var head='<h3>Ghost Load Detector<span class="unique-tag">Unique</span></h3>';
+ if(!est.length){
+  box.innerHTML=head+'<p class="hint">Appliances ke hours likho — phir app bill ki units se mila kar dekhega ke koi chhupi hui (ghost) load to nahi kha rahi. Abhi check nahi ho sakta.</p>';
+  return;
+ }
+ if(gapPct>15){
+  box.innerHTML=head+'<div class="alert red" role="alert" style="color:var(--red);margin-top:10px"><div style="color:var(--ink)"><strong>Ghost Load shak hai:</strong> bill ki <strong>'+fmt1(gap)+' units ('+fmt1(gapPct)+'%)</strong> aapke likhe appliances se explain nahi hotin. Koi cheez chupke se bijli kha sakti hai — purana fridge, UPS, motor ya heater.</div></div>'+
+  '<ol class="ghost-steps">'+
+  '<li>Ghar ke sab appliances band karo — AC, fridge, UPS, motor, geyser, sab off / plug nikaal do.</li>'+
+  '<li>Meter ki pulse light dekho: sab band honay ke baad bhi tez blink ho rahi hai to kuch ab bhi chal raha hai.</li>'+
+  '<li>Fridge, UPS aur motor ko alag alag on karke check karo — jis par pulse tez ho, wahi shak wala hai.</li>'+
+  '<li>Phir bhi wajah na mile to K-Electric ko complaint karo aur meter/reading check karwao.</li></ol>'+
+  '<div class="safety-note">Safety: meter se cherh-char bilkul nahi — meter kholna, wire chhoona ya seal torna khatarnak bhi hai aur ghair-qanooni bhi. Sirf bahar se pulse light dekho.</div>';
+ }else if(gapPct<-15){
+  box.innerHTML=head+'<div class="alert amber" role="alert" style="color:var(--amber);margin-top:10px"><div style="color:var(--ink)"><strong>Ghost load check abhi pakka nahi:</strong> aapke appliances ka estimate bill se <strong>'+fmt1(-gap)+' units ('+fmt1(-gapPct)+'%) zyada</strong> hai — hours ya watts zyada likhe gaye hain. Asal hours theek karo, phir ghost check sahi hoga.</div></div>'+
+  '<div class="safety-note">Safety: meter se cherh-char bilkul nahi — sirf bahar se pulse light dekhi ja sakti hai.</div>';
+  return;
+ }else{
+  box.innerHTML=head+'<div class="alert green" style="color:var(--green);margin-top:10px"><div style="color:var(--ink)"><strong>Koi ghost load nahi mila.</strong> Unaccounted gap sirf '+fmt1(Math.abs(gap))+' units ('+fmt1(Math.abs(gapPct))+'%) hai — 15% ki hadd ke andar. Bill aapke likhe appliances se taqreeban explain ho jata hai.</div></div>'+
+  '<div class="safety-note">Safety: meter se cherh-char bilkul nahi — sirf bahar se pulse light dekhi ja sakti hai.</div>';
+ }
+}
+function renderPilot(){
+ var box=$("pilotCard");if(!box)return;
+ var alerts=[];
+ state.buildings.forEach(function(b){var a=analyze(b);if(a.jump)alerts.push({b:b,a:a});});
+ var totalBills=state.buildings.reduce(function(t,b){return t+b.bills.length;},0);
+ box.innerHTML='<h3>Saylani Pilot Export<span class="unique-tag">Unique</span></h3>'+
+  '<p class="hint">Manager ke liye: saaray entered bills ki CSV ('+state.buildings.length+' building(s), '+totalBills+' bill(s)) — building, rooms, month, units, cost, Rs/unit aur jump %. Sirf aapka entered data jayega.</p>'+
+  '<div style="margin:14px 0"><button class="btn" type="button" id="csvBtn">Pilot CSV download karo</button></div>'+
+  '<h3 style="margin-top:18px">Jump alerts only — manager list</h3>'+
+  (alerts.length?alerts.map(function(x){
+    return '<div class="manager-alert"><span><strong>'+esc(x.b.name)+'</strong> · '+monthLabel(x.a.cur.month)+' — '+fmt(x.a.prev.units)+' → '+fmt(x.a.cur.units)+' units</span><span class="flag red" style="margin:0">Jump +'+fmt1(x.a.jump.pct)+'%</span></div>';
+   }).join(""):'<p class="hint">Abhi koi jump alert nahi — kisi building ki units pichle month se 20% ya zyada barhi nahi.</p>');
+}
+function downloadCsv(){
+ function cell(v){var t=String(v==null?"":v);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
+ var lines=[["building","rooms","month","units","cost_rs","rs_per_unit","jump_pct_vs_prev_month"].join(",")];
+ state.buildings.forEach(function(b){
+  sortedBills(b).forEach(function(bill,i,arr){
+   var prev=arr[i-1],ch=prev?pctChange(bill.units,prev.units):null;
+   lines.push([cell(b.name),b.rooms,bill.month,bill.units,bill.cost,Math.round(cpu(bill)*100)/100,ch===null?"":Math.round(ch*10)/10].join(","));
+  });
+ });
+ var blob=new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"});
+ var url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="bijli-buddy-pilot.csv";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},1000);
+ toast("Pilot CSV download ho gayi — sirf aapka entered data hai.");
+}
+var simHours={};
+function simApps(){
+ return state.appliances.map(function(a,i){return{a:a,idx:i};})
+  .filter(function(x){return Number(x.a.watts)>0&&Number(x.a.qty)>0;});
+}
+function simOutputHtml(){
+ var b=selected(),cur=b?latest(b):null;if(!cur)return "";
+ var rate=cpu(cur),delta=0;
+ simApps().forEach(function(x){
+  var curH=Number(x.a.hours)||0;
+  var simH=simHours[x.idx]===undefined?curH:Number(simHours[x.idx]);
+  delta+=(Number(x.a.watts)||0)*(Number(x.a.qty)||0)*(simH-curH)*30/1000;
+ });
+ var predUnits=Math.max(0,cur.units+delta),predBill=Math.max(0,cur.cost+delta*rate);
+ var dRs=predBill-cur.cost;
+ var sign=function(n){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));};
+ return '<div class="sim-out">'+
+  '<div class="budget-stat"><div class="label">Predicted units / month</div><div class="value">'+fmt1(predUnits)+'</div><div class="note hint">Latest bill: '+fmt(cur.units)+' units ('+sign(delta)+' units)</div></div>'+
+  '<div class="budget-stat"><div class="label">Predicted bill</div><div class="value" style="color:'+(dRs>0?'var(--red)':'var(--green)')+'">'+rs(predBill)+'</div><div class="note hint">Latest bill: '+rs(cur.cost)+'</div></div>'+
+  '<div class="budget-stat"><div class="label">Farq</div><div class="value" style="color:'+(dRs>0?'var(--red)':'var(--green)')+'">'+(dRs===0?"Rs 0":(dRs>0?"+":"−")+rs(Math.abs(dRs)).slice(0))+'</div><div class="note hint">per month, estimate</div></div></div>'+
+  '<p class="hint" style="margin-top:10px">Estimate hai — aapke latest bill ke Rs '+fmt1(rate)+'/unit par, 30-day month. Asal bill slab/charges se thora farq ho sakta hai.</p>';
+}
+function renderSimulator(){
+ var box=$("simCard");if(!box)return;
+ var b=selected(),cur=b?latest(b):null,apps=simApps();
+ var head='<h3>What-If Simulator<span class="unique-tag">Unique</span></h3><p class="hint">Slider ghumao — “agar AC 2 ghantay kam chale to bill kitna hoga?” jawab foran. Sirf aapke entered appliances aur latest Rs/unit use hota hai. <span class="estimate-tag">Estimate</span></p>';
+ if(!cur){box.innerHTML=head+'<p class="hint" style="margin-top:10px">Pehle bill add karo.</p>';return;}
+ if(!apps.length){
+  box.innerHTML=head+'<p class="hint" style="margin-top:10px">Abhi koi appliance entered nahi. Wajah Finder mein appliance add karke watts, qty aur hours likho — phir yahan sliders aayenge.</p><div style="margin-top:12px"><a class="btn secondary small" href="#wajah">Wajah Finder kholo</a></div>';
+  return;
+ }
+ box.innerHTML=head+apps.map(function(x){
+  var curH=Number(x.a.hours)||0,max=curH+4;
+  var simH=simHours[x.idx]===undefined?curH:Math.min(max,Math.max(0,Number(simHours[x.idx])));
+  return '<div class="sim-row"><label for="sim-'+x.idx+'">'+esc(x.a.name)+' <span class="hint">('+fmt(x.a.watts)+'W × '+fmt(x.a.qty)+', abhi '+fmt1(curH)+' hrs/day)</span></label>'+
+   '<span class="sim-val" id="sim-val-'+x.idx+'">'+fmt1(simH)+' hrs/day</span>'+
+   '<input type="range" id="sim-'+x.idx+'" min="0" max="'+max+'" step="0.5" value="'+simH+'" data-sim="'+x.idx+'" aria-label="'+esc(x.a.name)+' hours per day"></div>';
+ }).join("")+
+ '<div id="simOut">'+simOutputHtml()+'</div>'+
+ '<div style="margin-top:14px"><button class="btn secondary small" type="button" id="simReset">Reset — asal hours par wapas</button></div>';
 }
 
 /* ---- compare ---- */
@@ -602,6 +751,7 @@ function renderCompare(){
   rows.push({b:b,bill:bill,ch:ch,isJump:ch!==null&&ch>=20});
  });});
  rows.sort(function(x,y){if(x.bill.month!==y.bill.month)return x.bill.month<y.bill.month?1:-1;return x.b.name<y.b.name?-1:1;});
+ renderPilot();
  $("compareTable").innerHTML='<table><thead><tr><th>Building</th><th>Month</th><th class="num">Units</th><th class="num">Cost</th><th class="num">Rs/Unit</th><th class="num">Units/Room</th><th class="num">Change</th><th></th></tr></thead><tbody>'+
   rows.map(function(r){return '<tr><td data-label="Building"><strong>'+esc(r.b.name)+'</strong></td><td data-label="Month">'+monthLabel(r.bill.month)+'</td>'+
    '<td data-label="Units" class="num">'+fmt(r.bill.units)+'</td><td data-label="Cost" class="num">'+rs(r.bill.cost)+'</td>'+
@@ -628,7 +778,7 @@ function renderWajah(){
  $("wajahBody").hidden=empty;
  if(empty)return;
  var b=selected(),a=analyze(b),cur=a.cur;
- if(!cur){$("culpritList").innerHTML='<p class="help">Is building ka bill add karo.</p>';$("wajahKpis").innerHTML="";$("diagnosisBox").innerHTML="";return;}
+ if(!cur){$("culpritList").innerHTML='<p class="help">Is building ka bill add karo.</p>';$("wajahKpis").innerHTML="";$("diagnosisBox").innerHTML="";$("ghostCard").innerHTML="";return;}
  var est=estimatedUsage(),totalEst=est.reduce(function(t,x){return t+x.units;},0);
  var gap=cur.units-totalEst,gapPct=cur.units>0?(gap/cur.units)*100:0,top=est[0];
  $("wajahKpis").innerHTML=
@@ -645,6 +795,7 @@ function renderWajah(){
  else if(gapPct>20)gapNote="Bill mein <strong>"+fmt1(gap)+" units ("+fmt1(gapPct)+"%) aisi hain jo likhe appliances se explain nahi hotin</strong> — koi appliance missing hai, hours kam likhe hain, ya koi cheez chupke se bijli kha rahi hai (purana fridge, water motor, heater).";
  else if(gapPct<-20)gapNote="Estimate bill se <strong>"+fmt1(-gap)+" units zyada</strong> hai — hours zyada likhe gaye hain. Asal hours theek karo.";
  else gapNote="Estimate bill ke qareeb hai (farq sirf "+fmt1(Math.abs(gapPct))+"%) — ranking par bharosa kiya ja sakta hai.";
+ renderGhost(b,a,est,totalEst);
  $("diagnosisBox").innerHTML='<div class="diagnosis'+cls+'">'+diagnosis+'<br><br>'+gapNote+'</div>';
  var maxU=est.length?est[0].units:1;
  $("culpritList").innerHTML=est.length?'<div class="culprit">'+est.map(function(x,i){
@@ -710,6 +861,7 @@ function renderTarget(){
   ?(tickedTotal>=sel.target?"Target pura! Tick kiye actions se "+rs(tickedTotal)+"/month ki bachat lock ho gayi."
     :"Tick kiye actions se "+rs(tickedTotal)+" / "+rs(sel.target)+" — "+rs(Math.max(0,sel.target-tickedTotal))+" aur chahiye.")
   :"Target likhte hi progress yahan nazar aayega.";
+ renderSimulator();
 }
 function checklistHtml(sel){
  return sel.selected.map(function(r){
@@ -775,10 +927,6 @@ PRESETS.forEach(function(p){
 
 /* ---- gemini ---- */
 function geminiKey(){return $("geminiKey").value.trim();}
-/* Gemini goes through our backend proxy first (/api/gemini), where the API
-   key lives in a server environment variable — never in this page. The
-   optional user key is only a fallback when no backend is deployed
-   (e.g. GitHub Pages), and manual entry always works. */
 function callGemini(parts,proxyBody){
  return fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify(proxyBody||{})}).then(function(res){
@@ -788,7 +936,6 @@ function callGemini(parts,proxyBody){
    throw new Error(data&&data.error?data.error:"Gemini backend available nahi hai.");
   });
  }).catch(function(err){
-  if(geminiKey()&&!/backend available/.test(err.message))return callGeminiDirect(parts);
   if(geminiKey())return callGeminiDirect(parts);
   throw err;
  });
@@ -867,6 +1014,28 @@ $("urduGeminiBtn").addEventListener("click",function(){
 });
 
 /* ---- events ---- */
+document.addEventListener("submit",function(ev){
+ if(ev.target&&ev.target.id==="budgetForm"){
+  ev.preventDefault();
+  var v=Math.max(0,Number($("budgetRs").value)||0);
+  state.budgetRs=v;save();renderDashboard();
+  toast(v>0?"Daily Units Budget set ho gaya — "+rs(v)+"/month target.":"Budget clear ho gaya.");
+ }
+});
+document.addEventListener("click",function(ev){
+ if(ev.target.closest&&ev.target.closest("#budgetClear")){state.budgetRs=0;save();renderDashboard();toast("Budget clear ho gaya.");}
+ if(ev.target.closest&&ev.target.closest("#csvBtn"))downloadCsv();
+ if(ev.target.closest&&ev.target.closest("#simReset")){simHours={};renderSimulator();toast("Simulator reset — asal hours par wapas.");}
+});
+document.addEventListener("input",function(ev){
+ var slider=ev.target.closest?ev.target.closest("[data-sim]"):null;
+ if(!slider)return;
+ var idx=slider.getAttribute("data-sim");
+ simHours[idx]=Number(slider.value)||0;
+ var label=$("sim-val-"+idx);
+ if(label)label.textContent=fmt1(simHours[idx])+" hrs/day";
+ var out=$("simOut");if(out)out.innerHTML=simOutputHtml();
+});
 $("buildingPills").addEventListener("click",function(ev){
  var btn=ev.target.closest("[data-building]");if(!btn)return;
  state.selectedId=btn.getAttribute("data-building");save();renderAll();renderBuildingSelect(false);
@@ -915,6 +1084,7 @@ $("applianceRows").addEventListener("input",function(ev){
  var i=Number(input.getAttribute("data-app")),key=input.getAttribute("data-key");
  if(!state.appliances[i])return;
  state.appliances[i][key]=key==="name"?input.value:(Number(input.value)||0);
+ delete simHours[i];
  save();renderWajah();renderTarget();renderUrdu();
 });
 $("applianceRows").addEventListener("click",function(ev){
@@ -977,7 +1147,7 @@ function clearData(){
  }
  clearArmed=false;clearTimeout(clearTimer);
  btns.forEach(function(b){b.textContent="Mera data clear karo";});
- state=emptyState();save();
+ state=emptyState();simHours={};save();
  renderAll();renderBuildingSelect(false);renderAppliances();
  hideMsg($("billMsg"));hideMsg($("urduMsg"));
  toast("Data clear ho gaya — ab bilkul khaali hai, apna pehla bill add karo.");

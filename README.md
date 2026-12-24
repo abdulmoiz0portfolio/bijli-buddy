@@ -12,6 +12,10 @@ Bijli Buddy is a CodeStorm Karachi (Saylani IT / SMIT) hackathon prototype that 
 4. **Wajah Finder** — estimates each appliance's monthly units, shows the unaccounted gap versus the bill, and ranks likely culprits with a Roman-Urdu diagnosis.
 5. **Rs Target Plan** — set a monthly saving target (for example Rs 5,000); the app selects ranked saving actions into a tickable checklist with progress.
 6. **Urdu summary** — explains the bill in simple Urdu, can read it aloud, and can share a summary on WhatsApp.
+7. **Daily Units Budget** — from a target monthly bill, shows allowed units per day versus current average and how many units/day to cut.
+8. **Ghost Load Detector** — if estimated appliance usage leaves a large unaccounted gap versus the bill, flags possible hidden load with a safe step-by-step meter-check checklist.
+9. **What-If Simulator** — appliance hour sliders with live predicted units and bill change.
+10. **Saylani Pilot export** — manager jump-alert list and CSV download of entered buildings/bills for a pilot.
 
 Savings are estimates: `kWh saved = watts × quantity × hours saved × 30 ÷ 1000`, priced at the latest bill's own cost per unit. No official tariff is assumed.
 
