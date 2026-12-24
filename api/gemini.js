@@ -47,11 +47,11 @@ const finiteInRange = (value, min, max) =>
 function buildParts(body) {
   if (body.action === "bill") {
     const image = body.image || {};
-    if (!IMAGE_MIME_TYPES.has(image.mime)) return { error: "Photo JPG, PNG ya WebP honi chahiye." };
+    if (!IMAGE_MIME_TYPES.has(image.mime)) return { error: "Photo must be JPG, PNG or WebP." };
     if (typeof image.base64 !== "string" || image.base64.length < 100) {
-      return { error: "Photo data missing hai." };
+      return { error: "Photo data is missing." };
     }
-    if (image.base64.length > MAX_IMAGE_BASE64_CHARS) return { error: "Photo bohat bari hai, chhoti photo try karo." };
+    if (image.base64.length > MAX_IMAGE_BASE64_CHARS) return { error: "Photo is too large, try a smaller photo." };
     return {
       parts: [
         {
@@ -70,7 +70,7 @@ function buildParts(body) {
     const f = body.facts || {};
     const text = (v, max) => (typeof v === "string" ? v.slice(0, max) : "");
     if (!finiteInRange(f.units, 0, 1_000_000) || !finiteInRange(f.amount, 0, 100_000_000)) {
-      return { error: "Bill facts ghalat hain." };
+      return { error: "Bill facts are invalid." };
     }
     const lines = [
       "Write a simple Urdu-script explanation of this electricity bill in exactly 3 short numbered points.",
@@ -116,7 +116,7 @@ async function callGemini(parts) {
         const text = (data.candidates?.[0]?.content?.parts || [])
           .map((p) => p.text || "")
           .join("");
-        if (!text) throw new Error("Gemini ne khaali jawab diya.");
+        if (!text) throw new Error("Gemini returned an empty response.");
         return text;
       }
       const message = data?.error?.message || `Gemini HTTP ${res.status}`;
@@ -124,21 +124,21 @@ async function callGemini(parts) {
       lastError = new Error(message);
     } catch (err) {
       if (err.status) throw err;
-      lastError = err.name === "AbortError" ? new Error("Gemini ne time par jawab nahi diya.") : err;
+      lastError = err.name === "AbortError" ? new Error("Gemini did not respond in time.") : err;
     } finally {
       clearTimeout(timer);
     }
     if (attempt === 0) await new Promise((r) => setTimeout(r, 800));
   }
-  throw Object.assign(lastError || new Error("Gemini request fail ho gayi."), { status: 502 });
+  throw Object.assign(lastError || new Error("Gemini request failed."), { status: 502 });
 }
 
 export default async function handler(req, res) {
   setCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return fail(res, 405, "Sirf POST allowed hai.");
-  if (!process.env.GEMINI_API_KEY) return fail(res, 503, "Server par Gemini key set nahi hai.");
-  if (rateLimited(req)) return fail(res, 429, "Bohat zyada requests — ek minute ruk kar try karo.");
+  if (req.method !== "POST") return fail(res, 405, "Only POST is allowed.");
+  if (!process.env.GEMINI_API_KEY) return fail(res, 503, "Gemini key is not set on the server.");
+  if (rateLimited(req)) return fail(res, 429, "Too many requests — wait a minute and try again.");
 
   const body = typeof req.body === "object" && req.body ? req.body : {};
   const built = buildParts(body);
@@ -149,6 +149,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ text });
   } catch (err) {
     console.error("gemini proxy error:", err.message);
-    return fail(res, err.status || 502, err.message || "Gemini request fail ho gayi.");
+    return fail(res, err.status || 502, err.message || "Gemini request failed.");
   }
 }
