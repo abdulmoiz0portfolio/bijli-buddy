@@ -1047,6 +1047,104 @@ footer a{color:var(--sky-deep);font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 
+/* Site footer: same dark-blue band as the navbar/header, on landing and every app page */
+.site-footer{max-width:none;width:100%;margin:8px 0 0;padding:0;color:#fff;
+ background:linear-gradient(120deg,#0B3C5D 0%,#075985 65%,#0369A1 135%);
+ box-shadow:0 -14px 30px -22px rgba(11,60,93,.8)}
+.site-footer-inner{max-width:1248px;margin:0 auto;padding:36px 24px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.site-footer-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.logo-chip-footer{padding:10px 16px;border-radius:16px;max-width:100%}
+.logo-chip-footer .ws-logo-full{height:64px;width:auto;max-width:100%}
+.site-footer-tagline{margin:16px 0 6px;color:var(--sky-soft);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.site-footer-line{margin:0;color:#fff;font-size:17px;font-weight:700;line-height:1.45;max-width:34ch}
+.site-footer-links h2{margin:4px 0 14px;color:#fff;font-size:15px;font-weight:800;letter-spacing:.02em}
+.site-footer-links ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.site-footer-links a{display:flex;align-items:center;min-height:40px;padding:6px 10px;margin-left:-10px;border-radius:10px;
+ color:rgba(255,255,255,.88);font-size:14.5px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.site-footer-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.site-footer-links a.active{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 3px 0 0 var(--sky-soft)}
+.site-footer :focus-visible{outline-color:rgba(186,230,253,.9)}
+.site-footer-bottom{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;
+ margin-top:28px;padding-top:18px;border-top:1px solid rgba(186,230,253,.28);
+ color:var(--sky-soft);font-size:13px;font-weight:500;line-height:1.6}
+.site-footer-bottom p{margin:0}
+@media(max-width:860px){
+ .site-footer-inner{padding:28px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .site-footer-main{grid-template-columns:1fr;gap:24px}
+ .logo-chip-footer .ws-logo-full{height:52px}
+ .site-footer-links a{min-height:44px}
+}
+@media(max-width:420px){
+ .site-footer-links ul{gap:4px 12px}
+ .site-footer-line{font-size:16px}
+}
+
+/* ===== Page mascot: small bolt guide, app pages only =====
+   Principles after nilbuild/page-mascot (own implementation, no script):
+   head/eyes follow the cursor angle with a dead zone, blink, click squash
+   + happy reaction for 0.5s, tracking off without a fine pointer or with
+   reduced motion. Bottom padding keeps it clear of chart/buttons/footer. */
+body.auth-mode .page-mascot-wrap{display:none!important}
+body:not(.auth-mode) .page-wrap{padding-bottom:104px}
+body:not(.auth-mode) .content .site-footer-inner{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body:not(.auth-mode) .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.page-mascot-wrap{position:fixed;right:16px;z-index:55;
+ bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ --look-x:0px;--look-y:0px;--tilt:0deg}
+.page-mascot{width:64px;height:64px;min-height:64px;padding:5px;border-radius:50%;
+ background:#fff;border:2px solid var(--sky-soft);
+ box-shadow:0 14px 30px -12px rgba(11,60,93,.55);
+ display:grid;place-items:center;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.page-mascot:focus-visible{outline:3px solid rgba(2,132,199,.55);outline-offset:3px}
+.mascot-svg{width:100%;height:100%;display:block;overflow:visible}
+.mascot-head{transform:rotate(var(--tilt));transform-box:fill-box;transform-origin:50% 55%;
+ transition:transform .18s ease-out}
+.mascot-face{transform:translate(var(--look-x),var(--look-y));transition:transform .18s ease-out}
+.mascot-eyes{transform-box:fill-box;transform-origin:center;transition:transform .07s ease-in}
+.page-mascot-wrap.blinking .mascot-eyes{transform:scaleY(.1)}
+.mascot-happy-eyes,.mascot-happy-mouth{display:none}
+.page-mascot-wrap.is-happy .mascot-eyes,.page-mascot-wrap.is-happy .mascot-mouth{display:none}
+.page-mascot-wrap.is-happy .mascot-happy-eyes,.page-mascot-wrap.is-happy .mascot-happy-mouth{display:block}
+.page-mascot-wrap.is-happy .mascot-svg{animation:mascotSquash .5s var(--ease)}
+@keyframes mascotSquash{0%{transform:scale(1,1)}30%{transform:scale(1.14,.8)}60%{transform:scale(.93,1.09)}100%{transform:scale(1,1)}}
+@media(hover:hover) and (pointer:fine){
+ .page-mascot{transition:transform .18s var(--ease),border-color .18s var(--ease)}
+ .page-mascot:hover{transform:translateY(-2px);border-color:var(--sky-accent)}
+}
+.mascot-guide{position:absolute;right:0;bottom:calc(100% + 12px);
+ width:min(320px,calc(100vw - 32px));background:#fff;color:var(--ink);
+ border:1px solid var(--line);border-radius:18px;
+ box-shadow:0 28px 56px -24px rgba(11,60,93,.55);padding:18px}
+.mascot-guide h3{margin:0 36px 4px 0;font-size:16px}
+.mascot-guide p{margin:0 0 10px;color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.55}
+.mascot-guide ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.mascot-guide a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:10px;
+ color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;line-height:1.45}
+.mascot-guide a:hover{background:var(--sky-tint)}
+.mascot-guide a.active{background:var(--sky-tint);color:var(--navy)}
+.mascot-guide a b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#0284C7;color:#fff;
+ display:grid;place-items:center;font-size:12px;transform:translateY(4px)}
+.mascot-guide a span{color:var(--muted);font-weight:500}
+.mascot-guide-close{position:absolute;top:10px;right:10px;width:36px;height:36px;min-height:36px;
+ border:1px solid var(--sky-soft);border-radius:50%;background:var(--sky-tint);
+ color:var(--muted);font-weight:800;font-size:13px;line-height:1;padding:0}
+.mascot-guide-close:hover{color:var(--red);background:#FEF2F2;border-color:#F6C4B2}
+.btn.urdu-listen.loading .play-ico{display:none}
+@media(max-width:860px){
+ body:not(.auth-mode) .page-wrap{padding-bottom:88px}
+ body:not(.auth-mode) .content .site-footer-inner{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body:not(.auth-mode) .toast{bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .page-mascot-wrap{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .page-mascot{width:48px;height:48px;min-height:48px;padding:4px}
+ .mascot-guide{width:min(320px,calc(100vw - 24px));padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mascot-head,.mascot-face,.mascot-eyes,.page-mascot{transition:none!important}
+ .page-mascot-wrap.is-happy .mascot-svg{animation:none!important}
+ .page-mascot:hover{transform:none}
+}
+
 </style>
 </head>
 <body class="auth-mode">
@@ -1093,11 +1191,38 @@ footer a{color:var(--sky-deep);font-weight:700}
   </section>
   <section id="landing-privacy" class="landing-section">
    <h2>Privacy</h2>
-   <p>Bills, buildings, appliances, targets and slab readings stay in this browser. Bill photos are never stored. If you read a bill photo, the photo is sent for reading and only the month, units, amount, tax and fuel adjustment are asked for. If you generate a summary online, the bill figures shown on that page are sent. Nothing is sent unless you press those buttons.</p>
+   <p>Bills, buildings, appliances, targets and slab readings stay in this browser. Bill photos are never stored. If you read a bill photo, the photo is sent for reading and only the month, units, amount, tax and fuel adjustment are asked for. If you generate a summary online, the bill figures shown on that page are sent. If you press Listen in Urdu, the summary text is sent to the voice service (OmniVoice) to make the audio, with your device's own voice as fallback. Nothing is sent unless you press those buttons.</p>
   </section>
  
  </main>
- <footer class="landing-footer"><img class="ws-logo ws-logo-full" src="assets/wattsaver-logo-full.png" alt="WattSaver — Monitor, Manage, Save Energy"><a href="#landing-privacy">Privacy</a></footer>
+ <footer class="site-footer">
+  <div class="site-footer-inner">
+   <div class="site-footer-main">
+    <div>
+     <span class="logo-chip logo-chip-footer"><img class="ws-logo ws-logo-full" src="assets/wattsaver-logo-full.png" alt="WattSaver — Monitor, Manage, Save Energy"></span>
+     <p class="site-footer-tagline">Monitor • Manage • Save Energy</p>
+     <p class="site-footer-line">Understand your electricity bill. Pay less.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Quick links">
+     <h2>Quick Links</h2>
+     <ul>
+      <li><a class="landing-goto" data-goto="dashboard" href="#dashboard">Dashboard</a></li>
+      <li><a class="landing-goto" data-goto="add-bill" href="#add-bill">Add Bill</a></li>
+      <li><a class="landing-goto" data-goto="compare" href="#compare">Compare</a></li>
+      <li><a class="landing-goto" data-goto="cause" href="#cause">Cause Finder</a></li>
+      <li><a class="landing-goto" data-goto="target" href="#target">Target Plan</a></li>
+      <li><a class="landing-goto" data-goto="urdu" href="#urdu">Summary</a></li>
+      <li><a class="landing-goto" data-goto="problem" href="#problem">Bill Problem</a></li>
+      <li><a class="landing-goto" data-goto="privacy" href="#privacy">Privacy</a></li>
+     </ul>
+    </nav>
+   </div>
+   <div class="site-footer-bottom">
+    <p>© 2026 Watt Saver. All rights reserved.</p>
+    <p>Demo data stays in this browser.</p>
+   </div>
+  </div>
+ </footer>
 </div>
 
 <header class="topnav">
@@ -1269,7 +1394,7 @@ footer a{color:var(--sky-deep);font-weight:700}
        <button class="btn urdu-listen" id="urduSpeakBtn" type="button" aria-pressed="false"><span class="play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span id="speakLabel">Listen in Urdu</span></button>
        <button class="btn urdu-stop" id="urduStopBtn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="currentColor"/></svg><span>Stop</span></button>
       </div>
-      <p class="hint" style="margin:10px 0 0">Audio plays the Urdu summary shown above aloud — the version on screen.</p>
+      <p class="hint" style="margin:10px 0 0">Listen plays the Urdu summary shown above aloud — the version on screen. It tries the OmniVoice Urdu voice first; if that is unavailable, this device's own Urdu voice plays instead.</p>
       <div class="msg" id="urduAudioMsg" role="status" aria-live="polite"></div>
      </div>
     </div>
@@ -1332,6 +1457,7 @@ footer a{color:var(--sky-deep);font-weight:700}
    <ul>
     <li><strong>Read bill from photo:</strong> the photo is sent for reading. Only the month, units, amount, tax and fuel adjustment are asked for — no name, account number or address.</li>
     <li><strong>Generate summary online:</strong> the bill figures on the Summary page (building, month, units, amount and change) are sent to write the Urdu summary. The summary made in this browser sends nothing.</li>
+    <li><strong>Listen in Urdu:</strong> the summary text on screen is sent to the voice service (OmniVoice, through the app backend) to make the audio. If that voice is unavailable, your device's own voice reads the summary instead.</li>
     <li><strong>WhatsApp buttons:</strong> open WhatsApp with the text ready. Nothing is sent until you press send there.</li>
    </ul>
    <h3>Deleting your data</h3>
@@ -1339,9 +1465,79 @@ footer a{color:var(--sky-deep);font-weight:700}
   </div>
  </section>
 </main>
-<footer><img class="ws-logo ws-logo-full footer-logo" src="assets/wattsaver-logo-full.png" alt="WattSaver — Monitor, Manage, Save Energy"><p style="margin:0">Demo data stays in this browser. <a href="#privacy">Privacy</a></p></footer>
+<footer class="site-footer">
+ <div class="site-footer-inner">
+  <div class="site-footer-main">
+   <div>
+    <span class="logo-chip logo-chip-footer"><img class="ws-logo ws-logo-full" src="assets/wattsaver-logo-full.png" alt="WattSaver — Monitor, Manage, Save Energy"></span>
+    <p class="site-footer-tagline">Monitor • Manage • Save Energy</p>
+    <p class="site-footer-line">Understand your electricity bill. Pay less.</p>
+   </div>
+   <nav class="site-footer-links" aria-label="Quick links">
+    <h2>Quick Links</h2>
+    <ul>
+     <li><a data-page-link="dashboard" href="#dashboard">Dashboard</a></li>
+     <li><a data-page-link="add-bill" href="#add-bill">Add Bill</a></li>
+     <li><a data-page-link="compare" href="#compare">Compare</a></li>
+     <li><a data-page-link="cause" href="#cause">Cause Finder</a></li>
+     <li><a data-page-link="target" href="#target">Target Plan</a></li>
+     <li><a data-page-link="urdu" href="#urdu">Summary</a></li>
+     <li><a data-page-link="problem" href="#problem">Bill Problem</a></li>
+     <li><a data-page-link="privacy" href="#privacy">Privacy</a></li>
+    </ul>
+   </nav>
+  </div>
+  <div class="site-footer-bottom">
+   <p>© 2026 Watt Saver. All rights reserved.</p>
+   <p>Demo data stays in this browser.</p>
+  </div>
+ </div>
+</footer>
 </div>
 
+
+<!-- Page mascot: bolt guide, app pages only (hidden on landing/sign-in) -->
+<div class="page-mascot-wrap" id="pageMascotWrap">
+ <div class="mascot-guide" id="mascotGuide" role="dialog" aria-label="Watt Saver guide" hidden>
+  <button class="mascot-guide-close" id="mascotGuideClose" type="button" aria-label="Close guide">✕</button>
+  <h3>How Watt Saver works</h3>
+  <p>Six steps, in order. Bill Problem and Privacy are in the More menu.</p>
+  <ol>
+   <li><a href="#dashboard" data-page-link="dashboard"><b>1</b><div>Dashboard <span>— latest units, cost and jump alert. Check slab risk here.</span></div></a></li>
+   <li><a href="#add-bill" data-page-link="add-bill"><b>2</b><div>Add Bill <span>— enter a bill, or read it from a photo.</span></div></a></li>
+   <li><a href="#compare" data-page-link="compare"><b>3</b><div>Compare <span>— buildings and months side by side.</span></div></a></li>
+   <li><a href="#cause" data-page-link="cause"><b>4</b><div>Cause Finder <span>— which appliance is eating the money.</span></div></a></li>
+   <li><a href="#target" data-page-link="target"><b>5</b><div>Target Plan <span>— set a saving target, tick off actions.</span></div></a></li>
+   <li><a href="#urdu" data-page-link="urdu"><b>6</b><div>Urdu Summary <span>— your bill in 3 Urdu points, listen or WhatsApp.</span></div></a></li>
+  </ol>
+ </div>
+ <button class="page-mascot" id="pageMascot" type="button" aria-label="Watt Saver guide mascot — open the steps" aria-haspopup="true" aria-expanded="false" aria-controls="mascotGuide">
+  <svg class="mascot-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+   <g class="mascot-head">
+    <path d="M38 3 L16 34 H29 L25 61 L49 27 H35 Z" fill="#FACC15" stroke="#92400E" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="23.5" cy="37.5" r="3" fill="#FDBA74" opacity=".85"/>
+    <circle cx="42.5" cy="37.5" r="3" fill="#FDBA74" opacity=".85"/>
+    <g class="mascot-face">
+     <g class="mascot-eyes">
+      <ellipse cx="28" cy="31" rx="2.7" ry="3.5" fill="#1C2B3A"/>
+      <ellipse cx="38" cy="31" rx="2.7" ry="3.5" fill="#1C2B3A"/>
+      <circle cx="29" cy="29.7" r="1" fill="#fff"/>
+      <circle cx="39" cy="29.7" r="1" fill="#fff"/>
+     </g>
+     <g class="mascot-happy-eyes" fill="none" stroke="#1C2B3A" stroke-width="2.4" stroke-linecap="round">
+      <path d="M25 32.5 Q28 28.8 31 32.5"/>
+      <path d="M35 32.5 Q38 28.8 41 32.5"/>
+     </g>
+     <path class="mascot-mouth" d="M29 38.5 Q33 42.5 37 38.5" fill="none" stroke="#1C2B3A" stroke-width="2.4" stroke-linecap="round"/>
+     <g class="mascot-happy-mouth">
+      <path d="M28.5 37.5 Q33 44 37.5 37.5 Z" fill="#7C2D12"/>
+      <path d="M30.5 40.8 Q33 42.6 35.5 40.8 Q33 39.8 30.5 40.8 Z" fill="#FCA5A5"/>
+     </g>
+    </g>
+   </g>
+  </svg>
+ </button>
+</div>
 
 <div class="complaint-overlay" id="complaintOverlay" hidden>
  <div class="complaint-modal" role="dialog" aria-modal="true" aria-labelledby="complaintHeading">
@@ -2254,35 +2450,52 @@ function renderUrdu(){
  updateUrduAudioAvailability();
 }
 
-/* ---- Urdu audio (speechSynthesis) ---- */
+/* ---- Urdu audio: OmniVoice backend voice first, device voice fallback ----
+   OmniVoice (k2-fsa/OmniVoice) is a Python/GPU model, so it cannot run in
+   the browser. Listen first POSTs the summary text to the app backend
+   proxy /api/tts {text, language:"ur"} and plays the returned audio.
+   If that is unavailable or fails, the device speechSynthesis ur-PK voice
+   reads the same text and a plain note says so. */
 var urduSpeaking=false,urduSpeechToken=0;
+var urduAudioEl=null,urduAudioUrl=null,urduAbort=null;
 function speechAvailable(){
  return ("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
 }
-function setUrduSpeechUI(playing){
- urduSpeaking=playing;
+function setUrduSpeechUI(mode){
+ var loading=mode==="loading",playing=mode===true;
+ urduSpeaking=playing||loading;
  var btn=$("urduSpeakBtn"),stop=$("urduStopBtn");
  if(btn&&stop){
-  btn.disabled=playing;
+  btn.disabled=playing||loading;
   btn.classList.toggle("playing",playing);
-  btn.setAttribute("aria-pressed",String(playing));
-  $("speakLabel").textContent=playing?"Playing in Urdu…":"Listen in Urdu";
-  stop.hidden=!playing;
+  btn.classList.toggle("loading",loading);
+  btn.setAttribute("aria-pressed",String(playing||loading));
+  $("speakLabel").textContent=loading?"Preparing Urdu voice…":playing?"Playing in Urdu…":"Listen in Urdu";
+  stop.hidden=!(playing||loading);
  }
 }
 function updateUrduAudioAvailability(){
  if(urduSpeaking)return;
  var btn=$("urduSpeakBtn");
- if(!btn)return;
- if(!speechAvailable()){
-  btn.disabled=true;
-  showMsg($("urduAudioMsg"),"Audio is not available on this device or browser, so the summary cannot be read aloud here. You can still read it above or send it on WhatsApp.","err");
- }else{
-  btn.disabled=false;
+ /* Always enabled: the OmniVoice backend voice may work even when this
+    device has no built-in voice. Availability is checked on press. */
+ if(btn)btn.disabled=false;
+}
+function releaseUrduAudio(){
+ if(urduAudioEl){
+  try{urduAudioEl.pause();}catch(e){}
+  try{urduAudioEl.removeAttribute("src");}catch(e){}
+  urduAudioEl=null;
+ }
+ if(urduAudioUrl){
+  try{URL.revokeObjectURL(urduAudioUrl);}catch(e){}
+  urduAudioUrl=null;
  }
 }
 function stopUrduSpeech(message){
  urduSpeechToken++;
+ if(urduAbort){try{urduAbort.abort();}catch(e){}urduAbort=null;}
+ releaseUrduAudio();
  if(speechAvailable()&&(window.speechSynthesis.speaking||window.speechSynthesis.pending||window.speechSynthesis.paused)){
   try{window.speechSynthesis.cancel();}catch(e){}
  }
@@ -2329,27 +2542,27 @@ function urduSpeechChunks(){
  });
  return chunks.filter(Boolean);
 }
-function speakUrduSummary(){
+function speakWithDeviceVoice(token,chunks,note){
  var msg=$("urduAudioMsg");
  if(!speechAvailable()){
-  updateUrduAudioAvailability();
+  setUrduSpeechUI(false);
+  showMsg(msg,"OmniVoice voice is unavailable right now, and this device has no built-in voice to fall back on. You can still read the summary above or send it on WhatsApp.","err");
   return;
  }
- var chunks=urduSpeechChunks();
- if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
- var token=++urduSpeechToken;
  var voice=pickUrduVoice();
  setUrduSpeechUI(true);
- showMsg(msg,voice
-  ?"Playing the Urdu summary aloud. Press Stop to stop it."
-  :"Playing the Urdu summary aloud with this device's default voice, because no Urdu voice was found on it. Press Stop to stop it. If you hear nothing or the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings.","info");
+ showMsg(msg,note
+  ?note+(voice?"":" No Urdu voice was found on this device, so its default voice is used — if the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings.")
+  :(voice
+   ?"Playing the Urdu summary aloud. Press Stop to stop it."
+   :"Playing the Urdu summary aloud with this device's default voice, because no Urdu voice was found on it. Press Stop to stop it. If you hear nothing or the pronunciation is unclear, install an Urdu (ur-PK) voice in your device settings."),"info");
  var remaining=chunks.length;
  function fail(){
   if(token!==urduSpeechToken)return;
   urduSpeechToken++;
   try{window.speechSynthesis.cancel();}catch(e){}
   setUrduSpeechUI(false);
-  showMsg(msg,"Audio could not play on this device. Check that sound is on and an Urdu (ur-PK) voice is installed, then try again — or read the summary above.","err");
+  showMsg(msg,(note?"OmniVoice voice is unavailable right now, and audio could not play on this device either. ":"Audio could not play on this device. ")+"Check that sound is on and an Urdu (ur-PK) voice is installed, then try again — or read the summary above.","err");
  }
  function queue(){
   if(token!==urduSpeechToken)return;
@@ -2381,12 +2594,72 @@ function speakUrduSummary(){
   setTimeout(queue,80);
  }else queue();
 }
+function speakUrduSummary(){
+ var msg=$("urduAudioMsg");
+ var chunks=urduSpeechChunks();
+ if(!chunks.length){showMsg(msg,"Add a bill first, then you can listen to the Urdu summary.","err");return;}
+ var token=++urduSpeechToken;
+ var fellBack=false;
+ function fallback(){
+  if(token!==urduSpeechToken||fellBack)return;
+  fellBack=true;
+  urduAbort=null;
+  releaseUrduAudio();
+  speakWithDeviceVoice(token,chunks,"OmniVoice voice is unavailable right now, so this device's Urdu voice is playing instead. Press Stop to stop it.");
+ }
+ if(typeof fetch!=="function"){fallback();return;}
+ setUrduSpeechUI("loading");
+ showMsg(msg,"Preparing the Urdu voice…","info");
+ var controller=(typeof AbortController!=="undefined")?new AbortController():null;
+ urduAbort=controller;
+ var timer=setTimeout(function(){if(controller)try{controller.abort();}catch(e){}},30000);
+ fetch("/api/tts",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({text:chunks.join(" "),language:"ur"}),
+  signal:controller?controller.signal:undefined})
+ .then(function(res){
+  if(token!==urduSpeechToken)return null;
+  if(!res.ok)throw new Error("tts unavailable");
+  var type=(res.headers&&res.headers.get)?(res.headers.get("content-type")||""):"";
+  if(type&&type.indexOf("audio")!==0&&type.indexOf("application/octet-stream")!==0)
+   throw new Error("tts unavailable");
+  return res.blob();
+ })
+ .then(function(blob){
+  clearTimeout(timer);
+  if(token!==urduSpeechToken||!blob)return;
+  if(!blob.size)throw new Error("tts unavailable");
+  urduAbort=null;
+  urduAudioUrl=URL.createObjectURL(blob);
+  var audio=new Audio(urduAudioUrl);
+  urduAudioEl=audio;
+  audio.onended=function(){
+   if(token!==urduSpeechToken)return;
+   releaseUrduAudio();
+   setUrduSpeechUI(false);
+   showMsg(msg,"Finished playing the Urdu summary. Press Listen in Urdu to hear it again.","ok");
+  };
+  audio.onerror=function(){fallback();};
+  function playing(){
+   if(token!==urduSpeechToken)return;
+   setUrduSpeechUI(true);
+   showMsg(msg,"Playing the Urdu summary with the OmniVoice Urdu voice. Press Stop to stop it.","info");
+  }
+  var played;
+  try{played=audio.play();}catch(e){fallback();return;}
+  if(played&&typeof played.then==="function")played.then(playing).catch(function(){fallback();});
+  else playing();
+ })
+ .catch(function(){
+  clearTimeout(timer);
+  fallback();
+ });
+}
 if(speechAvailable()){
  try{window.speechSynthesis.getVoices();}catch(e){}
  if(typeof window.speechSynthesis.addEventListener==="function")
   window.speechSynthesis.addEventListener("voiceschanged",function(){try{window.speechSynthesis.getVoices();}catch(e){}});
- window.addEventListener("pagehide",function(){stopUrduSpeech();});
 }
+window.addEventListener("pagehide",function(){stopUrduSpeech();});
 
 function renderBuildingSelect(keep){
  var sel=$("billBuilding"),current=keep?sel.value:(state.selectedId||"__new__");
@@ -2964,6 +3237,93 @@ document.querySelectorAll(".landing-goto").forEach(function(btn){
  btn.addEventListener("click",function(){var page=btn.getAttribute("data-goto");$("demoLoginBtn").click();showPage(page);});
 });
 
+/* ---- page mascot (own code, page-mascot principles) ----
+   Small bolt bottom-right on app pages only. Eyes/head follow the cursor
+   angle with a dead zone, it blinks, a click/poke squashes with a happy
+   face for 0.5s and toggles the guide card. Tracking is off without a
+   fine pointer and with prefers-reduced-motion (squash too, via CSS). */
+var mascotWrap=$("pageMascotWrap"),mascotBtn=$("pageMascot"),mascotGuide=$("mascotGuide");
+var mascotReduce=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+var mascotFine=window.matchMedia?window.matchMedia("(pointer: fine)"):null;
+function mascotTrackingAllowed(){
+ return !!(mascotFine&&mascotFine.matches)&&!(mascotReduce&&mascotReduce.matches);
+}
+function mascotResetLook(){
+ if(!mascotWrap)return;
+ mascotWrap.style.setProperty("--look-x","0px");
+ mascotWrap.style.setProperty("--look-y","0px");
+ mascotWrap.style.setProperty("--tilt","0deg");
+}
+function closeMascotGuide(){
+ if(!mascotGuide||mascotGuide.hidden)return;
+ mascotGuide.hidden=true;
+ if(mascotBtn)mascotBtn.setAttribute("aria-expanded","false");
+}
+if(mascotWrap&&mascotBtn&&mascotGuide){
+ var mascotRaf=0,mascotLastEvent=null;
+ window.addEventListener("pointermove",function(ev){
+  if(!mascotTrackingAllowed()||document.body.classList.contains("auth-mode"))return;
+  if(ev.pointerType&&ev.pointerType!=="mouse"&&ev.pointerType!=="pen")return;
+  mascotLastEvent=ev;
+  if(mascotRaf)return;
+  mascotRaf=requestAnimationFrame(function(){
+   mascotRaf=0;
+   var e=mascotLastEvent;if(!e)return;
+   var rect=mascotBtn.getBoundingClientRect();
+   var dx=e.clientX-(rect.left+rect.width/2);
+   var dy=e.clientY-(rect.top+rect.height/2);
+   var dist=Math.sqrt(dx*dx+dy*dy);
+   if(dist<90){mascotResetLook();return;} /* dead zone: head settles when close */
+   var angle=Math.atan2(dy,dx);
+   mascotWrap.style.setProperty("--look-x",(Math.cos(angle)*3.2).toFixed(2)+"px");
+   mascotWrap.style.setProperty("--look-y",(Math.sin(angle)*2.6).toFixed(2)+"px");
+   mascotWrap.style.setProperty("--tilt",(Math.cos(angle)*8).toFixed(2)+"deg");
+  });
+ },{passive:true});
+ document.addEventListener("mouseleave",mascotResetLook);
+ window.addEventListener("blur",mascotResetLook);
+ [mascotReduce,mascotFine].forEach(function(mq){
+  if(!mq)return;
+  var onChange=function(){if(!mascotTrackingAllowed())mascotResetLook();};
+  if(typeof mq.addEventListener==="function")mq.addEventListener("change",onChange);
+  else if(typeof mq.addListener==="function")mq.addListener(onChange);
+ });
+ /* Blink every few seconds (not while happy, not with reduced motion) */
+ (function mascotBlink(){
+  setTimeout(function(){
+   if(!(mascotReduce&&mascotReduce.matches)&&!mascotWrap.classList.contains("is-happy")&&
+      !document.body.classList.contains("auth-mode")){
+    mascotWrap.classList.add("blinking");
+    setTimeout(function(){mascotWrap.classList.remove("blinking");},140);
+   }
+   mascotBlink();
+  },2400+Math.random()*2400);
+ })();
+ var mascotHappyTimer=null;
+ mascotBtn.addEventListener("click",function(){
+  mascotWrap.classList.remove("is-happy");
+  void mascotWrap.offsetWidth; /* restart the squash on rapid pokes */
+  mascotWrap.classList.add("is-happy");
+  clearTimeout(mascotHappyTimer);
+  mascotHappyTimer=setTimeout(function(){mascotWrap.classList.remove("is-happy");},500);
+  var open=mascotGuide.hidden;
+  mascotGuide.hidden=!open;
+  mascotBtn.setAttribute("aria-expanded",open?"true":"false");
+ });
+ $("mascotGuideClose").addEventListener("click",function(){
+  closeMascotGuide();mascotBtn.focus();
+ });
+ mascotGuide.addEventListener("click",function(ev){
+  if(ev.target.closest("a"))closeMascotGuide();
+ });
+ document.addEventListener("click",function(ev){
+  if(!mascotGuide.hidden&&!ev.target.closest("#pageMascotWrap"))closeMascotGuide();
+ });
+ document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&!mascotGuide.hidden){closeMascotGuide();mascotBtn.focus();}
+ });
+}
+
 /* ---- auth (local-only demo auth) ---- */
 function signInUser(user,welcome){
  currentUser=user;
@@ -2984,6 +3344,7 @@ function signInUser(user,welcome){
  if(welcome)toast(welcome);
 }
 function signOutUser(){
+ closeMascotGuide();
  if(currentUser)save();
  currentUser=null;
  storageRemove(SESSION_KEY);
