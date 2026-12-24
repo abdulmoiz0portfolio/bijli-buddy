@@ -680,6 +680,63 @@ body{font-size:16px;line-height:1.6}
  .dash-grid{gap:18px}
  .urdu-hero{padding:20px}
 }
+
+/* ---- Mascot v2: round blue robot, white bubble, Mascot Studio ---- */
+:root{--buddy-skin:#35B6E9;--buddy-skin2:#1B8FC7;--buddy-accent:#14532D}
+.buddy-bubble{background:#fff!important;border:2.5px solid #1FA855!important;border-radius:18px!important;box-shadow:0 14px 30px -10px rgba(14,61,32,.35)!important;padding:14px 16px 13px!important;width:min(288px,calc(100vw - 24px))!important}
+.buddy-wrap[data-mood="angry"] .buddy-bubble{border-color:var(--red)!important}
+.buddy-bubble::after{content:"";position:absolute;right:34px;bottom:-9px;width:15px;height:15px;background:#fff;border-right:2.5px solid #1FA855;border-bottom:2.5px solid #1FA855;transform:rotate(45deg);border-bottom-right-radius:4px}
+.buddy-wrap[data-mood="angry"] .buddy-bubble::after{border-color:var(--red)}
+.buddy-cloud-bg,.buddy-cloud-tail{display:none!important}
+.buddy-btn{width:66px!important;height:66px!important;min-height:66px!important;filter:drop-shadow(0 8px 14px rgba(14,61,32,.30))}
+body.buddy-auth .buddy-btn{width:72px!important;height:72px!important;min-height:72px!important}
+.buddy-skin-stop1{stop-color:var(--buddy-skin)}
+.buddy-skin-stop2{stop-color:var(--buddy-skin2)}
+.buddy-face{stroke:rgba(10,40,60,.18);stroke-width:2}
+.buddy-wrap[data-mood="angry"] .buddy-face{stroke:var(--red);stroke-width:3}
+.acc{display:none}
+.buddy-wrap[data-accessory="headset"] .acc-headset,.buddy-wrap[data-accessory="auto"] .acc-headset{display:block}
+.buddy-wrap[data-accessory="auto"] .acc-badge{display:block}
+.buddy-wrap[data-accessory="glasses"] .acc-glasses{display:block}
+.buddy-wrap[data-accessory="star"] .acc-star{display:block}
+.buddy-wrap[data-accessory="crown"] .acc-crown{display:block}
+.buddy-wrap[data-accessory="tophat"] .acc-tophat{display:block}
+.buddy-visor{display:none}
+.buddy-wrap[data-reaction="privacy"] .buddy-visor{display:block}
+.buddy-wrap[data-reaction="wink"] .eye-r{transform:scaleY(.08)}
+.buddy-wave-arm{opacity:0;transform:rotate(24deg);transform-box:fill-box;transform-origin:88% 92%;transition:opacity .2s var(--ease),transform .25s var(--ease)}
+.buddy-wrap[data-reaction="hi"] .buddy-wave-arm,.buddy-wrap.guiding .buddy-wave-arm{opacity:1;animation:buddyWave 1s ease-in-out infinite}
+.buddy-confetti{opacity:0}
+.buddy-wrap[data-reaction="confetti"] .buddy-confetti,.buddy-wrap.celebrating .buddy-confetti{opacity:1}
+.buddy-confetti .cf{transform-box:fill-box;transform-origin:center;animation:buddyConfetti .9s ease-in infinite alternate}
+.buddy-confetti .cf2{animation-delay:.15s}.buddy-confetti .cf3{animation-delay:.3s}.buddy-confetti .cf4{animation-delay:.45s}.buddy-confetti .cf5{animation-delay:.6s}
+@keyframes buddyConfetti{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-7px) rotate(40deg)}}
+.buddy-wrap[data-reaction="hi"] .buddy-btn,.buddy-wrap[data-reaction="confetti"] .buddy-btn{animation:buddyHop .5s var(--ease) 3}
+.buddy-wrap[data-reaction="angry"] .buddy-btn{animation:buddyShake .45s ease-in-out 3}
+.buddy-gear{pointer-events:auto;position:absolute;right:74px;bottom:2px;width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid #fff;background:var(--green);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(14,61,32,.35);z-index:3}
+.buddy-gear:hover{background:var(--green2)}
+body.buddy-auth .buddy-gear{right:80px}
+@media(max-width:860px){.buddy-btn{width:58px!important;height:58px!important;min-height:58px!important}body.buddy-auth .buddy-btn{width:60px!important;height:60px!important;min-height:60px!important}.buddy-gear{right:64px}body.buddy-auth .buddy-gear{right:66px}.buddy-bubble{width:min(264px,calc(100vw - 20px))!important}}
+/* Mascot Studio panel */
+.buddy-studio{pointer-events:auto;width:min(308px,calc(100vw - 20px));max-height:calc(100dvh - 150px);overflow-y:auto;background:#0B3D24;color:#EAF5EC;border-radius:22px;padding:18px 18px 16px;box-shadow:0 22px 44px -12px rgba(6,40,22,.55);position:relative;z-index:4}
+.buddy-studio[hidden]{display:none}
+.studio-head{display:flex;align-items:flex-start;gap:10px}
+.studio-title{font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.studio-sub{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7BD88F;margin-top:2px}
+.studio-close{margin-left:auto;background:rgba(255,255,255,.10);border:0;color:#fff;width:32px;height:32px;min-height:32px;border-radius:50%;font-weight:800;font-size:14px}
+.studio-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#BFE3C8;margin:16px 0 8px}
+.studio-name{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.28);border-radius:12px;color:#fff;padding:10px 12px;font:inherit;font-weight:700;min-height:44px}
+.studio-name:focus{outline:2px solid #2ECC71;outline-offset:1px}
+.studio-swatches{display:flex;gap:9px;flex-wrap:wrap}
+.studio-swatch{width:40px;height:40px;min-height:40px;border-radius:12px;border:2.5px solid transparent;padding:0;position:relative}
+.studio-swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px #0B3D24,0 0 0 4px #2ECC71}
+.studio-swatch[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.studio-chips{display:flex;flex-wrap:wrap;gap:7px}
+.studio-chip{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.30);color:#EAF5EC;font-weight:700;font-size:13px;padding:8px 12px;min-height:38px;border-radius:12px}
+.studio-chip[aria-pressed="true"]{background:#14532D;border-color:#2ECC71;color:#fff}
+.studio-save{width:100%;margin-top:18px;background:#22C55E;border:0;color:#fff;font-weight:800;font-size:15px;padding:13px;min-height:48px;border-radius:14px}
+.studio-save:hover{background:#1FA855}
+.studio-status{min-height:18px;font-size:12.5px;font-weight:700;color:#A7E8B8;margin-top:9px;text-align:center}
 </style>
 </head>
 <body class="buddy-auth">
@@ -900,20 +957,16 @@ body{font-size:16px;line-height:1.6}
 
 <nav class="bottom-nav" id="bottomNav" aria-label="Pages"></nav>
 
-<div class="buddy-wrap" id="buddyWrap" data-mood="guide">
+<div class="buddy-wrap" id="buddyWrap" data-mood="guide" data-accessory="headset">
  <div class="buddy-bubble" id="buddyBubble" role="status" aria-live="polite">
-  <svg class="buddy-cloud-bg" viewBox="0 0 340 220" preserveAspectRatio="none" aria-hidden="true"><path class="buddy-cloud-shape" vector-effect="non-scaling-stroke" d="M50 22 Q66 5 89 15 Q106 3 129 13 Q149 3 171 13 Q193 3 215 13 Q237 3 255 15 Q277 5 293 22 Q323 30 319 54 Q337 70 327 92 Q341 110 329 130 Q339 152 321 166 Q327 192 299 200 Q283 216 259 206 Q241 220 217 208 Q197 220 175 209 Q153 220 131 208 Q109 220 89 206 Q65 216 49 200 Q21 192 25 166 Q7 152 16 130 Q3 110 15 92 Q5 70 23 54 Q19 30 50 22 Z"/></svg>
-  <span class="buddy-cloud-tail tail-1" aria-hidden="true"></span>
-  <span class="buddy-cloud-tail tail-2" aria-hidden="true"></span>
-  <span class="buddy-cloud-tail tail-3" aria-hidden="true"></span>
   <div class="buddy-bubble-inner">
-   <div class="buddy-head"><span class="buddy-name">Buddy</span><span class="buddy-step" id="buddyStep"></span>
+   <div class="buddy-head"><span class="buddy-name" id="buddyName">Buddy</span><span class="buddy-step" id="buddyStep"></span>
    <button class="buddy-close" id="buddyClose" type="button" aria-label="Close Buddy">✕</button></div>
    <p class="buddy-title" id="buddyTitle" hidden></p>
    <p class="buddy-text" id="buddyText">Welcome! I&rsquo;m Buddy. I&rsquo;ll guide you step by step. Tap me and I will read this guide aloud.</p>
    <div class="buddy-voice"><button id="buddyListen" type="button" aria-pressed="false">🔊 Listen</button><button id="buddyMute" type="button" aria-pressed="false">Voice: On</button></div>
    <div class="buddy-skills" id="buddySkills" hidden>
-    <span class="sk-head">Buddy can</span>
+    <span class="sk-head" id="buddySkillsHead">Buddy can</span>
     <button type="button" data-skill="tour">🧭 Guide me step by step</button>
     <button type="button" data-skill="hear">🔊 Read this page guide aloud</button>
     <button type="button" data-skill="options">👉 Explain every option</button>
@@ -928,60 +981,122 @@ body{font-size:16px;line-height:1.6}
    </div>
   </div>
  </div>
+ <div class="buddy-studio" id="buddyStudio" hidden role="dialog" aria-label="Mascot Studio">
+  <div class="studio-head"><span aria-hidden="true" style="font-size:20px">👑</span>
+   <div><div class="studio-title">Mascot Studio</div><div class="studio-sub">Customize your guide</div></div>
+   <button class="studio-close" id="studioClose" type="button" aria-label="Close Mascot Studio">✕</button></div>
+  <div class="studio-label">Mascot persona name</div>
+  <input class="studio-name" id="studioName" type="text" maxlength="20" value="Buddy" aria-label="Mascot persona name">
+  <div class="studio-label">Color skin theme</div>
+  <div class="studio-swatches" id="studioSkins">
+   <button type="button" class="studio-swatch" data-skin="green" aria-label="Green" aria-pressed="false" style="background:linear-gradient(135deg,#2ECC71,#15965A)"></button>
+   <button type="button" class="studio-swatch" data-skin="purple" aria-label="Purple" aria-pressed="false" style="background:linear-gradient(135deg,#B388FF,#7C4DFF)"></button>
+   <button type="button" class="studio-swatch" data-skin="blue" aria-label="Blue" aria-pressed="true" style="background:linear-gradient(135deg,#35B6E9,#1B8FC7)"></button>
+   <button type="button" class="studio-swatch" data-skin="gold" aria-label="Gold" aria-pressed="false" style="background:linear-gradient(135deg,#FFD23F,#E8A90C)"></button>
+   <button type="button" class="studio-swatch" data-skin="slate" aria-label="Slate" aria-pressed="false" style="background:linear-gradient(135deg,#7C8DA6,#475569)"></button>
+   <button type="button" class="studio-swatch" data-skin="pink" aria-label="Pink" aria-pressed="false" style="background:linear-gradient(135deg,#F78FB3,#E75480)"></button>
+  </div>
+  <div class="studio-label">Outfit / accessory</div>
+  <div class="studio-chips" id="studioOutfits">
+   <button type="button" class="studio-chip" data-outfit="auto" aria-pressed="false">🤖 Auto (Smart)</button>
+   <button type="button" class="studio-chip" data-outfit="headset" aria-pressed="true">🎧 Headset</button>
+   <button type="button" class="studio-chip" data-outfit="glasses" aria-pressed="false">👓 Glasses</button>
+   <button type="button" class="studio-chip" data-outfit="star" aria-pressed="false">⭐ VIP Star</button>
+   <button type="button" class="studio-chip" data-outfit="crown" aria-pressed="false">👑 Crown</button>
+   <button type="button" class="studio-chip" data-outfit="tophat" aria-pressed="false">🎩 Top Hat</button>
+  </div>
+  <div class="studio-label">Guiding style</div>
+  <div class="studio-chips" id="studioStyles">
+   <button type="button" class="studio-chip" data-style="full" aria-pressed="true">🚀 Full Guide</button>
+   <button type="button" class="studio-chip" data-style="error" aria-pressed="false">🎯 Error Alert</button>
+   <button type="button" class="studio-chip" data-style="silent" aria-pressed="false">🤫 Silent</button>
+  </div>
+  <div class="studio-label">Test reactions</div>
+  <div class="studio-chips" id="studioReactions">
+   <button type="button" class="studio-chip" data-reaction="hi">👋 Hi</button>
+   <button type="button" class="studio-chip" data-reaction="privacy">🙈 Privacy</button>
+   <button type="button" class="studio-chip" data-reaction="angry">😡 Angry</button>
+   <button type="button" class="studio-chip" data-reaction="confetti">🥳 Confetti</button>
+   <button type="button" class="studio-chip" data-reaction="wink">😉 Wink</button>
+  </div>
+  <button class="studio-save" id="studioSave" type="button">💾 Save &amp; Apply Site-Wide</button>
+  <div class="studio-status" id="studioStatus" role="status"></div>
+ </div>
+ <button class="buddy-gear" id="buddyGear" type="button" aria-label="Open Mascot Studio" aria-expanded="false">⚙️</button>
  <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Buddy, your guide. Tap to hear the guide for this page." aria-expanded="true">
   <svg viewBox="0 0 140 140" aria-hidden="true">
+   <defs><radialGradient id="buddySkinGrad" cx="38%" cy="30%" r="80%">
+    <stop offset="0%" class="buddy-skin-stop1"/><stop offset="100%" class="buddy-skin-stop2"/>
+   </radialGradient></defs>
    <g class="buddy-bob">
-    <circle class="buddy-glow" cx="70" cy="58" r="52"/>
-    <g class="buddy-cape" aria-hidden="true">
-     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104 L62 88 Z" fill="#14532D"/>
-     <path d="M88 84 Q122 90 130 122 Q112 114 104 128 Q96 110 84 102 L80 88 Z" fill="#1B6B3A"/>
-     <path d="M52 84 Q14 92 8 128 Q30 118 40 130 Q46 112 58 104" fill="none" stroke="#A1BE95" stroke-width="2.5" opacity=".55"/>
-    </g>
+    <ellipse cx="70" cy="126" rx="30" ry="6" fill="rgba(14,61,32,.18)"/>
     <path class="buddy-sparkle sparkle-1" d="M12 18 l2.5 7 7 2.5 -7 2.5 L12 37 l-2.5-7 -7-2.5 7-2.5z" fill="#F98866"/>
     <path class="buddy-sparkle sparkle-2" d="M126 6 l2.5 7 7 2.5 -7 2.5 L126 25 l-2.5-7 -7-2.5 7-2.5z" fill="#A1BE95"/>
     <path class="buddy-sparkle sparkle-3" d="M132 52 l2 5.5 5.5 2 -5.5 2 L132 67 l-2-5.5 -5.5-2 5.5-2z" fill="#F98866"/>
-    <path d="M58 116v9M82 116v9" stroke="#14532D" stroke-width="7" stroke-linecap="square"/>
-    <path d="M44 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>
-    <path d="M74 132q0-7 9-7h8q6 0 6 7z" fill="#14532D" stroke="#A1BE95" stroke-width="1.6"/>
-    <path d="M44 132h23M74 132h23" stroke="#F98866" stroke-width="3"/>
+    <g class="buddy-confetti" aria-hidden="true">
+     <rect class="cf cf1" x="16" y="34" width="7" height="4" rx="1" fill="#F98866" transform="rotate(24 19 36)"/>
+     <circle class="cf cf2" cx="28" cy="18" r="3.4" fill="#22C55E"/>
+     <rect class="cf cf3" x="104" y="14" width="7" height="4" rx="1" fill="#FFD23F" transform="rotate(-20 107 16)"/>
+     <circle class="cf cf4" cx="122" cy="34" r="3.4" fill="#B388FF"/>
+     <rect class="cf cf5" x="64" y="6" width="7" height="4" rx="1" fill="#35B6E9" transform="rotate(14 67 8)"/>
+    </g>
+    <g class="buddy-wave-arm" aria-hidden="true">
+     <path d="M30 92 Q10 84 6 62" fill="none" stroke="var(--buddy-skin2)" stroke-width="11" stroke-linecap="round"/>
+     <circle cx="6" cy="58" r="8" fill="var(--buddy-skin)" stroke="rgba(10,40,60,.18)" stroke-width="2"/>
+    </g>
     <g class="buddy-head-group" id="buddyHead">
-     <path class="buddy-bulb" d="M70 10c24 0 39 18 39 41 0 17-10 27-18 36l-4 9H53l-4-9c-8-9-18-19-18-36 0-23 15-41 39-41z" stroke="#14532D" stroke-width="3.5"/>
-     <ellipse cx="48" cy="38" rx="9" ry="15" fill="#FFF3C4" opacity=".85" transform="rotate(-18 48 38)"/>
-     <path d="M74 14 62 34h8l-4 13 14-20h-8l4-13z" fill="#F98866" stroke="#B3401E" stroke-width="1.6" stroke-linejoin="miter"/>
-     <path d="M33 52a40 40 0 0 1 74 0" fill="none" stroke="#14532D" stroke-width="7"/>
-     <rect x="24" y="46" width="16" height="29" rx="4" fill="#14532D"/>
-     <rect x="100" y="46" width="16" height="29" rx="4" fill="#14532D"/>
-     <rect x="28.5" y="54" width="7" height="13" fill="#A1BE95"/>
-     <rect x="104.5" y="54" width="7" height="13" fill="#A1BE95"/>
-     <path d="M108 75q-3 17-24 19" fill="none" stroke="#14532D" stroke-width="4.5"/>
-     <circle cx="81" cy="94" r="5.5" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
-     <path class="buddy-brow brow-l" d="M42 52q9-5 17-1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>
-     <path class="buddy-brow brow-r" d="M81 51q8-4 17 1" fill="none" stroke="#14532D" stroke-width="4.5" stroke-linecap="square"/>
+     <circle class="buddy-face" cx="70" cy="70" r="47" fill="url(#buddySkinGrad)"/>
+     <ellipse cx="50" cy="44" rx="15" ry="9" fill="#fff" opacity=".35" transform="rotate(-24 50 44)"/>
+     <path class="buddy-brow brow-l" d="M42 54q9-5 17-1" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
+     <path class="buddy-brow brow-r" d="M81 53q8-4 17 1" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
      <g id="buddyPupils">
-      <g class="buddy-eye"><circle cx="51" cy="66" r="7" fill="#1C1917"/><circle cx="53.4" cy="63.6" r="2.3" fill="#fff"/></g>
-      <g class="buddy-eye"><circle cx="89" cy="66" r="7" fill="#1C1917"/><circle cx="91.4" cy="63.6" r="2.3" fill="#fff"/></g>
+      <g class="buddy-eye eye-l"><circle cx="51" cy="70" r="9" fill="#10222E"/><circle cx="54.2" cy="66.6" r="3" fill="#fff"/></g>
+      <g class="buddy-eye eye-r"><circle cx="89" cy="70" r="9" fill="#10222E"/><circle cx="92.2" cy="66.6" r="3" fill="#fff"/></g>
      </g>
-     <circle class="buddy-cheek" cx="40" cy="79" r="6.5" fill="#F98866"/>
-     <circle class="buddy-cheek" cx="100" cy="79" r="6.5" fill="#F98866"/>
-     <path class="buddy-mouth mouth-smile" d="M58 82q12 9 24 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>
-     <path class="buddy-mouth mouth-open" d="M57 80q13 15 26 0q-3 14-13 14t-13-14z" fill="#1C1917"/>
-     <path class="buddy-mouth mouth-frown" d="M58 90q12-9 24 0" fill="none" stroke="#B3401E" stroke-width="5" stroke-linecap="square"/>
-     <path class="buddy-mouth mouth-wobble" d="M58 86q6-4.5 12 0t12 0" fill="none" stroke="#1C1917" stroke-width="4.5" stroke-linecap="square"/>
-     <path d="M53 96h34l-3 9H56z" fill="#8A9382" stroke="#14532D" stroke-width="3"/>
-     <path d="M55 101h30" stroke="#14532D" stroke-width="2.5"/>
-     <path d="M59 105h22l-3 7H62z" fill="#6B7563" stroke="#14532D" stroke-width="3"/>
-     <circle cx="70" cy="99" r="6" fill="#F98866" stroke="#14532D" stroke-width="2.5"/>
-     <path d="M72.5 95.5 68 100h3l-1.5 4 5-5h-3l1-3.5z" fill="#fff"/>
-    </g>
-    <g class="buddy-arm" aria-hidden="true">
-     <path d="M38 88 Q16 96 12 114" fill="none" stroke="#E8A90C" stroke-width="10" stroke-linecap="square"/>
-     <circle cx="12" cy="116" r="8.5" fill="#FFD23F" stroke="#14532D" stroke-width="2.5"/>
-    </g>
-    <g class="buddy-fist" aria-hidden="true">
-     <path d="M100 84 Q120 68 122 44" fill="none" stroke="#E8A90C" stroke-width="11" stroke-linecap="square"/>
-     <path d="M104 78 Q116 66 119 52" fill="none" stroke="#14532D" stroke-width="13" stroke-linecap="square" opacity=".18"/>
-     <circle cx="123" cy="38" r="11" fill="#FFD23F" stroke="#14532D" stroke-width="3"/>
-     <path d="M116 32q7-4 14 0M115 39h16" fill="none" stroke="#14532D" stroke-width="2.5"/>
+     <circle class="buddy-cheek" cx="38" cy="86" r="7" fill="#F98866"/>
+     <circle class="buddy-cheek" cx="102" cy="86" r="7" fill="#F98866"/>
+     <path class="buddy-mouth mouth-smile" d="M58 90q12 9 24 0" fill="none" stroke="#10222E" stroke-width="4.5" stroke-linecap="round"/>
+     <path class="buddy-mouth mouth-open" d="M57 88q13 15 26 0q-3 14-13 14t-13-14z" fill="#10222E"/>
+     <path class="buddy-mouth mouth-frown" d="M58 98q12-9 24 0" fill="none" stroke="#B3401E" stroke-width="5" stroke-linecap="round"/>
+     <path class="buddy-mouth mouth-wobble" d="M58 94q6-4.5 12 0t12 0" fill="none" stroke="#10222E" stroke-width="4.5" stroke-linecap="round"/>
+     <g class="buddy-visor" aria-hidden="true">
+      <rect x="30" y="56" width="80" height="30" rx="15" fill="#10222E"/>
+      <rect x="63" y="64" width="14" height="11" rx="2.5" fill="#FFD23F"/>
+      <path d="M66 64v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#FFD23F" stroke-width="3"/>
+     </g>
+     <g class="acc acc-glasses" aria-hidden="true">
+      <circle cx="51" cy="70" r="15" fill="rgba(255,255,255,.14)" stroke="#10222E" stroke-width="4"/>
+      <circle cx="89" cy="70" r="15" fill="rgba(255,255,255,.14)" stroke="#10222E" stroke-width="4"/>
+      <path d="M66 68q4-3 8 0M36 66l-11-5M104 66l11-5" fill="none" stroke="#10222E" stroke-width="4" stroke-linecap="round"/>
+     </g>
+     <g class="acc acc-star" aria-hidden="true">
+      <path d="M51 52l4.6 10.4L67 64l-8.6 7.4L61 83l-10-6-10 6 2.6-11.6L35 64l11.4-1.6z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M89 52l4.6 10.4L105 64l-8.6 7.4L99 83l-10-6-10 6 2.6-11.6L73 64l11.4-1.6z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M67 66h6" stroke="#B3401E" stroke-width="4" stroke-linecap="round"/>
+     </g>
+     <g class="acc acc-headset" aria-hidden="true">
+      <path d="M27 74a45 45 0 0 1 86 0" fill="none" stroke="#0B3D24" stroke-width="7" stroke-linecap="round"/>
+      <rect x="16" y="64" width="15" height="27" rx="7" fill="#0B3D24"/>
+      <rect x="109" y="64" width="15" height="27" rx="7" fill="#0B3D24"/>
+      <rect x="20.5" y="71" width="6" height="13" rx="3" fill="#2ECC71"/>
+      <rect x="113.5" y="71" width="6" height="13" rx="3" fill="#2ECC71"/>
+      <path d="M116 91q-2 17-25 19" fill="none" stroke="#0B3D24" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="88" cy="110" r="5.5" fill="#2ECC71" stroke="#0B3D24" stroke-width="2.5"/>
+     </g>
+     <g class="acc acc-badge" aria-hidden="true">
+      <circle cx="104" cy="106" r="11" fill="#14532D" stroke="#fff" stroke-width="2.5"/>
+      <path d="M107 98l-6 9h4l-2 7 7-10h-4z" fill="#FFD23F"/>
+     </g>
+     <g class="acc acc-crown" aria-hidden="true">
+      <path d="M44 34l-4-20 14 10 16-16 16 16 14-10-4 20z" fill="#FFD23F" stroke="#B3401E" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="40" cy="12" r="4" fill="#F98866"/><circle cx="70" cy="6" r="4.6" fill="#35B6E9"/><circle cx="100" cy="12" r="4" fill="#B388FF"/>
+      <rect x="44" y="30" width="52" height="7" rx="3" fill="#F5B301"/>
+     </g>
+     <g class="acc acc-tophat" aria-hidden="true">
+      <ellipse cx="70" cy="34" rx="40" ry="7" fill="#10222E"/>
+      <path d="M46 34l3-30h42l3 30z" fill="#1B2A38"/>
+      <rect x="47.5" y="24" width="45" height="8" fill="#B3401E"/>
+     </g>
     </g>
    </g>
   </svg>
@@ -2621,6 +2736,16 @@ function buddyOpen(open){
 }
 function buddySay(text,mood,opts){
  opts=opts||{};
+ if(!guidePhase&&!opts.force){
+  var gstyle=buddyStudioSettings().style;
+  if(gstyle==="silent"||(gstyle==="error"&&mood!=="angry"&&mood!=="worried")){
+   /* Silent: no bubble at all. Error Alert: only mistakes speak up. */
+   buddySetMood(mood||"guide");
+   clearTimeout(buddyRevertTimer);
+   buddyRevertTimer=setTimeout(function(){buddySetMood("guide");},4000);
+   return;
+  }
+ }
  if(guidePhase){
   /* Mid-guide, reactions change Buddy's face only — the step text and buttons stay. */
   buddySetMood(mood||"happy");
@@ -2647,7 +2772,7 @@ function buddySay(text,mood,opts){
   buddyRevertTimer=setTimeout(function(){
    if(guidePhase)return;
    buddySetMood("guide");
-   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.";
+   $("buddyText").textContent=currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.";
   },7000);
  }
 }
@@ -2727,12 +2852,12 @@ function buddyOnSignIn(user){
  var prefs=buddyPrefs();
  if(prefs.dismissed){buddyOpen(false);buddySetMood("guide");return;}
  if(!prefs.tourDone){startGuide(0);return;}
- buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm Buddy — I'll guide you step by step.","happy");
+ buddySay("Welcome back"+(user&&user.name?", "+user.name:"")+"! I'm "+buddyName()+" — I'll guide you step by step.","happy");
 }
 function buddyOnSignOut(){
  guideEnd("silent");
  if(buddyPrefs().dismissed){buddyOpen(false);return;}
- buddySay("Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.","guide");
+ buddySay("Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.","guide");
 }
 $("buddyClose").addEventListener("click",function(){
  buddyStopVoice();
@@ -2754,7 +2879,7 @@ $("buddyBtn").addEventListener("click",function(){
  if(open){
   buddySavePrefs({dismissed:false});
   buddyClickCount++;
-  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm Buddy. I'll guide you step by step. Sign up, or login as guest in one tap.","happy",{force:true});
+  buddySay(currentUser?(BUDDY_PAGE_TIPS[currentPage]||BUDDY_PAGE_TIPS.dashboard):"Welcome! I'm "+buddyName()+". I'll guide you step by step. Sign up, or login as guest in one tap.","happy",{force:true});
   buddyShowSkills(true);
   if(currentUser){
    buddyShowSkills(true);
@@ -2834,6 +2959,138 @@ $("buddySkills").addEventListener("click",function(ev){
 
 
 if(buddyPrefs().dismissed)buddyOpen(false);
+
+
+/* ---- Mascot Studio: persona name, skin, outfit, guiding style, reactions ---- */
+var STUDIO_KEY="bijli-buddy-mascot-studio-v1";
+var BUDDY_SKINS={
+ green:["#2ECC71","#15965A"],purple:["#B388FF","#7C4DFF"],blue:["#35B6E9","#1B8FC7"],
+ gold:["#FFD23F","#E8A90C"],slate:["#7C8DA6","#475569"],pink:["#F78FB3","#E75480"]
+};
+var buddyStudioSaved=null,buddyStudioDraft=null,buddyReactionTimer=null;
+function buddyStudioDefaults(){return{name:"Buddy",skin:"blue",outfit:"headset",style:"full"};}
+function buddyStudioSettings(){
+ if(buddyStudioSaved)return buddyStudioSaved;
+ var d=buddyStudioDefaults();
+ try{var raw=storageGet(STUDIO_KEY);if(raw){var p=JSON.parse(raw);
+  if(p&&typeof p==="object"){
+   if(typeof p.name==="string"&&p.name.trim())d.name=p.name.trim().slice(0,20);
+   if(BUDDY_SKINS[p.skin])d.skin=p.skin;
+   if(["auto","headset","glasses","star","crown","tophat"].indexOf(p.outfit)>=0)d.outfit=p.outfit;
+   if(["full","error","silent"].indexOf(p.style)>=0)d.style=p.style;
+  }}}catch(e){}
+ buddyStudioSaved=d;return d;
+}
+function buddyName(){return buddyStudioSettings().name||"Buddy";}
+function buddyApplyStudio(st){
+ var skin=BUDDY_SKINS[st.skin]||BUDDY_SKINS.blue;
+ document.documentElement.style.setProperty("--buddy-skin",skin[0]);
+ document.documentElement.style.setProperty("--buddy-skin2",skin[1]);
+ $("buddyWrap").setAttribute("data-accessory",st.outfit);
+ $("buddyName").textContent=st.name;
+ $("buddySkillsHead").textContent=st.name+" can";
+ $("buddyBtn").setAttribute("aria-label",st.name+", your guide. Tap for guidance, long-press for Mascot Studio.");
+}
+function buddyStudioSyncPanel(st){
+ $("studioName").value=st.name;
+ Array.prototype.forEach.call(document.querySelectorAll("#studioSkins .studio-swatch"),function(b){
+  b.setAttribute("aria-pressed",String(b.getAttribute("data-skin")===st.skin));});
+ Array.prototype.forEach.call(document.querySelectorAll("#studioOutfits .studio-chip"),function(b){
+  b.setAttribute("aria-pressed",String(b.getAttribute("data-outfit")===st.outfit));});
+ Array.prototype.forEach.call(document.querySelectorAll("#studioStyles .studio-chip"),function(b){
+  b.setAttribute("aria-pressed",String(b.getAttribute("data-style")===st.style));});
+}
+function buddyStudioOpen(open){
+ var panel=$("buddyStudio");
+ if(open){
+  buddyStudioDraft=JSON.parse(JSON.stringify(buddyStudioSettings()));
+  buddyStudioSyncPanel(buddyStudioDraft);
+  $("studioStatus").textContent="";
+  buddyOpen(false);buddyShowSkills(false);
+ }
+ panel.hidden=!open;
+ $("buddyGear").setAttribute("aria-expanded",String(!!open));
+ if(!open){
+  /* Closed without saving: preview changes revert to the saved look. */
+  buddyApplyStudio(buddyStudioSettings());
+  if(buddyStudioSettings().style==="full"&&!buddyPrefs().dismissed&&!guidePhase)buddyOpen(true);
+ }
+}
+$("buddyGear").addEventListener("click",function(){buddyStudioOpen($("buddyStudio").hidden);});
+$("studioClose").addEventListener("click",function(){buddyStudioOpen(false);});
+$("studioName").addEventListener("input",function(){
+ if(!buddyStudioDraft)return;
+ buddyStudioDraft.name=this.value.trim().slice(0,20)||"Buddy";
+ buddyApplyStudio(buddyStudioDraft);
+});
+$("studioSkins").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-skin]");if(!b||!buddyStudioDraft)return;
+ buddyStudioDraft.skin=b.getAttribute("data-skin");
+ buddyStudioSyncPanel(buddyStudioDraft);buddyApplyStudio(buddyStudioDraft);
+});
+$("studioOutfits").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-outfit]");if(!b||!buddyStudioDraft)return;
+ buddyStudioDraft.outfit=b.getAttribute("data-outfit");
+ buddyStudioSyncPanel(buddyStudioDraft);buddyApplyStudio(buddyStudioDraft);
+});
+$("studioStyles").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-style]");if(!b||!buddyStudioDraft)return;
+ buddyStudioDraft.style=b.getAttribute("data-style");
+ buddyStudioSyncPanel(buddyStudioDraft);
+});
+$("studioSave").addEventListener("click",function(){
+ if(!buddyStudioDraft)return;
+ buddyStudioDraft.name=($("studioName").value.trim().slice(0,20))||"Buddy";
+ buddyStudioSaved=JSON.parse(JSON.stringify(buddyStudioDraft));
+ storageSet(STUDIO_KEY,JSON.stringify(buddyStudioSaved));
+ buddyApplyStudio(buddyStudioSaved);
+ $("studioStatus").textContent="Saved — "+buddyStudioSaved.name+" will look like this on every page.";
+ toast("Mascot saved site-wide.");
+ setTimeout(function(){
+  buddyStudioOpen(false);
+  if(buddyStudioSaved.style==="full"){
+   buddySay("Hi! I'm "+buddyName()+". This is my new look — I'll guide you on every page.","happy",{force:true});
+  }
+ },650);
+});
+var BUDDY_REACTIONS={
+ hi:{mood:"happy",line:"Hi there! Great to see you."},
+ privacy:{mood:"guide",line:"Privacy mode — your bills stay in this browser, and I look away."},
+ angry:{mood:"angry",line:"Hey! That number looks wrong. Check it again."},
+ confetti:{mood:"happy",line:"Confetti! Bill saved, target hit — well done."},
+ wink:{mood:"happy",line:"Wink — I have got your back on every page."}
+};
+function buddyReact(name){
+ var r=BUDDY_REACTIONS[name];if(!r)return;
+ var wrap=$("buddyWrap");
+ wrap.setAttribute("data-reaction",name);
+ buddySetMood(r.mood);
+ $("studioStatus").textContent=r.line;
+ clearTimeout(buddyReactionTimer);
+ buddyReactionTimer=setTimeout(function(){
+  wrap.removeAttribute("data-reaction");buddySetMood("guide");
+ },2600);
+}
+$("studioReactions").addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-reaction]");if(!b)return;
+ buddyReact(b.getAttribute("data-reaction"));
+});
+/* Long-press the mascot to open Mascot Studio; a normal tap keeps the skills menu. */
+(function(){
+ var btn=$("buddyBtn"),timer=null,longPressed=false;
+ btn.addEventListener("pointerdown",function(){
+  longPressed=false;
+  timer=setTimeout(function(){longPressed=true;buddyStudioOpen(true);},600);
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(function(t){
+  btn.addEventListener(t,function(){clearTimeout(timer);});
+ });
+ btn.addEventListener("click",function(ev){
+  if(longPressed){ev.stopImmediatePropagation();ev.preventDefault();longPressed=false;}
+ },true);
+})();
+buddyApplyStudio(buddyStudioSettings());
+if(buddyStudioSettings().style!=="full")buddyOpen(false);
 
 /* ---- auth (local-only demo auth) ---- */
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
