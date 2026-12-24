@@ -29,7 +29,7 @@ On a static host without the backend (for example GitHub Pages), the app falls b
 
 ## Design
 
-UI direction: **Clean Fintech** — white/warm off-white surfaces, deep green primary, red only for jump danger, green for savings. Desktop has a sidebar with a dedicated layout per page (Dashboard, Add Bill, Compare, Wajah Finder, Target Plan, Urdu Summary); mobile uses a top bar and bottom navigation.
+UI direction: **Climate / Health / Impact (Soft Light)** — warm stone `#F6F7F4` background, forest `#14532D` primary, sage `#A1BE95` saving/progress accents, coral `#F98866` bolt and jump highlights, text `#1C1917`, white cards, small corner radius (cards 12px, buttons 10px). Desktop has a sidebar with a dedicated layout per page (Dashboard, Add Bill, Compare, Wajah Finder, Target Plan, Urdu Summary); mobile uses a top bar and bottom navigation.
 
 Figma design: https://www.figma.com/design/V2kh4MVm1P4XYRa0vVrPRd/Bijli-Buddy-%E2%80%94-CodeStorm-UI
 

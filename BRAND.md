@@ -6,7 +6,7 @@
 
 ## Logo
 
-- Mark: yellow lightning bolt in a deep-green rounded square (`assets/logo.svg`, also used as favicon).
+- Mark: coral lightning bolt inside a house outline on a forest rounded square (`assets/logo.svg`, also used as favicon).
 - Clear space around the mark: at least the width of the bolt.
 - Never stretch, recolor the bolt, or place the mark on a busy photo.
 
@@ -14,18 +14,18 @@
 
 | Token | Hex | Use |
 |---|---|---|
-| Primary green | `#067647` | Buttons, links, active nav, logo background |
-| Deep green | `#054F31` | Headings on light, hover states |
-| Warm off-white | `#FAF9F6` | Page background |
+| Forest primary | `#14532D` | Buttons, links, active nav, logo background |
+| Sage accent | `#A1BE95` | Saving tints, progress, chart bars |
+| Warm stone | `#F6F7F4` | Page background |
 | Surface | `#FFFFFF` | Cards |
-| Ink | `#12233F` | Main text |
-| Muted | `#687892` | Secondary text |
-| Bolt yellow | `#FFC400` | Logo bolt and tiny accents only |
-| Danger red | `#D92D20` | Unusual-jump alerts only |
-| Saving green tint | `#ECFDF3` | Saving/success backgrounds |
-| Border | `#DBE4F2` | Hairline borders |
+| Ink | `#1C1917` | Main text |
+| Muted | warm gray from ink | Secondary text |
+| Coral accent | `#F98866` | Logo bolt and jump highlights |
+| Danger | dark coral + icon/label | Unusual-jump alerts only |
+| Saving tint | sage at low opacity | Saving/success backgrounds |
+| Border | warm hairline | Card borders |
 
-Rule: one primary color (green). Yellow is an accent, never a background. Red means danger, green tint means saving — never swap them.
+Rule: forest is the one primary color. Coral means jump/danger highlight, sage means saving — never swap them, and never rely on color alone.
 
 ## Typography
 
@@ -36,9 +36,9 @@ Rule: one primary color (green). Yellow is an accent, never a background. Red me
 
 ## Components
 
-- Cards: white, 16–20px radius, hairline border, soft shadow. Inner radius = outer radius − padding.
-- Buttons: pill or 12px radius, green primary, minimum 44px touch height, press scale 0.97.
-- Alerts: red tint for jump danger, green tint for saving, amber only for cost-per-unit warnings.
+- Cards: white, max 12px radius, hairline border, soft shadow. No big circle/pill corners.
+- Buttons: 10px radius (not pill), forest primary, minimum 44px touch height, press scale 0.97.
+- Alerts: coral tint + icon/label for jump danger, sage tint for saving.
 - Spacing: 8pt scale. Motion: 120–200ms ease-out; respect `prefers-reduced-motion`.
 
 ## Voice
